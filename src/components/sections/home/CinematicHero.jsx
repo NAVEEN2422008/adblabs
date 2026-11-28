@@ -18,16 +18,16 @@ export default function CinematicHero() {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101C17]/80 backdrop-blur border border-white/12 text-xs text-[#A3FF35] font-mono tracking-wider uppercase mb-6"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F7F5]/80 backdrop-blur border border-slate-200 text-xs text-[#16A34A] font-mono tracking-wider uppercase mb-6"
           data-cursor
         >
-          <span className="w-2 h-2 rounded-full bg-[#A3FF35] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-ping" />
           <span>MODULAR ENERGY STORAGE &amp; COMMERCIAL OFF-GRID</span>
         </motion.div>
 
         <KineticHeadline
           text="Industrial-Grade Off-Grid Energy."
-          className="text-4xl sm:text-6xl lg:text-7xl font-black font-heading tracking-tight leading-[1.05] text-white"
+          className="text-4xl sm:text-6xl lg:text-7xl font-black font-heading tracking-tight leading-[1.05] text-[#0B1310]"
           as="h1"
         />
 
@@ -35,7 +35,7 @@ export default function CinematicHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-[#A3ADA5] text-base sm:text-lg max-w-2xl mt-5 leading-relaxed"
+          className="text-slate-600 text-base sm:text-lg max-w-2xl mt-5 leading-relaxed"
         >
           Modular LiFePO4 portable power stations and turnkey commercial solar microgrids. Silent,
           zero-emission energy engineered to replace noisy diesel generators.
@@ -50,7 +50,7 @@ export default function CinematicHero() {
           <Link
             to="/power-stations/adb-ps1"
             data-cursor
-            className="bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full transition shadow-[0_0_20px_rgba(163,255,55,0.3)] flex items-center gap-2 font-heading"
+            className="bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full transition shadow-[0_0_20px_rgba(22,163,74,0.3)] flex items-center gap-2 font-heading"
           >
             <span>Explore ADB PS1 Station</span>
             <ArrowRight className="w-4 h-4" />
@@ -58,7 +58,7 @@ export default function CinematicHero() {
           <Link
             to="/get-a-quote"
             data-cursor
-            className="bg-[#101C17]/80 backdrop-blur text-white border border-white/15 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full transition hover:bg-[#132019]"
+            className="bg-[#F4F7F5]/80 backdrop-blur text-[#0B1310] border border-slate-200 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full transition hover:bg-[#EDF2EF]"
           >
             <span>Request System Quote</span>
           </Link>

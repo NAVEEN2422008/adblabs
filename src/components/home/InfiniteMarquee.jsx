@@ -7,9 +7,9 @@ export default function InfiniteMarquee() {
     <div className="flex overflow-hidden group" onMouseEnter={(e) => e.currentTarget.classList.add('paused')} onMouseLeave={(e) => e.currentTarget.classList.remove('paused')}>
       <div className={`flex gap-12 whitespace-nowrap py-4 ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} group-[.paused]:[animation-play-state:paused]`}>
         {[...ITEMS, ...ITEMS].map((it, i) => (
-          <span key={i} className="text-2xl sm:text-4xl font-black font-heading text-white/20 hover:text-[#A3FF35] transition-colors">
+          <span key={i} className="text-2xl sm:text-4xl font-black font-heading text-[#0B1310]/20 hover:text-[#16A34A] transition-colors">
             {it}
-            <span className="mx-6 text-[#A3FF35]/40">✦</span>
+            <span className="mx-6 text-[#16A34A]/40">✦</span>
           </span>
         ))}
       </div>
@@ -17,7 +17,7 @@ export default function InfiniteMarquee() {
   );
 
   return (
-    <section className="py-10 border-y border-white/10 bg-[#091310] overflow-hidden">
+    <section className="py-10 border-y border-slate-200 bg-[#F8FAF9] overflow-hidden">
       {row(false)}
       {row(true)}
       <style>{`

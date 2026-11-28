@@ -10,12 +10,12 @@ const rows = [
 
 export default function ComparisonSection() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAF9]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">POWER ALMOST EVERYTHING</span>
-          <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">Start for Less</h2>
-          <p className="text-[#A3ADA5] text-sm sm:text-base mt-3">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold block mb-2">POWER ALMOST EVERYTHING</span>
+          <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#0B1310] tracking-tight">Start for Less</h2>
+          <p className="text-slate-600 text-sm sm:text-base mt-3">
             Traditional whole-home backup vs. the ADB PS1 modular system.
           </p>
         </div>
@@ -27,14 +27,14 @@ export default function ComparisonSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl bg-[#101C17] border border-white/10 p-6 sm:p-8"
+            className="rounded-3xl bg-[#F4F7F5] border border-slate-200 p-6 sm:p-8"
           >
-            <h3 className="text-lg font-bold font-heading text-[#A3ADA5] mb-6">Traditional Systems</h3>
+            <h3 className="text-lg font-bold font-heading text-slate-600 mb-6">Traditional Systems</h3>
             <ul className="space-y-5">
               {rows.map((r) => (
-                <li key={r.label} className="border-b border-white/[0.06] pb-4 last:border-0 last:pb-0">
-                  <div className="text-xs font-mono uppercase tracking-widest text-[#68776D] mb-1">{r.label}</div>
-                  <div className="text-xl sm:text-2xl font-black font-heading text-white">{r.traditional}</div>
+                <li key={r.label} className="border-b border-slate-200 pb-4 last:border-0 last:pb-0">
+                  <div className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-1">{r.label}</div>
+                  <div className="text-xl sm:text-2xl font-black font-heading text-[#0B1310]">{r.traditional}</div>
                 </li>
               ))}
             </ul>
@@ -46,15 +46,15 @@ export default function ComparisonSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="rounded-3xl bg-gradient-to-b from-[#A3FF35]/10 to-[#101C17] border border-[#A3FF35]/30 p-6 sm:p-8"
+            className="rounded-3xl bg-gradient-to-b from-[#16A34A]/10 to-white border border-[#16A34A]/30 p-6 sm:p-8"
           >
-            <h3 className="text-lg font-bold font-heading text-[#A3FF35] mb-6">ADB PS1 Series</h3>
+            <h3 className="text-lg font-bold font-heading text-[#16A34A] mb-6">ADB PS1 Series</h3>
             <ul className="space-y-5">
               {rows.map((r) => (
-                <li key={r.label} className="border-b border-white/[0.06] pb-4 last:border-0 last:pb-0">
-                  <div className="text-xs font-mono uppercase tracking-widest text-[#68776D] mb-1">{r.label}</div>
-                  <div className="text-xl sm:text-2xl font-black font-heading text-white">{r.adb}</div>
-                  {r.note && <div className="text-[10px] text-[#68776D] mt-1">{r.note}</div>}
+                <li key={r.label} className="border-b border-slate-200 pb-4 last:border-0 last:pb-0">
+                  <div className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-1">{r.label}</div>
+                  <div className="text-xl sm:text-2xl font-black font-heading text-[#0B1310]">{r.adb}</div>
+                  {r.note && <div className="text-[10px] text-slate-500 mt-1">{r.note}</div>}
                 </li>
               ))}
             </ul>

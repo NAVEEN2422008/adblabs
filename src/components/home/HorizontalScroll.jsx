@@ -43,14 +43,14 @@ export default function HorizontalScroll() {
 
   if (mobile || reduced) {
     return (
-      <section className="relative py-16 px-4 sm:px-6 lg:px-8 bg-[#050B0A]">
+      <section className="relative py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col gap-6">
             {CARDS.map((c, i) => (
-              <div key={i} className="w-full rounded-3xl bg-[#101C17] border border-white/10 p-8 noise-card">
-                <div className="text-[10px] font-mono text-[#A3FF35] mb-2">0{i + 1}</div>
-                <h3 className="text-2xl font-black font-heading text-white mb-3">{c.title}</h3>
-                <p className="text-[#A3ADA5] text-sm">{c.desc}</p>
+              <div key={i} className="w-full rounded-3xl bg-[#F4F7F5] border border-slate-200 p-8 noise-card">
+                <div className="text-[10px] font-mono text-[#16A34A] mb-2">0{i + 1}</div>
+                <h3 className="text-2xl font-black font-heading text-[#0B1310] mb-3">{c.title}</h3>
+                <p className="text-slate-600 text-sm">{c.desc}</p>
               </div>
             ))}
           </div>
@@ -60,13 +60,13 @@ export default function HorizontalScroll() {
   }
 
   return (
-    <section ref={sectionRef} className="relative h-screen overflow-hidden bg-[#050B0A]">
+    <section ref={sectionRef} className="relative h-screen overflow-hidden bg-white">
       <div ref={trackRef} className="flex items-center gap-8 h-full px-12 will-change-transform">
         {CARDS.map((c, i) => (
-          <div key={i} className="shrink-0 w-[400px] h-[500px] rounded-3xl bg-[#101C17] border border-white/10 p-8 flex flex-col justify-end noise-card">
-            <div className="text-[10px] font-mono text-[#A3FF35] mb-2">0{i + 1}</div>
-            <h3 className="text-3xl font-black font-heading text-white mb-3">{c.title}</h3>
-            <p className="text-[#A3ADA5] text-sm">{c.desc}</p>
+          <div key={i} className="shrink-0 w-[400px] h-[500px] rounded-3xl bg-[#F4F7F5] border border-slate-200 p-8 flex flex-col justify-end noise-card">
+            <div className="text-[10px] font-mono text-[#16A34A] mb-2">0{i + 1}</div>
+            <h3 className="text-3xl font-black font-heading text-[#0B1310] mb-3">{c.title}</h3>
+            <p className="text-slate-600 text-sm">{c.desc}</p>
           </div>
         ))}
       </div>

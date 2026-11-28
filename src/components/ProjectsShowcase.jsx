@@ -15,27 +15,27 @@ import BesantNagarVisual from './BesantNagarVisual';
 
 export default function ProjectsShowcase({ isSubView = false, onOpenQuote }) {
   return (
-    <section id="projects" className="py-24 bg-[#060709] relative overflow-hidden border-t border-[#141824]">
+    <section id="projects" className="py-24 bg-white relative overflow-hidden border-t border-[#141824]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Breadcrumb if in subview */}
         {isSubView && (
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-3">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-600 mb-3">
             <span>Projects</span>
             <span>&gt;</span>
-            <span className="text-green-400 font-semibold">Besant Nagar Off-Grid System</span>
+            <span className="text-[#16A34A] font-semibold">Besant Nagar Off-Grid System</span>
           </div>
         )}
 
         {/* Section Header matching Mockup */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-green-950 text-green-400 border border-green-800 mb-2 font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-green-950 text-[#16A34A] border border-green-800 mb-2 font-bold">
             {BESANT_NAGAR_PROJECT.badge}
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#0B1310] tracking-tight">
             {BESANT_NAGAR_PROJECT.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-700 mt-2 max-w-2xl">
             {BESANT_NAGAR_PROJECT.tagline}
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function ProjectsShowcase({ isSubView = false, onOpenQuote }) {
 
           {/* Project Overview Table (Exact from Mockup) */}
           <div className="p-6 sm:p-8">
-            <h3 className="text-xs font-mono uppercase text-green-400 tracking-wider mb-4 font-bold">
+            <h3 className="text-xs font-mono uppercase text-[#16A34A] tracking-wider mb-4 font-bold">
               PROJECT OVERVIEW & VALIDATION METRICS
             </h3>
 
@@ -63,15 +63,15 @@ export default function ProjectsShowcase({ isSubView = false, onOpenQuote }) {
                   key={idx}
                   className="flex items-center justify-between p-4 rounded-xl bg-[#06080e] border border-[#171f2e]"
                 >
-                  <span className="text-slate-400">{item.label}:</span>
-                  <span className="font-bold text-white text-right">{item.value}</span>
+                  <span className="text-slate-600">{item.label}:</span>
+                  <span className="font-bold text-[#0B1310] text-right">{item.value}</span>
                 </div>
               ))}
             </div>
 
             {/* Description & Button */}
-            <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <p className="text-xs text-slate-300 leading-relaxed max-w-2xl font-sans">
+            <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <p className="text-xs text-slate-700 leading-relaxed max-w-2xl font-sans">
                 {BESANT_NAGAR_PROJECT.description}
               </p>
 

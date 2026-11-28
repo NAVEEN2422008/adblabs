@@ -40,13 +40,13 @@ export default function PagePreloader() {
         >
           {/* Left + right split panels */}
           <motion.div
-            className="absolute inset-y-0 left-0 w-1/2 bg-[#050B0A]"
+            className="absolute inset-y-0 left-0 w-1/2 bg-white"
             initial={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           />
           <motion.div
-            className="absolute inset-y-0 right-0 w-1/2 bg-[#050B0A]"
+            className="absolute inset-y-0 right-0 w-1/2 bg-white"
             initial={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
@@ -91,11 +91,11 @@ export default function PagePreloader() {
             {/* Progress bar */}
             <div className="w-56 h-[2px] bg-white/10 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-[#A3FF35] shadow-[0_0_12px_#A3FF35]"
+                className="h-full bg-[#16A34A] shadow-[0_0_12px_#A3FF35]"
                 style={{ width: `${progress * 100}%` }}
               />
             </div>
-            <div className="text-[10px] font-mono tracking-widest text-[#68776D] uppercase">
+            <div className="text-[10px] font-mono tracking-widest text-slate-500 uppercase">
               INITIALIZING SYSTEMS — {Math.round(progress * 100)}%
             </div>
           </motion.div>

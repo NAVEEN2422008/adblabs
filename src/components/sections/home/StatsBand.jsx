@@ -12,7 +12,7 @@ const STATS = [
 
 export default function StatsBand() {
   return (
-    <section className="py-16 px-6 lg:px-8 border-y border-white/10 bg-[#091310]">
+    <section className="py-16 px-6 lg:px-8 border-y border-slate-200 bg-[#F8FAF9]">
       <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
         {STATS.map((s, i) => (
           <AnimatedStat key={i} value={s.value} suffix={s.suffix} prefix={s.prefix || ''} label={s.label} decimals={s.decimals} />

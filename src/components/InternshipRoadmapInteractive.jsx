@@ -112,13 +112,13 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="p-6 rounded-3xl bg-[#090b10] border border-white/[0.08] text-center backdrop-blur-xl shadow-xl flex flex-col items-center justify-between"
+              className="p-6 rounded-3xl bg-[#F8FAF9] border border-slate-200 text-center backdrop-blur-xl shadow-xl flex flex-col items-center justify-between"
             >
-              <div className="w-10 h-10 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#38bdf8] mb-3">
+              <div className="w-10 h-10 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[#38bdf8] mb-3">
                 <Icon className="w-5 h-5" />
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-white">{item.value}</div>
-              <div className="text-xs font-semibold text-neutral-400 mt-1">{item.label}</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#0B1310]">{item.value}</div>
+              <div className="text-xs font-semibold text-slate-600 mt-1">{item.label}</div>
               <div className="text-[10px] text-neutral-500 font-mono mt-0.5">{item.sub}</div>
             </motion.div>
           );
@@ -126,22 +126,22 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
       </div>
 
       {/* Interactive 6-Week Progress Roadmap */}
-      <div className="p-8 sm:p-12 rounded-[32px] bg-[#090b10] border border-white/[0.08] shadow-2xl relative overflow-hidden backdrop-blur-2xl text-left">
+      <div className="p-8 sm:p-12 rounded-[32px] bg-[#F8FAF9] border border-slate-200 shadow-2xl relative overflow-hidden backdrop-blur-2xl text-left">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#38bdf8]/5 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Roadmap Top Header & Scrubber */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-8 border-b border-white/[0.08]">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-8 border-b border-slate-200">
           <div>
             <span className="text-[11px] font-mono tracking-widest text-[#38bdf8] uppercase font-bold">
               Progressive Curriculum Roadmap
             </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-white mt-1">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0B1310] mt-1">
               6-Week Learning Journey
             </h3>
           </div>
 
           {/* Week Selector Chips */}
-          <div className="flex flex-wrap items-center gap-2 bg-white/[0.03] p-1.5 rounded-full border border-white/10">
+          <div className="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-full border border-slate-200">
             {weeks.map((w, idx) => (
               <button
                 key={idx}
@@ -149,7 +149,7 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
                   activeWeek === idx
                     ? 'bg-white text-black shadow-md'
-                    : 'text-neutral-400 hover:text-white'
+                    : 'text-slate-600 hover:text-[#0B1310]'
                 }`}
               >
                 <span>W{idx + 1}</span>
@@ -175,12 +175,12 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
                   <span className="text-xs font-mono font-bold text-[#38bdf8] bg-[#38bdf8]/10 px-3 py-1 rounded-full border border-[#38bdf8]/20">
                     {weeks[activeWeek].week}
                   </span>
-                  <span className="text-xs text-neutral-400 font-mono">
+                  <span className="text-xs text-slate-600 font-mono">
                     Module 0{activeWeek + 1} of 06
                   </span>
                 </div>
 
-                <h4 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+                <h4 className="text-2xl sm:text-3xl font-black text-[#0B1310] leading-tight">
                   {weeks[activeWeek].title}
                 </h4>
 
@@ -188,12 +188,12 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
                   {weeks[activeWeek].tagline}
                 </p>
 
-                <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {weeks[activeWeek].description}
                 </p>
 
                 {/* Practical Milestone Box */}
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] mt-4">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 mt-4">
                   <span className="text-[10px] font-mono text-neutral-500 uppercase block mb-1">
                     Week {activeWeek + 1} Verified Milestone Deliverable:
                   </span>
@@ -204,8 +204,8 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
               </div>
 
               {/* Right Column: Weekly Curriculum Checklist */}
-              <div className="lg:col-span-5 bg-white/[0.02] p-6 sm:p-7 rounded-2xl border border-white/[0.08] space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <div className="lg:col-span-5 bg-slate-50 p-6 sm:p-7 rounded-2xl border border-slate-200 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <span className="text-xs font-mono uppercase text-[#38bdf8] font-bold">
                     Key Competencies Acquired
                   </span>
@@ -214,7 +214,7 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
 
                 <div className="space-y-3">
                   {weeks[activeWeek].topics.map((topic, tIdx) => (
-                    <div key={tIdx} className="flex items-start gap-3 text-xs text-neutral-300">
+                    <div key={tIdx} className="flex items-start gap-3 text-xs text-slate-700">
                       <CheckCircle2 className="w-4 h-4 text-[#38bdf8] flex-shrink-0 mt-0.5" />
                       <span>{topic}</span>
                     </div>
@@ -222,7 +222,7 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
                 </div>
 
                 {/* Simulation First Guarantee */}
-                <div className="pt-3 border-t border-white/[0.06] text-[11px] text-neutral-400 flex items-center gap-2">
+                <div className="pt-3 border-t border-slate-200 text-[11px] text-slate-600 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                   <span>Simulation-first learning: zero physical hardware purchase required.</span>
                 </div>
@@ -233,8 +233,8 @@ export default function InternshipRoadmapInteractive({ onApplyClick }) {
         </div>
 
         {/* Bottom CTA Deck */}
-        <div className="mt-10 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-neutral-400 text-center sm:text-left">
+        <div className="mt-10 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-slate-600 text-center sm:text-left">
             Applications opening soon for upcoming cohort. Selected candidates receive syllabus and mentor timetable.
           </div>
 

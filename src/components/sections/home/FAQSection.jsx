@@ -17,27 +17,27 @@ const faqs = [
 export default function FAQSection() {
   const [open, setOpen] = useState(null);
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAF9]">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">FREQUENTLY ASKED QUESTIONS</span>
-          <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">Frequently Asked Questions</h2>
+          <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold block mb-2">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#0B1310] tracking-tight">Frequently Asked Questions</h2>
         </div>
         <div className="space-y-4">
           {faqs.map((f, idx) => {
             const isOpen = open === idx;
             return (
-              <div key={idx} className="rounded-2xl bg-[#101C17] border border-white/10 overflow-hidden">
+              <div key={idx} className="rounded-2xl bg-[#F4F7F5] border border-slate-200 overflow-hidden">
                 <button
                   onClick={() => setOpen(isOpen ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-heading font-bold text-base text-white hover:text-[#A3FF35] transition"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-heading font-bold text-base text-[#0B1310] hover:text-[#16A34A] transition"
                   aria-expanded={isOpen}
                 >
                   <span>{f.q}</span>
-                  <ChevronDown className={`w-5 h-5 flex-shrink-0 text-[#A3FF35] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-5 h-5 flex-shrink-0 text-[#16A34A] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-6 text-sm text-[#A3ADA5] leading-relaxed border-t border-white/[0.06] pt-4">{f.a}</div>
+                  <div className="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200 pt-4">{f.a}</div>
                 )}
               </div>
             );

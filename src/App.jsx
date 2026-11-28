@@ -66,7 +66,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <SmoothScrollProvider>
-        <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen flex flex-col font-sans selection:bg-[#A3FF35] selection:text-black film-grain">
+        <div className="bg-white text-[#0B1310] min-h-screen flex flex-col font-sans selection:bg-[#16A34A] selection:text-white">
           <ScrollToTop />
           <PagePreloader />
           <CustomCursor />

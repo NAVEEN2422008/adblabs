@@ -48,41 +48,42 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#050B0A] text-white pt-20 pb-10 overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#A3FF35]/40 to-transparent" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#A3FF35]/5 blur-[120px] pointer-events-none" />
+    <footer className="relative bg-[#F8FAF9] text-[#0B1310] pt-20 pb-10 overflow-hidden border-t border-slate-200">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#16A34A]/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-slate-200">
           {/* Brand + contact */}
           <div className="lg:col-span-2 space-y-6">
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-[#A3FF35] to-[#6DEB38] p-[1.5px] shadow-[0_0_15px_rgba(163,255,55,0.2)]">
-                <div className="w-full h-full bg-[#050B0A] rounded-[10px] flex items-center justify-center">
-                  <span className="font-heading font-extrabold text-[#A3FF35] text-sm">ADB</span>
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-[#16A34A] to-[#15803D] p-[1.5px] shadow-[0_4px_14px_rgba(22,163,74,0.2)]">
+                <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+                  <span className="font-heading font-extrabold text-[#16A34A] text-sm">ADB</span>
                 </div>
               </div>
               <div>
-                <span className="font-heading font-bold text-xl tracking-tight text-white block">ADB LABS</span>
-                <span className="text-[9px] font-mono tracking-widest text-[#68776D] uppercase block -mt-1">ENERGY · ROBOTICS · R&D</span>
+                <span className="font-heading font-extrabold text-xl tracking-tight text-[#0B1310] block">
+                  <span className="text-[#16A34A]">ADB</span> LABS
+                </span>
+                <span className="text-[9px] font-mono tracking-widest text-slate-500 uppercase block -mt-1">ENERGY · ROBOTICS · R&amp;D</span>
               </div>
             </Link>
 
-            <p className="text-[#A3ADA5] text-sm leading-relaxed max-w-sm">
-              Engineering and R&D initiative building practical energy, robotics and intelligent engineering
+            <p className="text-slate-600 text-sm leading-relaxed max-w-sm">
+              Engineering and R&amp;D initiative building practical energy, robotics and intelligent engineering
               solutions — moving ideas from research and design to real-world deployment.
             </p>
 
-            <div className="space-y-2.5 text-xs text-[#A3ADA5]">
-              <div className="flex items-center gap-3"><MapPin className="w-4 h-4 text-[#A3FF35] flex-shrink-0" /><span>Besant Nagar, Chennai, Tamil Nadu 600090, India</span></div>
-              <div className="flex items-center gap-3"><Phone className="w-4 h-4 text-[#A3FF35] flex-shrink-0" /><a href="tel:+918310704488" className="hover:text-white transition">+91 8310704488</a></div>
-              <div className="flex items-center gap-3"><Mail className="w-4 h-4 text-[#A3FF35] flex-shrink-0" /><a href="mailto:engineering@adblabs.in" className="hover:text-white transition">engineering@adblabs.in</a></div>
+            <div className="space-y-2.5 text-xs text-slate-600">
+              <div className="flex items-center gap-3"><MapPin className="w-4 h-4 text-[#16A34A] flex-shrink-0" /><span>Besant Nagar, Chennai, Tamil Nadu 600090, India</span></div>
+              <div className="flex items-center gap-3"><Phone className="w-4 h-4 text-[#16A34A] flex-shrink-0" /><a href="tel:+918310704488" className="hover:text-[#0B1310] transition">+91 8310704488</a></div>
+              <div className="flex items-center gap-3"><Mail className="w-4 h-4 text-[#16A34A] flex-shrink-0" /><a href="mailto:engineering@adblabs.in" className="hover:text-[#0B1310] transition">engineering@adblabs.in</a></div>
             </div>
 
             {/* Newsletter */}
             <form onSubmit={submit} className="pt-2">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-[#68776D] mb-2">Newsletter</div>
+              <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 mb-2">Newsletter</div>
               <div className="flex items-center gap-2">
                 <input
                   type="email"
@@ -91,11 +92,11 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="flex-1 bg-[#101C17] border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-[#68776D] focus:outline-none focus:border-[#A3FF35]/40 transition"
+                  className="flex-1 bg-white border border-slate-200 rounded-full px-4 py-2.5 text-xs text-[#0B1310] placeholder-slate-400 focus:outline-none focus:border-[#16A34A] transition"
                 />
                 <button
                   type="submit"
-                  className="w-10 h-10 rounded-full bg-[#A3FF35] text-black flex items-center justify-center hover:bg-[#8ee827] transition shadow-[0_0_15px_rgba(163,255,55,0.25)]"
+                  className="w-10 h-10 rounded-full bg-[#16A34A] text-white flex items-center justify-center hover:bg-[#15803D] transition shadow-[0_4px_14px_rgba(22,163,74,0.25)]"
                   aria-label="Subscribe"
                 >
                   {done ? <CheckCircle2 className="w-4 h-4" /> : <Send className="w-4 h-4" />}
@@ -117,7 +118,7 @@ export default function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-[#101C17] border border-white/10 flex items-center justify-center text-[#A3ADA5] hover:text-[#A3FF35] hover:border-[#A3FF35]/40 transition"
+                    className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-[#16A34A] hover:border-[#16A34A]/40 transition"
                   >
                     <Icon className="w-4 h-4" />
                   </a>
@@ -129,13 +130,13 @@ export default function Footer() {
           {/* Link columns */}
           {cols.map((col) => (
             <div key={col.title} className="text-left space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[#A3FF35] font-bold block">{col.title}</span>
-              <ul className="space-y-2.5 text-xs text-[#A3ADA5]">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#16A34A] font-bold block">{col.title}</span>
+              <ul className="space-y-2.5 text-xs text-slate-600">
                 {col.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="hover:text-white transition inline-flex items-center gap-1.5">
+                    <Link to={l.to} className="hover:text-[#0B1310] transition inline-flex items-center gap-1.5">
                       <span>{l.label}</span>
-                      {l.badge && <span className="text-[9px] font-mono text-[#A3FF35] bg-[#A3FF35]/15 px-1.5 py-0.5 rounded">{l.badge}</span>}
+                      {l.badge && <span className="text-[9px] font-mono text-[#16A34A] bg-[#16A34A]/10 font-bold px-1.5 py-0.5 rounded">{l.badge}</span>}
                     </Link>
                   </li>
                 ))}
@@ -145,12 +146,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#68776D]">
-          <div>© {new Date().getFullYear()} ADB LABS (Aurelius Dynamics Bengaluru &amp; Chennai R&D). All rights reserved.</div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div>© {new Date().getFullYear()} <span className="text-[#16A34A] font-bold">ADB</span> LABS (Aurelius Dynamics Bengaluru &amp; Chennai R&D). All rights reserved.</div>
           <div className="flex items-center gap-6">
-            <span className="text-[11px] font-mono text-[#A3ADA5]">CINEMATIC INDUSTRIAL V3.0</span>
-            <Link to="/privacy" className="hover:text-white transition">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white transition">Terms of Engineering</Link>
+            <span className="text-[11px] font-mono text-slate-500">CLEAN INDUSTRIAL V3.0</span>
+            <Link to="/privacy" className="hover:text-[#0B1310] transition">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-[#0B1310] transition">Terms of Engineering</Link>
           </div>
         </div>
       </div>

@@ -3,12 +3,12 @@ import { motion } from 'framer-motion';
 
 export default function PremiumPerformanceSection() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAF9]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">PREMIUM PERFORMANCE. UNMATCHED VALUE.</span>
-          <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">70% Less Upfront</h2>
-          <p className="text-[#A3ADA5] text-sm sm:text-base mt-3">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold block mb-2">PREMIUM PERFORMANCE. UNMATCHED VALUE.</span>
+          <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#0B1310] tracking-tight">70% Less Upfront</h2>
+          <p className="text-slate-600 text-sm sm:text-base mt-3">
             Same savings. Far less upfront. {/* TODO: verify payback figures */}
           </p>
         </div>
@@ -25,11 +25,11 @@ export default function PremiumPerformanceSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="rounded-3xl bg-[#101C17] border border-white/10 p-6 sm:p-8 text-center"
+              className="rounded-3xl bg-[#F4F7F5] border border-slate-200 p-6 sm:p-8 text-center"
             >
-              <div className="text-4xl sm:text-5xl font-black font-heading text-[#A3FF35]">{c.value}</div>
-              <div className="text-sm font-bold text-white mt-2">{c.title}</div>
-              <p className="text-xs text-[#A3ADA5] mt-3 leading-relaxed">{c.desc}</p>
+              <div className="text-4xl sm:text-5xl font-black font-heading text-[#16A34A]">{c.value}</div>
+              <div className="text-sm font-bold text-[#0B1310] mt-2">{c.title}</div>
+              <p className="text-xs text-slate-600 mt-3 leading-relaxed">{c.desc}</p>
             </motion.div>
           ))}
         </div>

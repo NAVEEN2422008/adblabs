@@ -101,20 +101,20 @@ export default function ProjectsPage() {
     : projects.filter((p) => p.category === activeFilter || p.subCategory === activeFilter);
 
   return (
-    <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
+    <div className="bg-white text-[#0B1310] min-h-screen selection:bg-[#16A34A] selection:text-white">
       
       {/* Hero */}
-      <section className="relative pt-24 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 text-center overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#A3FF35]/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+      <section className="relative pt-24 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200 text-center overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#16A34A]/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
 
         <div className="max-w-5xl mx-auto space-y-5">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold block">
             PORTFOLIO // FIELD DEPLOYMENTS & R&D
           </span>
-          <h1 className="text-5xl sm:text-7xl font-black font-heading text-white tracking-tight">
+          <h1 className="text-5xl sm:text-7xl font-black font-heading text-[#0B1310] tracking-tight">
             Engineering Projects.
           </h1>
-          <p className="text-[#A3ADA5] text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-600 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
             Real-world off-grid energy installations and autonomous robotics prototypes moving from CAD models and simulation to physical field deployment.
           </p>
 
@@ -126,8 +126,8 @@ export default function ProjectsPage() {
                 onClick={() => setActiveFilter(fil)}
                 className={`px-5 py-2 rounded-full text-xs font-heading font-bold transition ${
                   activeFilter === fil
-                    ? 'bg-[#A3FF35] text-black shadow-[0_0_15px_rgba(163,255,55,0.3)]'
-                    : 'bg-[#101C17] text-[#A3ADA5] hover:text-white border border-white/10'
+                    ? 'bg-[#16A34A] text-white shadow-[0_0_15px_rgba(22,163,74,0.3)]'
+                    : 'bg-[#F4F7F5] text-slate-600 hover:text-[#0B1310] border border-slate-200'
                 }`}
               >
                 {fil}
@@ -151,32 +151,32 @@ export default function ProjectsPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className={`p-6 sm:p-8 rounded-3xl bg-[#091310] border border-white/10 hover:border-[#A3FF35]/40 transition flex flex-col justify-between group shadow-xl ${
-                    proj.featured ? 'md:col-span-2 lg:col-span-2 bg-[#101C17]' : ''
+                  className={`p-6 sm:p-8 rounded-3xl bg-[#F8FAF9] border border-slate-200 hover:border-[#16A34A]/40 transition flex flex-col justify-between group shadow-xl ${
+                    proj.featured ? 'md:col-span-2 lg:col-span-2 bg-[#F4F7F5]' : ''
                   }`}
                 >
                   <div>
                     {/* Header Badges */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3FF35] bg-[#A3FF35]/15 px-3 py-1 rounded-full border border-[#A3FF35]/30 font-bold">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#16A34A] bg-[#16A34A]/15 px-3 py-1 rounded-full border border-[#16A34A]/30 font-bold">
                         {proj.category}
                       </span>
-                      <span className="text-[10px] font-mono text-[#68776D]">
+                      <span className="text-[10px] font-mono text-slate-500">
                         {proj.status}
                       </span>
                     </div>
 
-                    <h3 className="text-2xl font-bold font-heading text-white group-hover:text-[#A3FF35] transition">
+                    <h3 className="text-2xl font-bold font-heading text-[#0B1310] group-hover:text-[#16A34A] transition">
                       {proj.title}
                     </h3>
 
-                    <div className="flex items-center gap-1.5 text-xs text-[#68776D] mt-2 mb-4">
-                      <MapPin className="w-3.5 h-3.5 text-[#A3FF35]" />
+                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 mb-4">
+                      <MapPin className="w-3.5 h-3.5 text-[#16A34A]" />
                       <span>{proj.location}</span>
                     </div>
 
                     {/* Image */}
-                    <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-[#050B0A] border border-white/10 my-4 flex items-center justify-center p-2 relative">
+                    <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-slate-200 my-4 flex items-center justify-center p-2 relative">
                       <img
                         src={proj.image}
                         alt={proj.title}
@@ -184,25 +184,25 @@ export default function ProjectsPage() {
                       />
                     </div>
 
-                    <p className="text-[#A3ADA5] text-xs sm:text-sm leading-relaxed mb-6">
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
                       {proj.desc}
                     </p>
 
                     {/* Specs Pill Row */}
-                    <div className="grid grid-cols-3 gap-2 py-3 border-t border-white/10 font-mono text-[11px]">
+                    <div className="grid grid-cols-3 gap-2 py-3 border-t border-slate-200 font-mono text-[11px]">
                       {proj.specs.map((s, idx) => (
-                        <div key={idx} className="p-2 rounded-xl bg-[#050B0A] border border-white/[0.06] text-center">
-                          <div className="text-[9px] text-[#68776D]">{s.label}</div>
-                          <div className="font-bold text-white mt-0.5">{s.val}</div>
+                        <div key={idx} className="p-2 rounded-xl bg-white border border-slate-200 text-center">
+                          <div className="text-[9px] text-slate-500">{s.label}</div>
+                          <div className="font-bold text-[#0B1310] mt-0.5">{s.val}</div>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-white/10 flex items-center justify-between">
+                  <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
                     <Link
                       to={proj.slug}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-[#A3FF35] hover:text-white transition font-heading"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#16A34A] hover:text-[#0B1310] transition font-heading"
                     >
                       <span>Explore Project Details</span>
                       <ArrowRight className="w-4 h-4" />
@@ -217,18 +217,18 @@ export default function ProjectsPage() {
       </section>
 
       {/* Engineering Challenge Banner */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#091310] border-t border-white/10 text-center">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAF9] border-t border-slate-200 text-center">
         <div className="max-w-4xl mx-auto space-y-5">
-          <h2 className="text-3xl sm:text-5xl font-black font-heading text-white">
+          <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#0B1310]">
             Have a custom engineering challenge?
           </h2>
-          <p className="text-[#A3ADA5] text-base max-w-xl mx-auto">
+          <p className="text-slate-600 text-base max-w-xl mx-auto">
             From specialized off-grid deployments to bespoke robotics research — collaborate directly with our engineers.
           </p>
           <div className="pt-4">
             <Link
               to="/get-a-quote"
-              className="inline-flex items-center gap-2 bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-sm px-8 py-3.5 rounded-full transition font-heading shadow"
+              className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-sm px-8 py-3.5 rounded-full transition font-heading shadow"
             >
               <span>Submit Project Requirements</span>
               <ArrowRight className="w-4 h-4" />

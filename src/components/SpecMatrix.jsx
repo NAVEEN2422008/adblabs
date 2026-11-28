@@ -16,18 +16,18 @@ export default function SpecMatrix({ onOpenQuote }) {
   ];
 
   return (
-    <section id="specs" className="py-24 bg-[#060709] relative overflow-hidden border-t border-[#141824]">
+    <section id="specs" className="py-24 bg-white relative overflow-hidden border-t border-[#141824]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header (EcoFlow Titan Spec Sheet style) */}
         <div className="text-left mb-12">
-          <div className="text-xs font-mono text-green-400 uppercase tracking-wider mb-2">
+          <div className="text-xs font-mono text-[#16A34A] uppercase tracking-wider mb-2">
             DETAILED TECHNICAL SPECIFICATIONS
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Compare <span className="text-green-400">System Configurations</span>
+          <h2 className="text-3xl sm:text-5xl font-black text-[#0B1310] tracking-tight">
+            Compare <span className="text-[#16A34A]">System Configurations</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
             High-density specification matrix across ADB Labs portable power and commercial solar packages.
           </p>
         </div>
@@ -36,39 +36,39 @@ export default function SpecMatrix({ onOpenQuote }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400">
-                <th className="py-4 px-4 font-bold text-white uppercase text-[11px] w-1/4">Specification</th>
+              <tr className="border-b border-slate-200 text-slate-600">
+                <th className="py-4 px-4 font-bold text-[#0B1310] uppercase text-[11px] w-1/4">Specification</th>
                 <th className="py-4 px-4 font-bold text-slate-200 text-sm w-1/4 bg-[#0c101c]/40 rounded-t-xl">
                   PS1 Standard
-                  <span className="block text-[10px] text-green-400 font-normal">Shop 1 Turnkey (6.14 kWh)</span>
+                  <span className="block text-[10px] text-[#16A34A] font-normal">Shop 1 Turnkey (6.14 kWh)</span>
                 </th>
-                <th className="py-4 px-4 font-bold text-white text-sm w-1/4 bg-[#0e1628] rounded-t-xl border-t-2 border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.15)]">
+                <th className="py-4 px-4 font-bold text-[#0B1310] text-sm w-1/4 bg-[#0e1628] rounded-t-xl border-t-2 border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.15)]">
                   PS1 Expanded
-                  <span className="block text-[10px] text-green-400 font-bold">Shop 2 Heavy (12.28 kWh) ★</span>
+                  <span className="block text-[10px] text-[#16A34A] font-bold">Shop 2 Heavy (12.28 kWh) ★</span>
                 </th>
                 <th className="py-4 px-4 font-bold text-slate-200 text-sm w-1/4 bg-[#0c101c]/40 rounded-t-xl">
                   Custom Engineering
-                  <span className="block text-[10px] text-slate-400 font-normal">Industrial / R&D Systems</span>
+                  <span className="block text-[10px] text-slate-600 font-normal">Industrial / R&D Systems</span>
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60">
               {specs.map((row, idx) => (
-                <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-3.5 px-4 font-sans font-semibold text-slate-300">{row.name}</td>
-                  <td className="py-3.5 px-4 text-slate-300 bg-[#0c101c]/20">{row.std}</td>
-                  <td className="py-3.5 px-4 text-white font-bold bg-[#0e1628]/40 text-green-300">{row.exp}</td>
-                  <td className="py-3.5 px-4 text-slate-400 bg-[#0c101c]/20">{row.cust}</td>
+                <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                  <td className="py-3.5 px-4 font-sans font-semibold text-slate-700">{row.name}</td>
+                  <td className="py-3.5 px-4 text-slate-700 bg-[#0c101c]/20">{row.std}</td>
+                  <td className="py-3.5 px-4 text-[#0B1310] font-bold bg-[#0e1628]/40 text-green-300">{row.exp}</td>
+                  <td className="py-3.5 px-4 text-slate-600 bg-[#0c101c]/20">{row.cust}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t border-slate-800">
-                <td className="py-5 px-4 text-slate-400 font-sans">Availability & Inquiries</td>
+              <tr className="border-t border-slate-200">
+                <td className="py-5 px-4 text-slate-600 font-sans">Availability & Inquiries</td>
                 <td className="py-5 px-4 bg-[#0c101c]/20">
                   <button
                     onClick={onOpenQuote}
-                    className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs"
+                    className="px-4 py-2 rounded-full bg-white hover:bg-slate-800 border border-slate-300 text-[#0B1310] font-bold text-xs"
                   >
                     Inquire Std
                   </button>
@@ -76,7 +76,7 @@ export default function SpecMatrix({ onOpenQuote }) {
                 <td className="py-5 px-4 bg-[#0e1628]/40">
                   <button
                     onClick={onOpenQuote}
-                    className="px-5 py-2 rounded-full bg-green-500 hover:bg-green-400 text-black font-bold text-xs shadow-[0_0_15px_rgba(34,197,94,0.3)]"
+                    className="px-5 py-2 rounded-full bg-[#16A34A] hover:bg-green-400 text-white font-bold text-xs shadow-[0_0_15px_rgba(34,197,94,0.3)]"
                   >
                     Select Expanded
                   </button>
@@ -84,7 +84,7 @@ export default function SpecMatrix({ onOpenQuote }) {
                 <td className="py-5 px-4 bg-[#0c101c]/20">
                   <button
                     onClick={onOpenQuote}
-                    className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs"
+                    className="px-4 py-2 rounded-full bg-white hover:bg-slate-800 border border-slate-300 text-[#0B1310] font-bold text-xs"
                   >
                     Custom Quote
                   </button>

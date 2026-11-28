@@ -110,7 +110,7 @@ export default function EcoFlowScrollPinnedHardware() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full h-[320vh] bg-black">
+    <div ref={containerRef} className="relative w-full h-[320vh] bg-[#F8FAF9]">
       
       {/* Sticky Viewport Stage (EcoFlow Titan / Apple Pro Signature) */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-12 px-4 sm:px-6 lg:px-8 overflow-hidden z-20">
@@ -123,17 +123,17 @@ export default function EcoFlowScrollPinnedHardware() {
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-ping"></span>
-              <span className="text-[11px] font-mono tracking-widest text-[#A3FF35] uppercase font-bold">
+              <span className="text-[11px] font-mono tracking-widest text-[#16A34A] uppercase font-bold">
                 Scroll-Driven Hardware Anatomy // ADB-PS1
               </span>
             </div>
-            <h3 className="text-2xl sm:text-4xl font-black text-white mt-1 tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-black text-[#0B1310] mt-1 tracking-tight">
               Modular Subsystem Architecture.
             </h3>
           </div>
 
           {/* Interactive Step Scrubber */}
-          <div className="hidden md:flex items-center gap-2 bg-white/[0.04] p-1.5 rounded-full border border-white/10 backdrop-blur-xl">
+          <div className="hidden md:flex items-center gap-2 bg-slate-100 p-1.5 rounded-full border border-slate-200 backdrop-blur-xl">
             {stages.map((s, idx) => (
               <button
                 key={s.id}
@@ -141,7 +141,7 @@ export default function EcoFlowScrollPinnedHardware() {
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
                   activeStage === idx 
                     ? 'bg-white text-black font-bold shadow-md' 
-                    : 'text-neutral-400 hover:text-white'
+                    : 'text-slate-600 hover:text-[#0B1310]'
                 }`}
               >
                 <span>{s.step}</span>
@@ -175,11 +175,11 @@ export default function EcoFlowScrollPinnedHardware() {
                 />
 
                 {/* Telemetry Pill Overlay */}
-                <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-xl border border-white/10 px-4 py-2 rounded-2xl flex items-center gap-3">
+                <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-xl border border-slate-200 px-4 py-2 rounded-2xl flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></div>
                   <div>
-                    <div className="text-[10px] font-mono text-neutral-400 uppercase">{stages[activeStage].statLabel}</div>
-                    <div className="text-sm font-black text-white">{stages[activeStage].stat}</div>
+                    <div className="text-[10px] font-mono text-slate-600 uppercase">{stages[activeStage].statLabel}</div>
+                    <div className="text-sm font-black text-[#0B1310]">{stages[activeStage].stat}</div>
                   </div>
                 </div>
               </motion.div>
@@ -195,7 +195,7 @@ export default function EcoFlowScrollPinnedHardware() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="p-8 sm:p-10 rounded-[32px] bg-[#090b10] border border-white/[0.08] shadow-2xl relative overflow-hidden backdrop-blur-2xl"
+                className="p-8 sm:p-10 rounded-[32px] bg-[#F8FAF9] border border-slate-200 shadow-2xl relative overflow-hidden backdrop-blur-2xl"
               >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-[#38bdf8]/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -203,23 +203,23 @@ export default function EcoFlowScrollPinnedHardware() {
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#38bdf8] bg-[#38bdf8]/10 px-3 py-1 rounded-full font-bold border border-[#38bdf8]/20">
                     {stages[activeStage].step} // {stages[activeStage].badge}
                   </span>
-                  <span className="text-xs text-neutral-400 font-mono">
+                  <span className="text-xs text-slate-600 font-mono">
                     0{activeStage + 1} / 04
                   </span>
                 </div>
 
-                <h4 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                <h4 className="text-2xl sm:text-3xl font-extrabold text-[#0B1310] leading-tight">
                   {stages[activeStage].title}
                 </h4>
 
-                <p className="text-neutral-400 text-xs sm:text-sm mt-3 leading-relaxed">
+                <p className="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
                   {stages[activeStage].desc}
                 </p>
 
                 {/* Key Spec Bullets */}
-                <div className="space-y-2.5 mt-6 pt-6 border-t border-white/[0.08]">
+                <div className="space-y-2.5 mt-6 pt-6 border-t border-slate-200">
                   {stages[activeStage].bullets.map((bullet, bIdx) => (
-                    <div key={bIdx} className="flex items-start gap-2.5 text-xs text-neutral-300">
+                    <div key={bIdx} className="flex items-start gap-2.5 text-xs text-slate-700">
                       <CheckCircle2 className="w-4 h-4 text-[#38bdf8] flex-shrink-0 mt-0.5" />
                       <span>{bullet}</span>
                     </div>
@@ -227,7 +227,7 @@ export default function EcoFlowScrollPinnedHardware() {
                 </div>
 
                 {/* Stage Progress Bar */}
-                <div className="mt-8 pt-6 border-t border-white/[0.08] flex items-center justify-between">
+                <div className="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
                   <span className="text-[11px] font-mono text-neutral-500">
                     Scroll down to explore next module
                   </span>
@@ -236,7 +236,7 @@ export default function EcoFlowScrollPinnedHardware() {
                       <span
                         key={idx}
                         className={`h-1.5 rounded-full transition-all ${
-                          activeStage === idx ? 'w-6 bg-[#38bdf8]' : 'w-1.5 bg-white/20'
+                          activeStage === idx ? 'w-6 bg-[#38bdf8]' : 'w-1.5 bg-slate-200'
                         }`}
                       />
                     ))}
@@ -258,7 +258,7 @@ export default function EcoFlowScrollPinnedHardware() {
               className={`px-3 py-1 rounded-full text-[10px] font-bold transition ${
                 activeStage === idx 
                   ? 'bg-white text-black' 
-                  : 'bg-white/10 text-neutral-400'
+                  : 'bg-white/10 text-slate-600'
               }`}
             >
               {s.step}

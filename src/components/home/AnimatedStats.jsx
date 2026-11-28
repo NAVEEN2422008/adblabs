@@ -12,8 +12,8 @@ function Stat({ end, suffix, label, decimals }) {
   const { ref, display } = useCountUp(end, { suffix, decimals, duration: 2000 });
   return (
     <div ref={ref} className="glass-panel rounded-2xl p-6 text-center relative overflow-hidden group">
-      <div className="text-3xl sm:text-4xl font-black font-heading text-white">{display}</div>
-      <div className="text-xs font-mono text-[#68776D] uppercase tracking-widest mt-2">{label}</div>
+      <div className="text-3xl sm:text-4xl font-black font-heading text-[#0B1310]">{display}</div>
+      <div className="text-xs font-mono text-slate-500 uppercase tracking-widest mt-2">{label}</div>
       {/* lime sweep underline */}
       <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-transparent via-[#A3FF35] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-center" />
     </div>
