@@ -10,11 +10,41 @@ export default function PS1ProductViewer() {
   const mountRef = useRef(null);
 
   const angles = [
-    { id: 'front', label: 'Front View', image: '/images/thumb_front.jpg', desc: 'Active display screen, 230V AC output sockets, DC switches, and quick-access breaker panel.' },
-    { id: 'left', label: 'Left Side', image: '/images/thumb_left.jpg', desc: 'Dual MPPT solar PV inputs (12V–150V) and filtered intake cooling louvers with marine salt seals.' },
-    { id: 'rear', label: 'Rear View', image: '/images/thumb_rear.jpg', desc: 'Heavy-duty high-amp DC expansion bus for secondary 6.144 kWh pack coupling.' },
-    { id: 'right', label: 'Right Side', image: '/images/thumb_right.jpg', desc: 'High-speed forced exhaust ventilation ports with thermal automatic variable-speed fans.' },
-    { id: 'top', label: 'Top View', image: '/images/thumb_top.jpg', desc: 'Flush-recessed reinforced aluminum carrying handles and modular stacking lock guides.' }
+    { 
+      id: 'front', 
+      label: 'Front View', 
+      image: '/images/ps1_titan_studio.jpg', 
+      thumb: '/images/thumb_front.jpg', 
+      desc: 'Active display screen, 230V AC output sockets, DC switches, and quick-access breaker panel.' 
+    },
+    { 
+      id: 'left', 
+      label: 'Left Side (Inputs)', 
+      image: '/images/ps1_hero.jpg', 
+      thumb: '/images/thumb_left.jpg', 
+      desc: 'Dual MPPT solar PV inputs (12V–150V) and filtered intake cooling louvers with marine salt seals.' 
+    },
+    { 
+      id: 'rear', 
+      label: 'Rear View (DC Bus)', 
+      image: '/images/ps1_dual_stack_titan.jpg', 
+      thumb: '/images/thumb_rear.jpg', 
+      desc: 'Heavy-duty high-amp DC expansion bus for secondary 6.144 kWh pack coupling.' 
+    },
+    { 
+      id: 'right', 
+      label: 'Right Side (Exhaust)', 
+      image: '/images/mockup_hero_ps1.png', 
+      thumb: '/images/thumb_right.jpg', 
+      desc: 'High-speed forced exhaust ventilation ports with thermal automatic variable-speed fans.' 
+    },
+    { 
+      id: 'top', 
+      label: 'Top Architecture', 
+      image: '/images/sol_ps1.png', 
+      thumb: '/images/thumb_top.jpg', 
+      desc: 'Flush-recessed reinforced aluminum carrying handles, LiFePO₄ pack topology, and modular stacking lock guides.' 
+    }
   ];
 
   // Auto rotation interval for angle mode
@@ -34,21 +64,22 @@ export default function PS1ProductViewer() {
     if (viewMode !== '3d' || !mountRef.current) return;
 
     const currentMount = mountRef.current;
-    const width = currentMount.clientWidth;
-    const height = currentMount.clientHeight;
+    const width = currentMount.clientWidth || 800;
+    const height = currentMount.clientHeight || 500;
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050b0a);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(4, 2.5, 5);
+    camera.position.set(3.5, 2.2, 4.5);
+    camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     currentMount.appendChild(renderer.domElement);
 
     // Group for the PS1 Chassis
@@ -56,84 +87,120 @@ export default function PS1ProductViewer() {
     scene.add(ps1Group);
 
     // Main Chassis Body (Industrial Obsidian Graphite)
-    const bodyGeometry = new THREE.BoxGeometry(2.4, 1.8, 1.6);
+    const bodyGeometry = new THREE.BoxGeometry(2.4, 1.75, 1.55);
     const bodyMaterial = new THREE.MeshStandardMaterial({
-      color: 0x132019,
-      roughness: 0.35,
-      metalness: 0.85,
+      color: 0x111a16,
+      roughness: 0.32,
+      metalness: 0.88,
     });
     const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
     body.castShadow = true;
     body.receiveShadow = true;
     ps1Group.add(body);
 
-    // Front Display Bezel & Screen
-    const screenGeo = new THREE.PlaneGeometry(1.2, 0.6);
-    const screenMat = new THREE.MeshBasicMaterial({ color: 0x07110c });
+    // Anodized Aluminum Front Faceplate Frame
+    const bezelGeo = new THREE.BoxGeometry(2.26, 1.62, 0.04);
+    const bezelMat = new THREE.MeshStandardMaterial({ color: 0x0a110e, roughness: 0.45, metalness: 0.7 });
+    const bezel = new THREE.Mesh(bezelGeo, bezelMat);
+    bezel.position.set(0, 0, 0.78);
+    ps1Group.add(bezel);
+
+    // Front Display Screen with Canvas Telemetry Texture
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#040a07';
+    ctx.fillRect(0, 0, 512, 256);
+    ctx.strokeStyle = 'rgba(22, 163, 74, 0.35)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(8, 8, 496, 240);
+    ctx.fillStyle = '#A3FF35';
+    ctx.font = 'bold 28px monospace';
+    ctx.fillText('ADB LABS // PS1-CORE', 28, 52);
+    ctx.fillStyle = '#F5F7F2';
+    ctx.font = 'bold 64px sans-serif';
+    ctx.fillText('98%  6.14 kWh', 28, 138);
+    ctx.fillStyle = '#A3ADA5';
+    ctx.font = '22px monospace';
+    ctx.fillText('OUT: 230V 50Hz   PV: 1,420W   BMS: OK', 28, 206);
+    const screenTex = new THREE.CanvasTexture(canvas);
+
+    const screenGeo = new THREE.PlaneGeometry(1.35, 0.65);
+    const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
     const screenMesh = new THREE.Mesh(screenGeo, screenMat);
-    screenMesh.position.set(0, 0.3, 0.81);
+    screenMesh.position.set(0, 0.32, 0.805);
     ps1Group.add(screenMesh);
 
-    // Acid Lime Glowing LED Display Telemetry
-    const limeGlowGeo = new THREE.PlaneGeometry(1.1, 0.5);
-    const limeGlowMat = new THREE.MeshBasicMaterial({
-      color: 0xa3ff35,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.4
-    });
-    const limeMesh = new THREE.Mesh(limeGlowGeo, limeGlowMat);
-    limeMesh.position.set(0, 0.3, 0.815);
-    ps1Group.add(limeMesh);
+    // Acid Lime Accent Strip under Display
+    const stripGeo = new THREE.BoxGeometry(1.35, 0.025, 0.02);
+    const stripMat = new THREE.MeshStandardMaterial({ color: 0xa3ff35, emissive: 0xa3ff35, emissiveIntensity: 1.5 });
+    const stripMesh = new THREE.Mesh(stripGeo, stripMat);
+    stripMesh.position.set(0, -0.05, 0.805);
+    ps1Group.add(stripMesh);
 
-    // Front Output Socket Bank
-    const socketBankGeo = new THREE.BoxGeometry(1.8, 0.5, 0.05);
-    const socketBankMat = new THREE.MeshStandardMaterial({ color: 0x101c17, metalness: 0.6, roughness: 0.4 });
+    // Front Output Socket Bank + Dual AC Sockets + Anderson Port
+    const socketBankGeo = new THREE.BoxGeometry(1.9, 0.48, 0.04);
+    const socketBankMat = new THREE.MeshStandardMaterial({ color: 0x0d1512, metalness: 0.65, roughness: 0.4 });
     const socketBank = new THREE.Mesh(socketBankGeo, socketBankMat);
-    socketBank.position.set(0, -0.4, 0.81);
+    socketBank.position.set(0, -0.42, 0.79);
     ps1Group.add(socketBank);
 
+    [-0.55, -0.15, 0.25, 0.65].forEach((sx, i) => {
+      const portGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.05, 24);
+      const portMat = new THREE.MeshStandardMaterial({ color: i < 2 ? 0x1a2620 : 0x243028, metalness: 0.8, roughness: 0.3 });
+      const port = new THREE.Mesh(portGeo, portMat);
+      port.rotation.x = Math.PI / 2;
+      port.position.set(sx, -0.42, 0.81);
+      ps1Group.add(port);
+    });
+
+    // Side Cooling Louver Fins (Left & Right)
+    const finMat = new THREE.MeshStandardMaterial({ color: 0x1e2c25, metalness: 0.85, roughness: 0.25 });
+    for (let fy = -0.5; fy <= 0.5; fy += 0.16) {
+      const finGeo = new THREE.BoxGeometry(0.05, 0.06, 1.15);
+      const finL = new THREE.Mesh(finGeo, finMat);
+      finL.position.set(-1.21, fy, 0);
+      ps1Group.add(finL);
+      const finR = new THREE.Mesh(finGeo, finMat);
+      finR.position.set(1.21, fy, 0);
+      ps1Group.add(finR);
+    }
+
     // Corner Bumper Armor (Heavy-duty Marine Protection)
-    const bumperMat = new THREE.MeshStandardMaterial({ color: 0x091310, roughness: 0.8 });
+    const bumperMat = new THREE.MeshStandardMaterial({ color: 0x080e0c, roughness: 0.75, metalness: 0.3 });
     const cornerOffsets = [
-      [-1.22, 0, -0.82],
-      [1.22, 0, -0.82],
-      [-1.22, 0, 0.82],
-      [1.22, 0, 0.82],
+      [-1.2, 0, -0.78],
+      [1.2, 0, -0.78],
+      [-1.2, 0, 0.78],
+      [1.2, 0, 0.78],
     ];
     cornerOffsets.forEach(([x, y, z]) => {
-      const bumperGeo = new THREE.BoxGeometry(0.12, 1.85, 0.12);
+      const bumperGeo = new THREE.BoxGeometry(0.14, 1.82, 0.14);
       const bumper = new THREE.Mesh(bumperGeo, bumperMat);
       bumper.position.set(x, y, z);
       ps1Group.add(bumper);
     });
 
-    // 4 Heavy-duty Caster Wheels at base
-    const wheelGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.15, 24);
-    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x222625, roughness: 0.5, metalness: 0.6 });
-    const wheelPositions = [
-      [-0.9, -1.05, -0.6],
-      [0.9, -1.05, -0.6],
-      [-0.9, -1.05, 0.6],
-      [0.9, -1.05, 0.6],
-    ];
-    wheelPositions.forEach(([x, y, z]) => {
-      const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-      wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(x, y, z);
-      wheel.castShadow = true;
-      ps1Group.add(wheel);
+    // Integrated Rubberized Base Skid Rails (replaces stick legs)
+    const skidGeo = new THREE.BoxGeometry(2.3, 0.14, 0.24);
+    const skidMat = new THREE.MeshStandardMaterial({ color: 0x0a0f0d, roughness: 0.85, metalness: 0.2 });
+    [-0.58, 0.58].forEach((sz) => {
+      const skid = new THREE.Mesh(skidGeo, skidMat);
+      skid.position.set(0, -0.94, sz);
+      skid.castShadow = true;
+      ps1Group.add(skid);
     });
 
     // Recessed Top Aluminum Carry Handles
-    const handleGeo = new THREE.BoxGeometry(0.8, 0.08, 0.2);
-    const handleMat = new THREE.MeshStandardMaterial({ color: 0x8a9b90, metalness: 0.9, roughness: 0.2 });
+    const handleGeo = new THREE.BoxGeometry(0.85, 0.07, 0.18);
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0x9aa89f, metalness: 0.92, roughness: 0.18 });
     const handleFront = new THREE.Mesh(handleGeo, handleMat);
-    handleFront.position.set(0, 0.93, 0.4);
+    handleFront.position.set(0, 0.91, 0.42);
     ps1Group.add(handleFront);
 
     const handleRear = new THREE.Mesh(handleGeo, handleMat);
-    handleRear.position.set(0, 0.93, -0.4);
+    handleRear.position.set(0, 0.91, -0.42);
     ps1Group.add(handleRear);
 
     // Floor Reflection Grid
@@ -230,6 +297,7 @@ export default function PS1ProductViewer() {
     let animationFrameId;
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
+      if (document.hidden) return;
       if (!isDragging) {
         ps1Group.rotation.y += 0.004;
       }
@@ -256,30 +324,30 @@ export default function PS1ProductViewer() {
   const currentAngleObj = angles.find((a) => a.id === activeAngle) || angles[0];
 
   return (
-    <div className="w-full bg-[#091310] border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+    <div className="w-full bg-[#F8FAF9] border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
       
       {/* Viewer Mode Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div className="flex items-center gap-3">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#A3FF35] animate-pulse"></div>
+          <div className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse"></div>
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] font-bold">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#16A34A] font-bold">
               CAD Interactive Hardware Explorer
             </span>
-            <h4 className="text-xl sm:text-2xl font-bold font-heading text-white">
+            <h4 className="text-xl sm:text-2xl font-bold font-heading text-[#0B1310]">
               ADB Labs PS1 Platform
             </h4>
           </div>
         </div>
 
         {/* View Mode Toggle: 5-Angle CAD vs 3D WebGL */}
-        <div className="flex items-center gap-2 bg-[#101C17] p-1 rounded-full border border-white/10">
+        <div className="flex items-center gap-2 bg-[#F4F7F5] p-1 rounded-full border border-slate-200">
           <button
             onClick={() => setViewMode('angle')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
               viewMode === 'angle'
-                ? 'bg-[#A3FF35] text-black shadow-md font-bold'
-                : 'text-[#A3ADA5] hover:text-white'
+                ? 'bg-[#16A34A] text-white shadow-md font-bold'
+                : 'text-slate-600 hover:text-[#0B1310]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -289,8 +357,8 @@ export default function PS1ProductViewer() {
             onClick={() => setViewMode('3d')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
               viewMode === '3d'
-                ? 'bg-[#A3FF35] text-black shadow-md font-bold'
-                : 'text-[#A3ADA5] hover:text-white'
+                ? 'bg-[#16A34A] text-white shadow-md font-bold'
+                : 'text-slate-600 hover:text-[#0B1310]'
             }`}
           >
             <Box className="w-3.5 h-3.5" />
@@ -300,12 +368,12 @@ export default function PS1ProductViewer() {
       </div>
 
       {/* Main Stage */}
-      <div className="relative mt-6 aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl bg-[#050B0A] border border-white/10 overflow-hidden flex items-center justify-center">
+      <div className="relative mt-6 aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center">
         
         {viewMode === 'angle' ? (
           <div className="relative w-full h-full flex flex-col items-center justify-center p-6 sm:p-10">
             {/* Background Ambient Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#A3FF35]/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#16A34A]/5 rounded-full blur-3xl pointer-events-none"></div>
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -325,12 +393,12 @@ export default function PS1ProductViewer() {
             </AnimatePresence>
 
             {/* Technical Subsystem HUD overlay */}
-            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 p-4 rounded-xl bg-[#101C17]/90 border border-white/10 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
+            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 p-4 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
               <div>
-                <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold tracking-wider">
+                <span className="text-[10px] font-mono text-[#16A34A] uppercase font-bold tracking-wider">
                   Active View: {currentAngleObj.label}
                 </span>
-                <p className="text-xs text-[#A3ADA5] mt-0.5 max-w-xl">
+                <p className="text-xs text-slate-600 mt-0.5 max-w-xl">
                   {currentAngleObj.desc}
                 </p>
               </div>
@@ -339,8 +407,8 @@ export default function PS1ProductViewer() {
                   onClick={() => setIsRotating(!isRotating)}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono border transition flex items-center gap-1.5 ${
                     isRotating
-                      ? 'bg-[#A3FF35]/15 border-[#A3FF35] text-[#A3FF35]'
-                      : 'border-white/15 text-[#A3ADA5] hover:text-white'
+                      ? 'bg-[#16A34A]/15 border-[#16A34A] text-[#16A34A]'
+                      : 'border-slate-200 text-slate-600 hover:text-[#0B1310]'
                   }`}
                 >
                   <RotateCw className={`w-3 h-3 ${isRotating ? 'animate-spin' : ''}`} />
@@ -354,11 +422,11 @@ export default function PS1ProductViewer() {
             <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
             
             {/* 3D Canvas Controls Prompt */}
-            <div className="absolute top-4 left-4 p-3 rounded-xl bg-[#101C17]/85 border border-white/10 backdrop-blur-md text-left text-xs pointer-events-none">
-              <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold block">
+            <div className="absolute top-4 left-4 p-3 rounded-xl bg-white/90 border border-slate-200 backdrop-blur-md text-left text-xs pointer-events-none">
+              <span className="text-[10px] font-mono text-[#16A34A] uppercase font-bold block">
                 Three.js WebGL Interactive View
               </span>
-              <span className="text-[#A3ADA5] text-[11px] mt-0.5 block">
+              <span className="text-slate-600 text-[11px] mt-0.5 block">
                 Click & drag mouse or swipe to rotate 3D chassis 360°
               </span>
             </div>
@@ -369,7 +437,7 @@ export default function PS1ProductViewer() {
       {/* Angle Selector Tabs */}
       {viewMode === 'angle' && (
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6">
-          {angles.map((ang) => {
+          {angles.map((ang, idx) => {
             const isSelected = activeAngle === ang.id;
             return (
               <button
@@ -379,17 +447,21 @@ export default function PS1ProductViewer() {
                   setIsRotating(false);
                 }}
                 className={`p-3 rounded-2xl border text-left transition flex items-center gap-3 ${
+                  idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+                } ${
                   isSelected
-                    ? 'bg-[#101C17] border-[#A3FF35] text-white shadow-[0_0_15px_rgba(163,255,55,0.15)]'
-                    : 'bg-[#050B0A]/60 border-white/10 text-[#A3ADA5] hover:border-white/25 hover:text-white'
+                    ? 'bg-[#F4F7F5] border-[#16A34A] text-[#0B1310] shadow-[0_0_15px_rgba(22,163,74,0.15)]'
+                    : 'bg-[#F8FAF9] border-slate-200 text-slate-600 hover:border-white/25 hover:text-[#0B1310]'
                 }`}
               >
-                <div className="w-10 h-10 rounded-lg overflow-hidden bg-black/60 border border-white/10 flex-shrink-0 flex items-center justify-center p-1">
-                  <img src={ang.image} alt={ang.label} className="max-h-full max-w-full object-contain" />
+                <div className="w-10 h-10 rounded-lg overflow-hidden bg-white border border-slate-200 flex-shrink-0 flex items-center justify-center">
+                  <img src={ang.image} alt={ang.label} className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <div className="text-xs font-bold leading-tight">{ang.label}</div>
-                  <div className="text-[9px] font-mono text-[#68776D] uppercase">Selected CAD</div>
+                  <div className={`text-[9px] font-mono uppercase mt-0.5 ${isSelected ? 'text-[#16A34A] font-bold' : 'text-slate-500'}`}>
+                    {isSelected ? 'Selected CAD' : 'Inspect View'}
+                  </div>
                 </div>
               </button>
             );
@@ -398,26 +470,26 @@ export default function PS1ProductViewer() {
       )}
 
       {/* Quick Specs Badges Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/10 text-left">
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-white/10">
-          <div className="text-[10px] font-mono text-[#68776D] uppercase">Continuous Rating</div>
-          <div className="text-lg font-bold font-heading text-white mt-0.5">3.0 kW Pure Sine</div>
-          <div className="text-[11px] text-[#A3FF35]">6 kW Inrush Surge</div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-200 text-left">
+        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
+          <div className="text-[10px] font-mono text-slate-500 uppercase">Continuous Rating</div>
+          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">3.0 kW Pure Sine</div>
+          <div className="text-[11px] text-[#16A34A]">6 kW Inrush Surge</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-white/10">
-          <div className="text-[10px] font-mono text-[#68776D] uppercase">Core Capacity</div>
-          <div className="text-lg font-bold font-heading text-white mt-0.5">6.144 kWh LFP</div>
-          <div className="text-[11px] text-[#A3ADA5]">Expandable to 12.288 kWh</div>
+        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
+          <div className="text-[10px] font-mono text-slate-500 uppercase">Core Capacity</div>
+          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">6.144 kWh LFP</div>
+          <div className="text-[11px] text-slate-600">Expandable to 12.288 kWh</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-white/10">
-          <div className="text-[10px] font-mono text-[#68776D] uppercase">Solar Absorption</div>
-          <div className="text-lg font-bold font-heading text-white mt-0.5">2,880 Wp Max</div>
-          <div className="text-[11px] text-[#A3FF35]">Dual 12V–150V MPPT</div>
+        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
+          <div className="text-[10px] font-mono text-slate-500 uppercase">Solar Absorption</div>
+          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">2,880 Wp Max</div>
+          <div className="text-[11px] text-[#16A34A]">Dual 12V–150V MPPT</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-white/10">
-          <div className="text-[10px] font-mono text-[#68776D] uppercase">Cell Longevity</div>
-          <div className="text-lg font-bold font-heading text-white mt-0.5">3,500+ Cycles</div>
-          <div className="text-[11px] text-[#A3ADA5]">To 80% Initial Capacity</div>
+        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
+          <div className="text-[10px] font-mono text-slate-500 uppercase">Cell Longevity</div>
+          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">3,500+ Cycles</div>
+          <div className="text-[11px] text-slate-600">To 80% Initial Capacity</div>
         </div>
       </div>
 

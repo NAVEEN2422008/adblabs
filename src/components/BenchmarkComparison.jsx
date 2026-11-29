@@ -15,7 +15,7 @@ export default function BenchmarkComparison() {
   }, [isSimulatingAudio]);
 
   return (
-    <section id="benchmark" className="py-20 bg-[#060709] relative overflow-hidden border-t border-[#141824]">
+    <section id="benchmark" className="py-20 bg-white relative overflow-hidden border-t border-[#141824]">
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-green-500/5 rounded-full blur-[160px] pointer-events-none"></div>
 
@@ -23,16 +23,16 @@ export default function BenchmarkComparison() {
         
         {/* Section Header (EcoFlow Titan "Why Now" style) */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-green-400 text-xs font-mono uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#16A34A] text-xs font-mono uppercase tracking-wider">
             <Zap className="w-3.5 h-3.5" />
             <span>THE OFF-GRID REVOLUTION</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Power Everything. <span className="text-green-400">Ditch the Diesel.</span>
+          <h2 className="text-3xl sm:text-5xl font-black text-[#0B1310] tracking-tight">
+            Power Everything. <span className="text-[#16A34A]">Ditch the Diesel.</span>
           </h2>
 
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
             Traditional generators bring high fuel bills, toxic exhaust smoke, and deafening noise. ADB Labs PS1 delivers pure, silent, modular LiFePO₄ energy that pays for itself.
           </p>
         </div>
@@ -42,13 +42,13 @@ export default function BenchmarkComparison() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSimulatingAudio(!isSimulatingAudio)}
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-green-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white border border-slate-200 text-[#16A34A] hover:text-[#0B1310] transition-colors"
               title="Toggle Live Audio Visualizer"
             >
-              {isSimulatingAudio ? <Volume2 className="w-5 h-5 text-green-400" /> : <VolumeX className="w-5 h-5 text-slate-500" />}
+              {isSimulatingAudio ? <Volume2 className="w-5 h-5 text-[#16A34A]" /> : <VolumeX className="w-5 h-5 text-slate-500" />}
             </button>
             <div className="text-left font-mono">
-              <span className="text-xs text-slate-300 font-bold block">ACOUSTIC NOISE & EMISSIONS SENSOR</span>
+              <span className="text-xs text-slate-700 font-bold block">ACOUSTIC NOISE & EMISSIONS SENSOR</span>
               <span className="text-[10px] text-slate-500">Live Decibel (dB) Sound Pressure Comparison</span>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function BenchmarkComparison() {
             <span className="text-slate-600">VS</span>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-green-400"></span>
-              <span className="text-green-400 font-bold">0 dB (PS1 SILENT)</span>
+              <span className="text-[#16A34A] font-bold">0 dB (PS1 SILENT)</span>
             </div>
           </div>
         </div>
@@ -75,11 +75,11 @@ export default function BenchmarkComparison() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl bg-[#0c0e14] border border-slate-800/80 p-6 sm:p-8 flex flex-col justify-between"
+            className="rounded-3xl bg-[#0c0e14] border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                <span className="text-xs font-mono uppercase text-slate-400 font-bold">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+                <span className="text-xs font-mono uppercase text-slate-600 font-bold">
                   CONVENTIONAL OPTION
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-red-950/60 text-red-400 border border-red-800/60">
@@ -90,12 +90,12 @@ export default function BenchmarkComparison() {
               <h3 className="text-2xl font-bold text-slate-200 mt-4">
                 Traditional Diesel Generators
               </h3>
-              <p className="text-xs text-slate-400 mt-1 mb-6">
+              <p className="text-xs text-slate-600 mt-1 mb-6">
                 Noisy, toxic, continuous operating expense with high mechanical maintenance.
               </p>
 
               {/* Animated Diesel Soundwave Bar */}
-              <div className="p-4 rounded-xl bg-black/60 border border-red-950/50 mb-6 space-y-2">
+              <div className="p-4 rounded-xl bg-[#F4F7F5] border border-red-950/50 mb-6 space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-red-400 font-bold flex items-center gap-1.5">
                     <Flame className="w-3.5 h-3.5" /> ACOUSTIC SPECTRUM: 78 dB
@@ -115,41 +115,41 @@ export default function BenchmarkComparison() {
 
               {/* Benchmark Metrics */}
               <div className="space-y-4">
-                <div className="p-3.5 rounded-xl bg-black/40 border border-slate-900 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-100 border border-slate-900 flex items-start gap-3">
                   <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-slate-400">OPERATING COST</div>
-                    <div className="text-sm font-bold text-slate-300">Continuous Fuel Drain (₹10,000+/Month)</div>
+                    <div className="text-xs font-mono text-slate-600">OPERATING COST</div>
+                    <div className="text-sm font-bold text-slate-700">Continuous Fuel Drain (₹10,000+/Month)</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-black/40 border border-slate-900 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-100 border border-slate-900 flex items-start gap-3">
                   <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-slate-400">NOISE & POLLUTION</div>
-                    <div className="text-sm font-bold text-slate-300">Deafening 78dB+ Noise & Black Diesel Fumes</div>
+                    <div className="text-xs font-mono text-slate-600">NOISE & POLLUTION</div>
+                    <div className="text-sm font-bold text-slate-700">Deafening 78dB+ Noise & Black Diesel Fumes</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-black/40 border border-slate-900 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-100 border border-slate-900 flex items-start gap-3">
                   <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-slate-400">MAINTENANCE & RELIABILITY</div>
-                    <div className="text-sm font-bold text-slate-300">Engine Oil Changes, Spark Plugs & Filter Breakdowns</div>
+                    <div className="text-xs font-mono text-slate-600">MAINTENANCE & RELIABILITY</div>
+                    <div className="text-sm font-bold text-slate-700">Engine Oil Changes, Spark Plugs & Filter Breakdowns</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-black/40 border border-slate-900 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-100 border border-slate-900 flex items-start gap-3">
                   <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-slate-400">INTELLIGENCE</div>
-                    <div className="text-sm font-bold text-slate-300">Zero Telemetry, No Solar MPPT Integration</div>
+                    <div className="text-xs font-mono text-slate-600">INTELLIGENCE</div>
+                    <div className="text-sm font-bold text-slate-700">Zero Telemetry, No Solar MPPT Integration</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-800 text-[11px] font-mono text-slate-500">
+            <div className="mt-8 pt-4 border-t border-slate-200 text-[11px] font-mono text-slate-500">
               AVERAGE LIFESPAN: 2-3 YEARS BEFORE REBUILD
             </div>
           </motion.div>
@@ -166,16 +166,16 @@ export default function BenchmarkComparison() {
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-500 via-emerald-400 to-teal-400"></div>
 
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                <span className="text-xs font-mono uppercase text-green-400 font-bold">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+                <span className="text-xs font-mono uppercase text-[#16A34A] font-bold">
                   ADB LABS PS1 ARCHITECTURE
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-green-950 text-green-400 border border-green-700 font-bold">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-green-950 text-[#16A34A] border border-green-700 font-bold">
                   100% CLEAN & SILENT
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold text-white mt-4">
+              <h3 className="text-2xl font-bold text-[#0B1310] mt-4">
                 ADB Labs PS1 Modular System
               </h3>
               <p className="text-xs text-green-300/80 mt-1 mb-6">
@@ -183,9 +183,9 @@ export default function BenchmarkComparison() {
               </p>
 
               {/* Silent Flatline Waveform Bar */}
-              <div className="p-4 rounded-xl bg-black/60 border border-green-500/30 mb-6 space-y-2">
+              <div className="p-4 rounded-xl bg-[#F4F7F5] border border-green-500/30 mb-6 space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-green-400 font-bold flex items-center gap-1.5">
+                  <span className="text-[#16A34A] font-bold flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5" /> ACOUSTIC SPECTRUM: 0 dB
                   </span>
                   <span className="text-green-300/70 text-[10px]">SOLID-STATE WHISPER SILENT</span>
@@ -197,41 +197,41 @@ export default function BenchmarkComparison() {
 
               {/* Benchmark Metrics */}
               <div className="space-y-4">
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-green-500/30 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-white/80 border border-green-500/30 flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-green-400 font-bold">OPERATING COST</div>
-                    <div className="text-sm font-bold text-white">₹0 Fuel Cost (100% Free Solar Energy)</div>
+                    <div className="text-xs font-mono text-[#16A34A] font-bold">OPERATING COST</div>
+                    <div className="text-sm font-bold text-[#0B1310]">₹0 Fuel Cost (100% Free Solar Energy)</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-green-500/30 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-white/80 border border-green-500/30 flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-green-400 font-bold">SILENT OPERATION</div>
-                    <div className="text-sm font-bold text-white">Zero Noise (0 dB) & Zero Harmful Emissions</div>
+                    <div className="text-xs font-mono text-[#16A34A] font-bold">SILENT OPERATION</div>
+                    <div className="text-sm font-bold text-[#0B1310]">Zero Noise (0 dB) & Zero Harmful Emissions</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-green-500/30 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-white/80 border border-green-500/30 flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-green-400 font-bold">LONGEVITY & SAFETY</div>
-                    <div className="text-sm font-bold text-white">4,000+ Deep Cycles (10+ Year Lifespan LFP Cells)</div>
+                    <div className="text-xs font-mono text-[#16A34A] font-bold">LONGEVITY & SAFETY</div>
+                    <div className="text-sm font-bold text-[#0B1310]">4,000+ Deep Cycles (10+ Year Lifespan LFP Cells)</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-green-500/30 flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-white/80 border border-green-500/30 flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-mono text-green-400 font-bold">MODULAR EXPANSION</div>
-                    <div className="text-sm font-bold text-white">Expand from 6.144 kWh to 12.288 kWh Instantly</div>
+                    <div className="text-xs font-mono text-[#16A34A] font-bold">MODULAR EXPANSION</div>
+                    <div className="text-sm font-bold text-[#0B1310]">Expand from 6.144 kWh to 12.288 kWh Instantly</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-green-400">
+            <div className="mt-8 pt-4 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono text-[#16A34A]">
               <span>FINANCIAL PAYBACK: UNDER 2 YEARS</span>
               <span className="font-bold">VERIFIED FIELD RESULTS →</span>
             </div>

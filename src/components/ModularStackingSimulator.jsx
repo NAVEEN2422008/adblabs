@@ -12,10 +12,10 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
   const solarRecommendation = bays === 1 ? '1.44 kWp (2x 720W Bifacial)' : '2.88 kWp (4x 720W Bifacial)';
 
   return (
-    <div className="rounded-[32px] bg-gradient-to-b from-[#0e121a] to-[#07090e] border border-white/[0.1] p-6 sm:p-10 backdrop-blur-2xl shadow-2xl relative overflow-hidden text-left">
+    <div className="rounded-[32px] bg-gradient-to-b from-[#0e121a] to-[#07090e] border border-slate-200 p-6 sm:p-10 backdrop-blur-2xl shadow-2xl relative overflow-hidden text-left">
       
       {/* Top Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-white/[0.08] gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-slate-200 gap-4">
         <div>
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-[#38bdf8]" />
@@ -23,7 +23,7 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
               MODULAR HARDWARE CONFIGURATOR // QUICK-CONNECT DC BUS
             </span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1310] mt-1">
             Build Your Commercial Energy Stack
           </h3>
           <p className="text-[#83868a] text-xs sm:text-sm mt-1">
@@ -32,11 +32,11 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
         </div>
 
         {/* Stack Control Switcher */}
-        <div className="flex items-center gap-2 p-1.5 rounded-full bg-white/[0.04] border border-white/10 self-start lg:self-center">
+        <div className="flex items-center gap-2 p-1.5 rounded-full bg-slate-100 border border-slate-200 self-start lg:self-center">
           <button
             onClick={() => setBays(1)}
             className={`px-4 py-2 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
-              bays === 1 ? 'bg-white text-black shadow-lg' : 'text-neutral-400 hover:text-white'
+              bays === 1 ? 'bg-white text-black shadow-lg' : 'text-slate-600 hover:text-[#0B1310]'
             }`}
           >
             <Battery className="w-3.5 h-3.5" />
@@ -45,7 +45,7 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
           <button
             onClick={() => setBays(2)}
             className={`px-4 py-2 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
-              bays === 2 ? 'bg-[#38bdf8] text-black shadow-lg font-extrabold' : 'text-neutral-400 hover:text-white'
+              bays === 2 ? 'bg-[#38bdf8] text-black shadow-lg font-extrabold' : 'text-slate-600 hover:text-[#0B1310]'
             }`}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -58,9 +58,9 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8">
         
         {/* Left: Interactive Assembly Rig */}
-        <div className="lg:col-span-6 bg-black/60 rounded-3xl border border-white/[0.06] p-6 sm:p-8 flex flex-col items-center justify-center relative min-h-[420px] bg-cad-grid cad-corner-tl">
+        <div className="lg:col-span-6 bg-[#F4F7F5] rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col items-center justify-center relative min-h-[420px] bg-cad-grid cad-corner-tl">
           
-          <div className="w-full flex items-center justify-between text-[10px] font-mono text-[#83868a] pb-4 mb-4 border-b border-white/[0.06]">
+          <div className="w-full flex items-center justify-between text-[10px] font-mono text-[#83868a] pb-4 mb-4 border-b border-slate-200">
             <span>STAGING BAY: {bays === 1 ? 'SINGLE 1U' : 'DUAL STACK 2U'}</span>
             <span className="text-emerald-400 font-bold flex items-center gap-1">
               <Lock className="w-3 h-3" />
@@ -74,15 +74,15 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
             {/* Top Module: PS1 Main Unit */}
             <motion.div 
               layout
-              className="w-full p-4 rounded-2xl bg-gradient-to-r from-neutral-900 to-neutral-800 border border-white/20 shadow-xl flex items-center justify-between"
+              className="w-full p-4 rounded-2xl bg-gradient-to-r from-neutral-900 to-neutral-800 border border-slate-300 shadow-xl flex items-center justify-between"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-black/60 border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8] font-mono font-bold text-xs">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F7F5] border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8] font-mono font-bold text-xs">
                   01
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-white block">PS1 Master Power Station</span>
-                  <span className="text-[10px] text-neutral-400 font-mono">3kW Pure Sine · Dual MPPT · 6.144 kWh Core</span>
+                  <span className="text-xs font-bold text-[#0B1310] block">PS1 Master Power Station</span>
+                  <span className="text-[10px] text-slate-600 font-mono">3kW Pure Sine · Dual MPPT · 6.144 kWh Core</span>
                 </div>
               </div>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -120,8 +120,8 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
                       02
                     </div>
                     <div>
-                      <span className="text-xs font-bold text-white block">PS1 Secondary Expansion Pack</span>
-                      <span className="text-[10px] text-neutral-300 font-mono">+6.144 kWh Automotive LiFePO₄ · Auto-Balance</span>
+                      <span className="text-xs font-bold text-[#0B1310] block">PS1 Secondary Expansion Pack</span>
+                      <span className="text-[10px] text-slate-700 font-mono">+6.144 kWh Automotive LiFePO₄ · Auto-Balance</span>
                     </div>
                   </div>
                   <span className="text-[10px] font-mono text-[#38bdf8] font-bold">+6.144 kWh</span>
@@ -130,37 +130,37 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
             </AnimatePresence>
 
             {/* Base: Heavy-Duty Industrial Caster Base */}
-            <div className="w-full p-3 rounded-xl bg-neutral-950 border border-white/10 flex items-center justify-between text-[10px] font-mono text-neutral-500">
+            <div className="w-full p-3 rounded-xl bg-neutral-950 border border-slate-200 flex items-center justify-between text-[10px] font-mono text-neutral-500">
               <span>HEAVY-DUTY CASTER BASE // 360° LOCKING MOBILITY</span>
-              <span className="text-neutral-400">RATED 350 KG</span>
+              <span className="text-slate-600">RATED 350 KG</span>
             </div>
 
           </div>
 
           {/* Quick-action configuration toggle */}
-          <div className="mt-4 pt-4 border-t border-white/[0.06] w-full flex items-center justify-between text-xs font-mono">
+          <div className="mt-4 pt-4 border-t border-slate-200 w-full flex items-center justify-between text-xs font-mono">
             <span className="text-[#83868a]">PHYSICAL FORM FACTOR:</span>
-            <span className="text-white font-bold">{bays === 1 ? 'Single Portable Unit' : 'Stacked Dual Modular Tower'}</span>
+            <span className="text-[#0B1310] font-bold">{bays === 1 ? 'Single Portable Unit' : 'Stacked Dual Modular Tower'}</span>
           </div>
         </div>
 
         {/* Right: Technical Output & Payback Metrics */}
         <div className="lg:col-span-6 space-y-6">
           
-          <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl">
+          <div className="p-6 sm:p-8 rounded-3xl bg-slate-100 border border-slate-200 backdrop-blur-xl">
             <div className="text-xs font-mono uppercase text-[#38bdf8] font-bold mb-1">
               Configuration Specification
             </div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-white">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0B1310]">
               {capacityKwh} kWh Capacity
             </div>
-            <p className="text-xs text-neutral-400 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-600 mt-2 leading-relaxed">
               {bays === 1 
                 ? 'Standard configuration designed for light retail, daytime food stalls, and emergency residential circuits.'
                 : 'Heavy-duty expanded configuration built for continuous 24/7 coastal seafood stalls, high-surge waffle irons, and severe power cut regions.'}
             </p>
 
-            <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/[0.08] text-left">
+            <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-200 text-left">
               <div>
                 <span className="text-[10px] font-mono text-[#83868a] uppercase block">Deep Chiller (280W) Runtime</span>
                 <div className="text-2xl font-black text-[#adceff] font-mono mt-0.5">{chillerHours} Hours</div>
@@ -174,17 +174,17 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+            <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
               <span className="text-[#83868a]">RECOMMENDED SOLAR ARRAY:</span>
-              <span className="text-white font-bold">{solarRecommendation}</span>
+              <span className="text-[#0B1310] font-bold">{solarRecommendation}</span>
             </div>
           </div>
 
           {/* Direct CTA for Configured Package */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200">
             <div>
-              <span className="text-xs font-bold text-white block">Ready for On-Site Energy Audit?</span>
-              <span className="text-[10px] text-neutral-400 font-mono">Chennai & Tamil Nadu commercial installation queue</span>
+              <span className="text-xs font-bold text-[#0B1310] block">Ready for On-Site Energy Audit?</span>
+              <span className="text-[10px] text-slate-600 font-mono">Chennai & Tamil Nadu commercial installation queue</span>
             </div>
             <button
               onClick={() => onSelectPackage && onSelectPackage(bays === 1 ? 'Shop 1 Standard System (6.144 kWh)' : 'Shop 2 Expanded Heavy-Duty (12.288 kWh)')}

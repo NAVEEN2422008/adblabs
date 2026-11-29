@@ -71,7 +71,7 @@ export default function OurSolutionsBento({ onSelectSolution }) {
             transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -6 }}
             onClick={() => handleScroll(item.anchor)}
-            className="group rounded-[32px] p-8 sm:p-10 bg-[#090b10] border border-white/[0.08] hover:border-[#38bdf8]/40 transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer shadow-2xl"
+            className="group rounded-[32px] p-8 sm:p-10 bg-[#F8FAF9] border border-slate-200 hover:border-[#38bdf8]/40 transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer shadow-2xl"
           >
             {/* Top ambient corner glow */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-[#38bdf8]/5 rounded-full blur-3xl group-hover:bg-[#38bdf8]/15 transition pointer-events-none"></div>
@@ -82,21 +82,21 @@ export default function OurSolutionsBento({ onSelectSolution }) {
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#38bdf8] bg-[#38bdf8]/10 px-3 py-1 rounded-full font-bold border border-[#38bdf8]/20">
                   {item.badge}
                 </span>
-                <span className="text-xs font-mono font-bold text-white bg-white/[0.05] px-2.5 py-0.5 rounded-full border border-white/10">
+                <span className="text-xs font-mono font-bold text-[#0B1310] bg-white/[0.05] px-2.5 py-0.5 rounded-full border border-slate-200">
                   {item.stats}
                 </span>
               </div>
 
               {/* Title & Tagline */}
-              <h3 className="text-2xl sm:text-3xl font-black text-white group-hover:text-[#38bdf8] transition-colors leading-tight">
+              <h3 className="text-2xl sm:text-3xl font-black text-[#0B1310] group-hover:text-[#38bdf8] transition-colors leading-tight">
                 {item.title}
               </h3>
-              <p className="text-neutral-400 text-xs sm:text-sm mt-2 leading-relaxed">
+              <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
                 {item.desc}
               </p>
 
               {/* Visual Hardware Showcase Frame */}
-              <div className="relative aspect-[16/10] my-6 rounded-2xl overflow-hidden bg-black/60 border border-white/[0.06] flex items-center justify-center p-3 group-hover:border-white/20 transition">
+              <div className="relative aspect-[16/10] my-6 rounded-2xl overflow-hidden bg-[#F4F7F5] border border-slate-200 flex items-center justify-center p-3 group-hover:border-slate-300 transition">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -105,9 +105,9 @@ export default function OurSolutionsBento({ onSelectSolution }) {
               </div>
 
               {/* Features List */}
-              <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+              <div className="space-y-2 pt-2 border-t border-slate-200">
                 {item.features.map((feat, fIdx) => (
-                  <div key={fIdx} className="flex items-center gap-2 text-xs text-neutral-300">
+                  <div key={fIdx} className="flex items-center gap-2 text-xs text-slate-700">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#38bdf8] flex-shrink-0" />
                     <span>{feat}</span>
                   </div>
@@ -116,11 +116,11 @@ export default function OurSolutionsBento({ onSelectSolution }) {
             </div>
 
             {/* Bottom Explore Button */}
-            <div className="mt-8 pt-5 border-t border-white/[0.08] flex items-center justify-between">
-              <span className="text-xs font-bold text-white group-hover:text-[#38bdf8] transition flex items-center gap-1.5">
+            <div className="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between">
+              <span className="text-xs font-bold text-[#0B1310] group-hover:text-[#38bdf8] transition flex items-center gap-1.5">
                 <span>Explore Solution</span>
               </span>
-              <div className="w-9 h-9 rounded-full bg-white/[0.06] group-hover:bg-[#38bdf8] group-hover:text-black text-white flex items-center justify-center transition shadow">
+              <div className="w-9 h-9 rounded-full bg-white/[0.06] group-hover:bg-[#38bdf8] group-hover:text-black text-[#0B1310] flex items-center justify-center transition shadow">
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
               </div>
             </div>
