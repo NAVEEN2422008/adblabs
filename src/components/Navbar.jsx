@@ -46,15 +46,16 @@ export default function Navbar({ activeView, setActiveView, onOpenQuote }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Brand Logo - Exact Mockup Style */}
+          {/* Brand Logo */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2.5 text-left group focus:outline-none"
+            className="flex items-center text-left group focus:outline-none"
           >
-            <span className="text-xl sm:text-2xl font-black tracking-wider text-white group-hover:text-green-400 transition-colors uppercase">
-              ADB LABS
-            </span>
-            <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_10px_#22c55e] animate-pulse"></span>
+            <img 
+              src="/images/adblabs_logo.png" 
+              alt="ADB LABS" 
+              className="h-6 sm:h-7.5 w-auto object-contain hover:opacity-90 transition-opacity" 
+            />
           </button>
 
           {/* Desktop Navigation Links matching Mockup */}

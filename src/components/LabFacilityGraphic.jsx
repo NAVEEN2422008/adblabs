@@ -98,9 +98,8 @@ export default function LabFacilityGraphic({ className = "" }) {
           letterSpacing="0.08em" 
           textAnchor="middle"
         >
-          ADB LABS
+          ADB <tspan fill="#A3FF35">LABS</tspan>
         </text>
-        <circle cx="480" cy="85" r="4" fill="#22c55e" filter="url(#logoGlow)" />
         
         <text 
           x="400" 

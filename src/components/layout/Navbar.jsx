@@ -42,25 +42,12 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
         
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-[#A3FF35] to-[#6DEB38] p-[1.5px] shadow-[0_0_15px_rgba(163,255,55,0.2)]">
-            <div className="w-full h-full bg-[#050B0A] rounded-[10px] flex items-center justify-center">
-              <span className="font-heading font-extrabold text-[#A3FF35] text-sm tracking-tight">
-                ADB
-              </span>
-            </div>
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-lg tracking-tight text-[#F5F7F2] group-hover:text-white transition">
-                ADB LABS
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A3FF35] animate-pulse"></span>
-            </div>
-            <span className="text-[9px] font-mono tracking-widest text-[#68776D] uppercase -mt-1">
-              ENERGY · ROBOTICS · R&D
-            </span>
-          </div>
+        <Link to="/" className="flex items-center group focus:outline-none py-1">
+          <img 
+            src="/images/adblabs_logo.png" 
+            alt="ADB LABS" 
+            className="h-6 sm:h-7.5 w-auto object-contain hover:opacity-90 transition-opacity" 
+          />
         </Link>
 
         {/* Desktop Navigation */}

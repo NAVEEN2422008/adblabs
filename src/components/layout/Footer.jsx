@@ -12,22 +12,12 @@ export default function Footer() {
           
           {/* Brand & Overview Column */}
           <div className="lg:col-span-2 space-y-6 text-left">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-[#A3FF35] to-[#6DEB38] p-[1.5px] shadow-[0_0_15px_rgba(163,255,55,0.2)]">
-                <div className="w-full h-full bg-[#050B0A] rounded-[10px] flex items-center justify-center">
-                  <span className="font-heading font-extrabold text-[#A3FF35] text-sm tracking-tight">
-                    ADB
-                  </span>
-                </div>
-              </div>
-              <div>
-                <span className="font-heading font-bold text-xl tracking-tight text-white block">
-                  ADB LABS
-                </span>
-                <span className="text-[9px] font-mono tracking-widest text-[#68776D] uppercase block -mt-1">
-                  ENERGY · ROBOTICS · R&D
-                </span>
-              </div>
+            <Link to="/" className="inline-block focus:outline-none">
+              <img 
+                src="/images/adblabs_logo.png" 
+                alt="ADB LABS" 
+                className="h-7 sm:h-8 w-auto object-contain hover:opacity-90 transition-opacity" 
+              />
             </Link>
 
             <p className="text-[#A3ADA5] text-sm leading-relaxed max-w-sm">

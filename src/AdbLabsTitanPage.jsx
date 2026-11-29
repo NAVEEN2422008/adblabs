@@ -292,27 +292,14 @@ export default function AdbLabsTitanPage({ onNavigateToMember }) {
           
           {/* Brand Logo & Model Label */}
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('overview')}>
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-b from-white to-neutral-500 p-[1px] shadow-sm">
-              <div className="w-full h-full bg-black rounded-[11px] flex items-center justify-center">
-                <span className="font-extrabold text-white text-xs sm:text-sm tracking-tight">
-                  ADB
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <div>
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
-                  ADB LABS
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse"></span>
-                </span>
-                <span className="block text-[8px] sm:text-[9px] tracking-widest text-[#83868a] uppercase -mt-0.5">
-                  PS1 TITAN SERIES
-                </span>
-              </div>
-              <span className="hidden sm:inline-block bg-white/[0.06] text-[#adceff] border border-[#adceff]/20 text-[9px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider ml-1">
-                Pilot Live
-              </span>
-            </div>
+            <img 
+              src="/images/adblabs_logo.png" 
+              alt="ADB LABS" 
+              className="h-6 sm:h-7.5 w-auto object-contain hover:opacity-90 transition-opacity" 
+            />
+            <span className="hidden sm:inline-block bg-white/[0.06] text-[#adceff] border border-[#adceff]/20 text-[9px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider ml-1">
+              Pilot Live
+            </span>
           </div>
 
           {/* Desktop Navigation Links with Active Spring Indicator */}

@@ -358,9 +358,13 @@ export default function MemberPortfolio({ employeeCode, member: propMember, onBa
           <div className="flex items-center gap-3">
             <button 
               onClick={() => window.location.href = '/'}
-              className="text-2xl font-black tracking-tighter text-white font-heading hover:opacity-80 transition-opacity"
+              className="hover:opacity-80 transition-opacity flex items-center focus:outline-none"
             >
-              ADB
+              <img 
+                src="/images/adblabs_logo.png" 
+                alt="ADB LABS" 
+                className="h-5 sm:h-6 w-auto object-contain" 
+              />
             </button>
             <span className="text-zinc-600">/</span>
             <span className={`text-xs font-mono uppercase tracking-widest font-semibold ${

@@ -16,11 +16,12 @@ export default function Footer({ onNavigate, onOpenQuote }) {
           
           {/* Col 1: Brand & Tagline (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-black tracking-wider text-white uppercase">
-                ADB LABS
-              </span>
-              <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>
+            <div className="flex items-center">
+              <img 
+                src="/images/adblabs_logo.png" 
+                alt="ADB LABS" 
+                className="h-7 sm:h-8 w-auto object-contain" 
+              />
             </div>
 
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
