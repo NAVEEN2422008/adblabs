@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ArrowRight, ShieldCheck, Code2, Users, X, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Code2, Users, X, Send, CheckCircle2 } from 'lucide-react';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -8,7 +8,7 @@ export default function Footer() {
 
   const submit = (e) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim()) return;
     setDone(true);
     setTimeout(() => setDone(false), 3000);
     setEmail('');
@@ -39,7 +39,6 @@ export default function Footer() {
       title: 'R&D & Engineering',
       links: [
         { label: 'Robotics & AI Division', to: '/robotics-rd' },
-        { label: '6-Week Internship', to: '/internship' },
         { label: 'Engineering Projects', to: '/projects' },
         { label: 'About ADB Labs', to: '/about' },
         { label: 'Contact Engineering', to: '/contact' },
@@ -48,50 +47,62 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#F8FAF9] text-[#0B1310] pt-20 pb-10 overflow-hidden border-t border-slate-200">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#16A34A]/40 to-transparent" />
+    <footer className="relative bg-[#050B0A] text-[#F5F7F2] pt-20 pb-10 overflow-hidden border-t border-white/10">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#A3FF35]/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-slate-200">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-white/10">
           {/* Brand + contact */}
           <div className="lg:col-span-2 space-y-6">
-            <Link to="/" className="inline-block focus:outline-none py-1">
+            <Link to="/" className="inline-block focus:outline-none py-1" aria-label="ADB LABS Home">
               <img 
-                src="/images/adblabs_logo_light.png" 
+                src="/images/adblabs_logo.png" 
                 alt="ADB LABS" 
                 className="h-7 sm:h-8 w-auto object-contain hover:opacity-90 transition-opacity" 
               />
             </Link>
 
-            <p className="text-slate-600 text-sm leading-relaxed max-w-sm">
+            <p className="text-[#A3ADA5] text-sm leading-relaxed max-w-sm">
               Engineering and R&amp;D initiative building practical energy, robotics and intelligent engineering
               solutions — moving ideas from research and design to real-world deployment.
             </p>
 
-            <div className="space-y-2.5 text-xs text-slate-600">
-              <div className="flex items-center gap-3"><MapPin className="w-4 h-4 text-[#16A34A] flex-shrink-0" /><span>Besant Nagar, Chennai, Tamil Nadu 600090, India</span></div>
-              <div className="flex items-center gap-3"><Phone className="w-4 h-4 text-[#16A34A] flex-shrink-0" /><a href="tel:+918310704488" className="hover:text-[#0B1310] transition">+91 8310704488</a></div>
-              <div className="flex items-center gap-3"><Mail className="w-4 h-4 text-[#16A34A] flex-shrink-0" /><a href="mailto:engineering@adblabs.in" className="hover:text-[#0B1310] transition">engineering@adblabs.in</a></div>
+            <div className="space-y-2.5 text-xs text-[#A3ADA5]">
+              <div className="flex items-center gap-3">
+                <MapPin className="w-4 h-4 text-[#A3FF35] flex-shrink-0" />
+                <span>Sholinganallur, Chennai, Tamil Nadu, India</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-[#A3FF35] flex-shrink-0" />
+                <a href="tel:+918310704488" className="hover:text-white transition">+91 8310704488</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#A3FF35] flex-shrink-0" />
+                <a href="mailto:info@adblabsindia.com" className="hover:text-white transition">info@adblabsindia.com</a>
+              </div>
             </div>
 
             {/* Newsletter */}
             <form onSubmit={submit} className="pt-2">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 mb-2">Newsletter</div>
+              <label htmlFor="footer-newsletter-email" className="text-[10px] font-mono uppercase tracking-widest text-[#68776D] mb-2 block">
+                Newsletter
+              </label>
               <div className="flex items-center gap-2">
                 <input
                   type="email"
                   id="footer-newsletter-email"
                   name="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="flex-1 bg-white border border-slate-200 rounded-full px-4 py-2.5 text-xs text-[#0B1310] placeholder-slate-400 focus:outline-none focus:border-[#16A34A] transition"
+                  className="flex-1 bg-[#101C17] border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-[#68776D] focus:outline-none focus:border-[#A3FF35] transition"
                 />
                 <button
                   type="submit"
-                  className="w-10 h-10 rounded-full bg-[#16A34A] text-white flex items-center justify-center hover:bg-[#15803D] transition shadow-[0_4px_14px_rgba(22,163,74,0.25)]"
-                  aria-label="Subscribe"
+                  className="w-10 h-10 rounded-full bg-[#A3FF35] text-black flex items-center justify-center hover:bg-[#8ee827] transition shadow-[0_4px_14px_rgba(163,255,53,0.25)]"
+                  aria-label="Subscribe to newsletter"
                 >
                   {done ? <CheckCircle2 className="w-4 h-4" /> : <Send className="w-4 h-4" />}
                 </button>
@@ -101,9 +112,9 @@ export default function Footer() {
             {/* Socials */}
             <div className="flex items-center gap-3 pt-1">
               {[
-                { icon: Code2, href: 'https://github.com' },
-                { icon: Users, href: 'https://linkedin.com' },
-                { icon: X, href: 'https://twitter.com' },
+                { icon: Code2, href: 'https://github.com', label: 'ADB Labs GitHub' },
+                { icon: Users, href: 'https://linkedin.com', label: 'ADB Labs LinkedIn' },
+                { icon: X, href: 'https://twitter.com', label: 'ADB Labs X' },
               ].map((s, i) => {
                 const Icon = s.icon;
                 return (
@@ -112,7 +123,8 @@ export default function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-[#16A34A] hover:border-[#16A34A]/40 transition"
+                    aria-label={s.label}
+                    className="w-9 h-9 rounded-xl bg-[#101C17] border border-white/10 flex items-center justify-center text-[#A3ADA5] hover:text-[#A3FF35] hover:border-[#A3FF35]/40 transition"
                   >
                     <Icon className="w-4 h-4" />
                   </a>
@@ -124,13 +136,13 @@ export default function Footer() {
           {/* Link columns */}
           {cols.map((col) => (
             <div key={col.title} className="text-left space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[#16A34A] font-bold block">{col.title}</span>
-              <ul className="space-y-2.5 text-xs text-slate-600">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#A3FF35] font-bold block">{col.title}</span>
+              <ul className="space-y-2.5 text-xs text-[#A3ADA5]">
                 {col.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="hover:text-[#0B1310] transition inline-flex items-center gap-1.5">
+                    <Link to={l.to} className="hover:text-white transition inline-flex items-center gap-1.5">
                       <span>{l.label}</span>
-                      {l.badge && <span className="text-[9px] font-mono text-[#16A34A] bg-[#16A34A]/10 font-bold px-1.5 py-0.5 rounded">{l.badge}</span>}
+                      {l.badge && <span className="text-[9px] font-mono text-[#A3FF35] bg-[#A3FF35]/10 font-bold px-1.5 py-0.5 rounded">{l.badge}</span>}
                     </Link>
                   </li>
                 ))}
@@ -140,12 +152,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>© {new Date().getFullYear()} <span className="text-[#16A34A] font-bold">ADB</span> LABS (Aurelius Dynamics Bengaluru &amp; Chennai R&D). All rights reserved.</div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#68776D]">
+          <div>© {new Date().getFullYear()} <span className="text-[#A3FF35] font-bold">ADB</span> LABS (Aurelius Dynamics Bengaluru &amp; Chennai R&amp;D). All rights reserved.</div>
           <div className="flex items-center gap-6">
-            <span className="text-[11px] font-mono text-slate-500">CLEAN INDUSTRIAL V3.0</span>
-            <Link to="/privacy" className="hover:text-[#0B1310] transition">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-[#0B1310] transition">Terms of Engineering</Link>
+            <span className="text-[11px] font-mono text-[#A3ADA5]">INDUSTRIAL DARK V3.1</span>
+            <Link to="/privacy" className="hover:text-white transition">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-white transition">Terms of Engineering</Link>
           </div>
         </div>
       </div>

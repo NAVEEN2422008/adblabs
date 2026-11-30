@@ -30,38 +30,38 @@ export default function AboutPage() {
   const otherMembers = TEAM_MEMBERS.filter(m => m.id !== 'ADB-446-001' && m.id !== 'ADB-446-002');
 
   return (
-    <div className="bg-white text-[#0B1310] min-h-screen selection:bg-[#16A34A] selection:text-white">
+    <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-[#050B0A]">
       
       {/* Hero */}
-      <section className="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 text-center overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-[#16A34A]/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+      <section className="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 border-b border-[#1E2E26] text-center overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-[#A3FF35]/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
 
         <div className="max-w-5xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F7F5] border border-slate-200 text-xs font-mono text-[#16A34A] uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-            <span>ABOUT ADB LABS // ENGINEERING & R&D INITIATIVE</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091310] border border-[#1E2E26] text-xs font-mono text-[#A3FF35] uppercase tracking-wider">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#A3FF35]" />
+            <span>ABOUT ADB LABS // ENGINEERING &amp; R&amp;D INITIATIVE</span>
           </div>
 
-          <h1 className="text-5xl sm:text-7xl font-black font-heading text-[#0B1310] tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black font-heading text-[#F5F7F2] tracking-tight leading-tight">
             Engineering Ideas <br />
-            <span className="text-[#16A34A]">Into Reality.</span>
+            <span className="text-[#A3FF35]">Into Reality.</span>
           </h1>
 
-          <p className="text-slate-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
-            ADB LABS is an engineering and R&D initiative focused on building practical energy, robotics, and intelligent engineering solutions — moving ideas from research and design to real-world deployment.
+          <p className="text-[#A3ADA5] text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+            ADB LABS is an engineering and R&amp;D initiative focused on building practical energy, robotics, and intelligent engineering solutions — moving ideas from research and design to real-world deployment.
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/get-a-quote"
-              className="bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-sm px-8 py-3.5 rounded-full transition shadow-[0_0_25px_rgba(22,163,74,0.25)] flex items-center gap-2 font-heading"
+              className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050B0A] font-extrabold text-sm px-8 py-3.5 rounded-full transition shadow-[0_0_25px_rgba(163,255,53,0.25)] flex items-center gap-2 font-heading"
             >
               <span>Work With Us</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/contact"
-              className="bg-[#F4F7F5] hover:bg-[#EDF2EF] text-[#0B1310] border border-slate-200 font-semibold text-sm px-8 py-3.5 rounded-full transition"
+              className="bg-[#091310] hover:bg-[#101C17] text-[#F5F7F2] border border-[#1E2E26] font-semibold text-sm px-8 py-3.5 rounded-full transition"
             >
               <span>Contact Lab Facility</span>
             </Link>
@@ -70,46 +70,46 @@ export default function AboutPage() {
       </section>
 
       {/* Engineering Philosophy & Focus Areas */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#1E2E26]">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 text-left">
           
           <div className="lg:col-span-6 space-y-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold">
               OUR ENGINEERING ETHOS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#0B1310]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#F5F7F2]">
               Physical Products, Practical Deployments.
             </h2>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <p className="text-[#A3ADA5] text-sm leading-relaxed">
               We reject the trend of building superficial software that never touches physical reality. Our work centers on real electrical current, mechanical kinematic loads, embedded microcontrollers, lithium battery electrochemistry, and real-world outdoor operating environments.
             </p>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <p className="text-[#A3ADA5] text-sm leading-relaxed">
               From our commercial off-grid solar installation at Besant Nagar to our ROS 2 autonomous robotics testbenches, every project is built to operate under real ambient temperatures, marine salt spray, and continuous commercial duty cycles.
             </p>
 
-            <div className="p-6 rounded-2xl bg-[#F8FAF9] border border-slate-200 space-y-3 font-mono text-xs">
-              <div className="flex items-center gap-2 text-[#16A34A] font-bold">
+            <div className="p-6 rounded-2xl bg-[#091310] border border-[#1E2E26] space-y-3 font-mono text-xs">
+              <div className="flex items-center gap-2 text-[#A3FF35] font-bold">
                 <MapPin className="w-4 h-4" />
-                <span>R&D Base: Chennai & Bengaluru, India</span>
+                <span>R&amp;D Base: Sholinganallur, Chennai, India</span>
               </div>
-              <p className="text-slate-500 font-sans">
+              <p className="text-[#A3ADA5] font-sans">
                 Laboratory prototyping, firmware flashing benches, solar testing pads, and field robotics proving grounds.
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold">
               DOMAINS OF WORK
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#0B1310]">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#F5F7F2]">
               Core Capabilities.
             </h2>
 
             <div className="grid grid-cols-1 gap-2.5">
               {focusAreas.map((area, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-3.5 rounded-xl bg-[#F8FAF9] border border-slate-200 text-xs font-mono text-[#0B1310]">
-                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] flex-shrink-0" />
+                <div key={idx} className="flex items-center gap-3 p-3.5 rounded-xl bg-[#091310] border border-[#1E2E26] text-xs font-mono text-[#F5F7F2]">
+                  <CheckCircle2 className="w-4 h-4 text-[#A3FF35] flex-shrink-0" />
                   <span>{area}</span>
                 </div>
               ))}
@@ -120,16 +120,16 @@ export default function AboutPage() {
       </section>
 
       {/* Leadership & Engineering Founders */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAF9]">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#1E2E26] bg-[#091310]">
         <div className="max-w-7xl mx-auto text-left">
           <div className="max-w-3xl mb-16">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold block mb-2">
-              FOUNDERS & TECHNICAL DIRECTORS
+            <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
+              FOUNDERS &amp; TECHNICAL DIRECTORS
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#0B1310] tracking-tight">
-              Leadership & Engineering Team.
+            <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#F5F7F2] tracking-tight">
+              Leadership &amp; Engineering Team.
             </h2>
-            <p className="text-slate-600 text-base mt-2">
+            <p className="text-[#A3ADA5] text-base mt-2">
               Click any dossier to view verifiable technical competencies, patents, and project contributions.
             </p>
           </div>
@@ -140,25 +140,29 @@ export default function AboutPage() {
               <Link
                 key={lead.id}
                 to={`/about/${lead.id}`}
-                className="p-8 rounded-3xl bg-[#F4F7F5] border border-slate-200 hover:border-[#16A34A]/40 transition group flex flex-col sm:flex-row items-center gap-6 shadow-2xl"
+                className="p-6 sm:p-8 rounded-3xl bg-black border border-[#1E2E26] hover:border-[#A3FF35]/50 transition group flex flex-col sm:flex-row items-center gap-6 shadow-2xl"
               >
-                <div className="w-32 h-32 rounded-2xl overflow-hidden bg-[#F8FAF9] border border-slate-200 flex-shrink-0">
-                  <img src={lead.avatar} alt={lead.name} className="w-full h-full object-cover group-hover:scale-105 transition" />
+                <div className="w-36 h-36 rounded-2xl overflow-hidden bg-black border border-[#1E2E26] flex-shrink-0">
+                  <img
+                    src={lead.image || lead.avatar}
+                    alt={lead.name}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                  />
                 </div>
-                <div className="space-y-2 text-left">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#16A34A] bg-[#16A34A]/15 px-2.5 py-0.5 rounded-full border border-[#16A34A]/30 font-bold">
+                <div className="space-y-2 text-center sm:text-left">
+                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider text-[#A3FF35] bg-[#A3FF35]/15 px-2.5 py-0.5 rounded-full border border-[#A3FF35]/30 font-bold">
                     {lead.id}
                   </span>
-                  <h3 className="text-2xl font-bold font-heading text-[#0B1310] group-hover:text-[#16A34A] transition">
+                  <h3 className="text-2xl font-bold font-heading text-[#F5F7F2] group-hover:text-[#A3FF35] transition">
                     {lead.name}
                   </h3>
-                  <div className="text-xs font-mono text-slate-600">
+                  <div className="text-xs font-mono text-[#A3ADA5]">
                     {lead.role}
                   </div>
-                  <p className="text-xs text-slate-500 line-clamp-2">
+                  <p className="text-xs text-[#7B877E] line-clamp-2">
                     {lead.bio}
                   </p>
-                  <div className="text-xs font-bold text-[#16A34A] flex items-center gap-1.5 pt-1">
+                  <div className="text-xs font-bold text-[#A3FF35] flex items-center justify-center sm:justify-start gap-1.5 pt-1">
                     <span>View Engineering Dossier</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
                   </div>
@@ -168,21 +172,36 @@ export default function AboutPage() {
           </div>
 
           {/* Other Engineering Members */}
-          <h3 className="text-xl font-bold font-heading text-[#0B1310] mb-6">
-            Engineering & Research Fellows
+          <h3 className="text-xl font-bold font-heading text-[#F5F7F2] mb-6">
+            Engineering &amp; Research Fellows
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {otherMembers.map((member) => (
               <Link
                 key={member.id}
                 to={`/about/${member.id}`}
-                className="p-4 rounded-2xl bg-[#F4F7F5] border border-slate-200 hover:border-[#16A34A]/40 transition text-left group"
+                className="p-4 rounded-2xl bg-black border border-[#1E2E26] hover:border-[#A3FF35]/50 transition text-left group flex flex-col justify-between"
               >
-                <span className="text-[9px] font-mono text-[#16A34A] block">{member.id}</span>
-                <div className="text-sm font-bold font-heading text-[#0B1310] group-hover:text-[#16A34A] transition mt-1">
-                  {member.name}
+                <div>
+                  <div className="aspect-square w-full rounded-xl overflow-hidden bg-black border border-[#1E2E26] mb-3.5 flex items-center justify-center">
+                    {member.image ? (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                      />
+                    ) : (
+                      <span className="text-2xl font-heading font-black text-[#A3FF35]">
+                        {member.name.split(' ').map(n => n[0]).join('')}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[9px] font-mono text-[#A3FF35] block">{member.id}</span>
+                  <div className="text-sm font-bold font-heading text-[#F5F7F2] group-hover:text-[#A3FF35] transition mt-1 leading-snug">
+                    {member.name}
+                  </div>
+                  <div className="text-[10px] font-mono text-[#A3ADA5] mt-1 leading-relaxed">{member.role}</div>
                 </div>
-                <div className="text-[10px] font-mono text-slate-500 mt-0.5">{member.role}</div>
               </Link>
             ))}
           </div>
@@ -190,29 +209,29 @@ export default function AboutPage() {
       </section>
 
       {/* Workshop & Laboratory Prototyping Facilities */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#1E2E26]">
         <div className="max-w-6xl mx-auto text-left space-y-12">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold block mb-2">
-              FACILITY & TESTBENCHES
+            <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
+              FACILITY &amp; TESTBENCHES
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#0B1310] tracking-tight">
-              Laboratory & Prototyping Workshop.
+            <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#F5F7F2] tracking-tight">
+              Laboratory &amp; Prototyping Workshop.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-[#F8FAF9] p-2 flex flex-col justify-between">
-              <img src="/images/about_detail_lab.png" alt="Lab Testbench" className="max-h-full max-w-full object-contain rounded-xl" />
-              <div className="text-[11px] text-slate-600 pt-2 px-2">High-voltage battery cycling & CAN telemetry diagnostic bench</div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#1E2E26] bg-[#091310] p-2 flex flex-col justify-between">
+              <img src="/images/about_detail_lab.png" alt="Lab Testbench" className="w-full h-full object-cover rounded-xl" />
+              <div className="text-[11px] text-[#A3ADA5] pt-2 px-2">High-voltage battery cycling &amp; CAN telemetry diagnostic bench</div>
             </div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-[#F8FAF9] p-2 flex flex-col justify-between">
-              <img src="/images/adb_lab_facility.jpg" alt="Robotics Testing Grounds" className="max-h-full max-w-full object-contain rounded-xl" />
-              <div className="text-[11px] text-slate-600 pt-2 px-2">Indoor mobile robotics 3D LiDAR SLAM mapping arena</div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#1E2E26] bg-[#091310] p-2 flex flex-col justify-between">
+              <img src="/images/adb_lab_facility.jpg" alt="Robotics Testing Grounds" className="w-full h-full object-cover rounded-xl" />
+              <div className="text-[11px] text-[#A3ADA5] pt-2 px-2">Indoor mobile robotics 3D LiDAR SLAM mapping arena</div>
             </div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-[#F8FAF9] p-2 flex flex-col justify-between">
-              <img src="/images/besant_detail_solar.png" alt="Solar Inverter Station" className="max-h-full max-w-full object-contain rounded-xl" />
-              <div className="text-[11px] text-slate-600 pt-2 px-2">Coastal solar simulation and high-amperage MPPT test rack</div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#1E2E26] bg-[#091310] p-2 flex flex-col justify-between">
+              <img src="/images/solar_coastal_hq.jpg" alt="Solar Inverter Station" className="w-full h-full object-cover rounded-xl" />
+              <div className="text-[11px] text-[#A3ADA5] pt-2 px-2">Coastal solar simulation and high-amperage MPPT test rack</div>
             </div>
           </div>
         </div>

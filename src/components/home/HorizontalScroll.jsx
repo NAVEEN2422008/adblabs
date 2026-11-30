@@ -1,74 +1,107 @@
-import React, { useEffect, useRef } from 'react';
-import { gsap } from '../../lib/gsapSetup';
-import { useIsMobile } from '../../hooks/useIsMobile';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Layers, Sun, Zap, Cpu, VolumeX } from 'lucide-react';
 
 const CARDS = [
-  { title: 'Modular Power', desc: 'LiFePO4 storage from 6 to 30 kWh.' },
-  { title: 'Solar Harvest', desc: 'Dual MPPT up to 2.88 kWp.' },
-  { title: 'Pure Sine', desc: '< 1.4% THD inverter output.' },
-  { title: 'Active BMS', desc: 'CAN-bus cell balancing.' },
-  { title: 'Zero Diesel', desc: 'Silent off-grid operation.' },
+  {
+    title: 'Modular Power',
+    desc: 'LiFePO₄ storage scaling cleanly from 512 Wh up to 16.1 kWh via quick-latch DC coupling.',
+    image: '/images/products/banner_solar_stack.jpg',
+    tag: '0.5 – 16.1 kWh',
+    icon: Layers
+  },
+  {
+    title: 'Solar Harvest',
+    desc: 'Dual 12V–150V MPPT tracking harvesting up to 2.88 kWp from bifacial solar arrays.',
+    image: '/images/solar_coastal_hq.jpg',
+    tag: 'Dual MPPT PV',
+    icon: Sun
+  },
+  {
+    title: 'Pure Sine',
+    desc: 'Ultra-clean < 1.4% THD AC output safe for sensitive medical, lab, and computing loads.',
+    image: '/images/products/ps1_studio_official.jpg',
+    tag: '3.0 kW / 6 kW Surge',
+    icon: Zap
+  },
+  {
+    title: 'Active BMS',
+    desc: 'Per-cell CAN-bus voltage balancing, thermal interlocks, and live smart app telemetry.',
+    image: '/images/products/bms_battery_module.jpg',
+    tag: '3,500+ Cycles',
+    icon: Cpu
+  },
+  {
+    title: 'Zero Diesel',
+    desc: 'Whisper-quiet (< 30 dB), emission-free commercial backup replacing loud generators.',
+    image: '/images/fish_stall_night.jpg',
+    tag: '₹14,000+/mo Saved',
+    icon: VolumeX
+  },
 ];
 
 export default function HorizontalScroll() {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const mobile = useIsMobile();
-  const reduced = useReducedMotion();
-
-  useEffect(() => {
-    if (mobile || reduced) return;
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
-    const ctx = gsap.context(() => {
-      const tween = gsap.to(track, {
-        x: () => -(track.scrollWidth - window.innerWidth),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${track.scrollWidth}`,
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-      return () => tween.kill();
-    }, section);
-    return () => ctx.revert();
-  }, [mobile, reduced]);
-
-  if (mobile || reduced) {
-    return (
-      <section className="relative py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col gap-6">
-            {CARDS.map((c, i) => (
-              <div key={i} className="w-full rounded-3xl bg-[#F4F7F5] border border-slate-200 p-8 noise-card">
-                <div className="text-[10px] font-mono text-[#16A34A] mb-2">0{i + 1}</div>
-                <h3 className="text-2xl font-black font-heading text-[#0B1310] mb-3">{c.title}</h3>
-                <p className="text-slate-600 text-sm">{c.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section ref={sectionRef} className="relative h-screen overflow-hidden bg-white">
-      <div ref={trackRef} className="flex items-center gap-8 h-full px-12 will-change-transform">
-        {CARDS.map((c, i) => (
-          <div key={i} className="shrink-0 w-[400px] h-[500px] rounded-3xl bg-[#F4F7F5] border border-slate-200 p-8 flex flex-col justify-end noise-card">
-            <div className="text-[10px] font-mono text-[#16A34A] mb-2">0{i + 1}</div>
-            <h3 className="text-3xl font-black font-heading text-[#0B1310] mb-3">{c.title}</h3>
-            <p className="text-slate-600 text-sm">{c.desc}</p>
+    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 text-left">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
+              CORE HARDWARE PILLARS
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
+              Built From <span className="text-[#A3FF35]">First Principles.</span>
+            </h2>
           </div>
-        ))}
+          <p className="text-xs sm:text-sm text-[#A3ADA5] max-w-md">
+            Every subsystem inside ADB Labs energy storage is engineered for continuous tropical durability.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+          {CARDS.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <motion.div
+                key={c.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                className="group rounded-3xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/50 overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1.5"
+              >
+                {/* Clean High-Res Feature Image */}
+                <div className="relative aspect-[16/10] w-full bg-[#050B0A] overflow-hidden border-b border-white/10">
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050B0A]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#A3FF35]">
+                    {c.tag}
+                  </div>
+                </div>
+
+                {/* Card Copy */}
+                <div className="p-5 text-left flex-grow flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-mono text-[#68776D]">0{i + 1}</span>
+                      <Icon className="w-4 h-4 text-[#A3FF35]" />
+                    </div>
+                    <h3 className="text-lg font-black font-heading text-white group-hover:text-[#A3FF35] transition-colors">
+                      {c.title}
+                    </h3>
+                    <p className="text-xs text-[#A3ADA5] mt-2 leading-relaxed">
+                      {c.desc}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

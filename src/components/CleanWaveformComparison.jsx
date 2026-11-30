@@ -55,30 +55,30 @@ export default function CleanWaveformComparison() {
   const dieselPath = `M ${dieselPoints.join(' L ')}`;
 
   return (
-    <div className="w-full rounded-[32px] bg-[#F8FAF9] border border-slate-200 p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-2xl">
+    <div className="w-full rounded-[32px] bg-[#091310] border border-[#1E2E26] p-6 sm:p-10 shadow-2xl relative overflow-hidden backdrop-blur-2xl">
       {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#38bdf8]/5 rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#A3FF35]/5 rounded-full blur-[100px] pointer-events-none"></div>
 
       {/* Top Header & Mode Switcher */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-slate-200 relative z-10">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-[#1E2E26] relative z-10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
-            <span className="text-[11px] font-mono tracking-widest text-[#38bdf8] uppercase font-bold">
+            <span className="w-2 h-2 rounded-full bg-[#A3FF35] animate-pulse"></span>
+            <span className="text-[11px] font-mono tracking-widest text-[#A3FF35] uppercase font-bold">
               AC Waveform Purity & Harmonics
             </span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-[#0B1310] mt-1">
+          <h3 className="text-xl sm:text-2xl font-black text-[#F5F7F2] mt-1">
             Pure Sine Wave vs. Generator Distortion
           </h3>
         </div>
 
         {/* Mode Selector Buttons */}
-        <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-full border border-slate-200">
+        <div className="flex items-center gap-2 bg-[#101C17] p-1.5 rounded-full border border-[#1E2E26]">
           <button
             onClick={() => setActiveMode('compare')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
-              activeMode === 'compare' ? 'bg-white text-black font-bold shadow' : 'text-slate-600 hover:text-[#0B1310]'
+              activeMode === 'compare' ? 'bg-[#F5F7F2] text-[#050B0A] font-bold shadow' : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
             }`}
           >
             Split Compare
@@ -86,16 +86,16 @@ export default function CleanWaveformComparison() {
           <button
             onClick={() => setActiveMode('ps1')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
-              activeMode === 'ps1' ? 'bg-[#38bdf8] text-black font-bold shadow' : 'text-slate-600 hover:text-[#0B1310]'
+              activeMode === 'ps1' ? 'bg-[#A3FF35] text-[#050B0A] font-bold shadow' : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-900"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#050B0A]"></span>
             ADB Labs PS1
           </button>
           <button
             onClick={() => setActiveMode('diesel')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
-              activeMode === 'diesel' ? 'bg-red-500 text-[#0B1310] font-bold shadow' : 'text-slate-600 hover:text-[#0B1310]'
+              activeMode === 'diesel' ? 'bg-red-500 text-white font-bold shadow' : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
@@ -105,7 +105,7 @@ export default function CleanWaveformComparison() {
       </div>
 
       {/* Interactive Waveform SVG Canvas */}
-      <div className="relative mt-8 bg-[#F4F7F5] rounded-2xl border border-slate-200 p-4 sm:p-6 overflow-hidden">
+      <div className="relative mt-8 bg-[#050B0A] rounded-2xl border border-[#1E2E26] p-4 sm:p-6 overflow-hidden">
         {/* Subtle grid background */}
         <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
         
@@ -119,9 +119,9 @@ export default function CleanWaveformComparison() {
         >
           <defs>
             <linearGradient id="ps1Gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
-              <stop offset="50%" stopColor="#adceff" stopOpacity="1" />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.4" />
+              <stop offset="0%" stopColor="#16A34A" stopOpacity="0.4" />
+              <stop offset="50%" stopColor="#A3FF35" stopOpacity="1" />
+              <stop offset="100%" stopColor="#16A34A" stopOpacity="0.4" />
             </linearGradient>
             <linearGradient id="dieselGradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#f87171" stopOpacity="0.3" />
@@ -165,18 +165,18 @@ export default function CleanWaveformComparison() {
         </svg>
 
         {/* Legend Overlay & Compressor Inrush Trigger */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-slate-200 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-[#1E2E26] text-xs">
           <div className="flex items-center gap-6">
             {(activeMode === 'compare' || activeMode === 'ps1') && (
               <div className="flex items-center gap-2">
-                <span className="w-3 h-1 bg-[#38bdf8] rounded-full shadow-[0_0_8px_#38bdf8]"></span>
-                <span className="text-[#0B1310] font-medium">ADB Labs PS1 (Pure Sine, THD &lt; 1.5%)</span>
+                <span className="w-3 h-1 bg-[#A3FF35] rounded-full shadow-[0_0_8px_#A3FF35]"></span>
+                <span className="text-[#F5F7F2] font-medium">ADB Labs PS1 (Pure Sine, THD &lt; 1.5%)</span>
               </div>
             )}
             {(activeMode === 'compare' || activeMode === 'diesel') && (
               <div className="flex items-center gap-2">
                 <span className="w-3 h-1 bg-red-400 rounded-full border border-red-500"></span>
-                <span className="text-slate-600 font-medium">Commercial Generator (Distorted, THD &gt; 18%)</span>
+                <span className="text-[#A3ADA5] font-medium">Commercial Generator (Distorted, THD &gt; 18%)</span>
               </div>
             )}
           </div>
@@ -187,7 +187,7 @@ export default function CleanWaveformComparison() {
             className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-2 ${
               isCompressorSurge 
                 ? 'bg-amber-400/20 text-amber-300 border-amber-400/40 shadow-[0_0_15px_rgba(251,191,36,0.3)]' 
-                : 'bg-slate-100 text-slate-700 border-slate-200 hover:border-white/30'
+                : 'bg-[#101C17] text-[#A3ADA5] border-[#1E2E26] hover:border-[#A3FF35]/40'
             }`}
           >
             <Activity className="w-3.5 h-3.5 text-amber-400" />
@@ -200,44 +200,44 @@ export default function CleanWaveformComparison() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
         
         {/* PS1 Technical Telemetry */}
-        <div className="p-6 rounded-2xl bg-slate-100 border border-[#38bdf8]/30 relative overflow-hidden">
+        <div className="p-6 rounded-2xl bg-[#101C17] border border-[#A3FF35]/30 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#38bdf8] uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#A3FF35] uppercase tracking-wider">
               ADB Labs PS1 Inverter
             </span>
-            <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-semibold border border-emerald-500/20">
+            <span className="text-[10px] bg-[#A3FF35]/10 text-[#A3FF35] px-2 py-0.5 rounded font-semibold border border-[#A3FF35]/20">
               Clean Medical Grade
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
             <div>
-              <div className="text-[10px] text-slate-600">RMS Voltage</div>
-              <div className="text-lg font-black text-[#0B1310] mt-0.5">230.1 V</div>
-              <div className="text-[10px] text-emerald-400">±1% Regulation</div>
+              <div className="text-[10px] text-[#A3ADA5]">RMS Voltage</div>
+              <div className="text-lg font-black text-[#F5F7F2] mt-0.5">230.1 V</div>
+              <div className="text-[10px] text-[#A3FF35]">±1% Regulation</div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-600">THD Purity</div>
-              <div className="text-lg font-black text-[#38bdf8] mt-0.5">&lt; 1.4%</div>
-              <div className="text-[10px] text-slate-600">Audio/Lab Grade</div>
+              <div className="text-[10px] text-[#A3ADA5]">THD Purity</div>
+              <div className="text-lg font-black text-[#A3FF35] mt-0.5">&lt; 1.4%</div>
+              <div className="text-[10px] text-[#A3ADA5]">Audio/Lab Grade</div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-600">Frequency</div>
-              <div className="text-lg font-black text-[#0B1310] mt-0.5">50.00 Hz</div>
-              <div className="text-[10px] text-emerald-400">Crystal Locked</div>
+              <div className="text-[10px] text-[#A3ADA5]">Frequency</div>
+              <div className="text-lg font-black text-[#F5F7F2] mt-0.5">50.00 Hz</div>
+              <div className="text-[10px] text-[#A3FF35]">Crystal Locked</div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-600">Chiller Life</div>
-              <div className="text-lg font-black text-[#0B1310] mt-0.5">100% Safe</div>
-              <div className="text-[10px] text-emerald-400">Zero Overheating</div>
+              <div className="text-[10px] text-[#A3ADA5]">Chiller Life</div>
+              <div className="text-lg font-black text-[#F5F7F2] mt-0.5">100% Safe</div>
+              <div className="text-[10px] text-[#A3FF35]">Zero Overheating</div>
             </div>
           </div>
         </div>
 
         {/* Traditional Generator Telemetry */}
-        <div className="p-6 rounded-2xl bg-white/[0.01] border border-slate-200 relative overflow-hidden">
+        <div className="p-6 rounded-2xl bg-[#050B0A] border border-[#1E2E26] relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#A3ADA5] uppercase tracking-wider">
               5kVA Diesel Generator
             </span>
             <span className="text-[10px] bg-red-500/10 text-red-400 px-2 py-0.5 rounded font-semibold border border-red-500/20">
@@ -247,23 +247,23 @@ export default function CleanWaveformComparison() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
             <div>
-              <div className="text-[10px] text-neutral-500">RMS Voltage</div>
-              <div className="text-lg font-bold text-slate-700 mt-0.5">204 – 248 V</div>
+              <div className="text-[10px] text-[#7B877E]">RMS Voltage</div>
+              <div className="text-lg font-bold text-[#F5F7F2] mt-0.5">204 – 248 V</div>
               <div className="text-[10px] text-red-400">±10% Fluctuation</div>
             </div>
             <div>
-              <div className="text-[10px] text-neutral-500">THD Distortion</div>
+              <div className="text-[10px] text-[#7B877E]">THD Distortion</div>
               <div className="text-lg font-bold text-red-400 mt-0.5">18 – 24%</div>
-              <div className="text-[10px] text-neutral-500">Severe Harmonics</div>
+              <div className="text-[10px] text-[#7B877E]">Severe Harmonics</div>
             </div>
             <div>
-              <div className="text-[10px] text-neutral-500">Frequency</div>
-              <div className="text-lg font-bold text-slate-700 mt-0.5">46 – 54 Hz</div>
+              <div className="text-[10px] text-[#7B877E]">Frequency</div>
+              <div className="text-lg font-bold text-[#F5F7F2] mt-0.5">46 – 54 Hz</div>
               <div className="text-[10px] text-red-400">Governor Hunting</div>
             </div>
             <div>
-              <div className="text-[10px] text-neutral-500">Chiller Life</div>
-              <div className="text-lg font-bold text-slate-700 mt-0.5">High Burnout</div>
+              <div className="text-[10px] text-[#7B877E]">Chiller Life</div>
+              <div className="text-lg font-bold text-[#F5F7F2] mt-0.5">High Burnout</div>
               <div className="text-[10px] text-red-400">Motor Overheating</div>
             </div>
           </div>

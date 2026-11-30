@@ -463,24 +463,24 @@ export default function MemberPortfolio({ employeeCode, member: propMember, onBa
           
           {/* GIANT HORIZONTAL JOB TITLE BEHIND SUBJECT (Centered across background) */}
           <div className="absolute top-2 sm:top-4 lg:top-8 left-0 right-0 w-full flex justify-center select-none pointer-events-none z-0 overflow-hidden px-2 sm:px-4">
-            <h2 className={`font-anton uppercase tracking-tight text-center leading-none whitespace-nowrap drop-shadow-2xl ${
+            <h2 className={`font-anton uppercase tracking-tight text-center leading-none break-words sm:whitespace-nowrap max-w-full drop-shadow-2xl ${
               isRed 
                 ? (heroJobTitle.length <= 10 
-                    ? 'text-[17vw] sm:text-[14vw] lg:text-[13rem] text-[#E50914]/[0.9] drop-shadow-[0_0_50px_rgba(229,9,20,0.35)]' 
+                    ? 'text-[14vw] sm:text-[14vw] lg:text-[13rem] text-[#E50914]/[0.9] drop-shadow-[0_0_50px_rgba(229,9,20,0.35)]' 
                     : heroJobTitle.length <= 18
-                      ? 'text-[11vw] sm:text-[9.5vw] lg:text-[8rem] xl:text-[9.5rem] text-[#E50914]/[0.85] drop-shadow-[0_0_40px_rgba(229,9,20,0.35)]'
-                      : 'text-[7.5vw] sm:text-[6.5vw] lg:text-[5.5rem] xl:text-[6.8rem] text-[#E50914]/[0.85] drop-shadow-[0_0_40px_rgba(229,9,20,0.35)]')
+                      ? 'text-[10vw] sm:text-[9.5vw] lg:text-[8rem] xl:text-[9.5rem] text-[#E50914]/[0.85] drop-shadow-[0_0_40px_rgba(229,9,20,0.35)]'
+                      : 'text-[7vw] sm:text-[6.5vw] lg:text-[5.5rem] xl:text-[6.8rem] text-[#E50914]/[0.85] drop-shadow-[0_0_40px_rgba(229,9,20,0.35)]')
                 : isGreen
                   ? (heroJobTitle.length <= 10
-                      ? 'text-[16vw] sm:text-[13vw] lg:text-[12rem] text-emerald-400/[0.22] drop-shadow-[0_0_40px_rgba(16,185,129,0.25)]'
+                      ? 'text-[14vw] sm:text-[13vw] lg:text-[12rem] text-emerald-400/[0.22] drop-shadow-[0_0_40px_rgba(16,185,129,0.25)]'
                       : heroJobTitle.length <= 18
-                        ? 'text-[11vw] sm:text-[9.5vw] lg:text-[8rem] xl:text-[9.5rem] text-emerald-400/[0.22] drop-shadow-[0_0_40px_rgba(16,185,129,0.25)]'
-                        : 'text-[7.5vw] sm:text-[6.5vw] lg:text-[5.5rem] xl:text-[6.8rem] text-emerald-400/[0.22] drop-shadow-[0_0_40px_rgba(16,185,129,0.25)]')
+                        ? 'text-[10vw] sm:text-[9.5vw] lg:text-[8rem] xl:text-[9.5rem] text-emerald-400/[0.22] drop-shadow-[0_0_40px_rgba(16,185,129,0.25)]'
+                        : 'text-[7vw] sm:text-[6.5vw] lg:text-[5.5rem] xl:text-[6.8rem] text-emerald-400/[0.22] drop-shadow-[0_0_40px_rgba(16,185,129,0.25)]')
                   : (heroJobTitle.length <= 10
-                      ? 'text-[16vw] sm:text-[13vw] lg:text-[12rem] text-slate-300/[0.22] drop-shadow-[0_0_40px_rgba(255,255,255,0.08)]'
+                      ? 'text-[14vw] sm:text-[13vw] lg:text-[12rem] text-slate-300/[0.22] drop-shadow-[0_0_40px_rgba(255,255,255,0.08)]'
                       : heroJobTitle.length <= 18
-                        ? 'text-[11vw] sm:text-[9.5vw] lg:text-[8rem] xl:text-[9.5rem] text-slate-300/[0.20] drop-shadow-[0_0_40px_rgba(255,255,255,0.08)]'
-                        : 'text-[7.5vw] sm:text-[6.5vw] lg:text-[5.5rem] xl:text-[6.8rem] text-slate-400/[0.18] drop-shadow-[0_0_40px_rgba(255,255,255,0.06)]')
+                        ? 'text-[10vw] sm:text-[9.5vw] lg:text-[8rem] xl:text-[9.5rem] text-slate-300/[0.20] drop-shadow-[0_0_40px_rgba(255,255,255,0.08)]'
+                        : 'text-[7vw] sm:text-[6.5vw] lg:text-[5.5rem] xl:text-[6.8rem] text-slate-400/[0.18] drop-shadow-[0_0_40px_rgba(255,255,255,0.06)]')
             }`}>
               {heroJobTitle}
             </h2>

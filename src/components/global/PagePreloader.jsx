@@ -40,13 +40,13 @@ export default function PagePreloader() {
         >
           {/* Left + right split panels */}
           <motion.div
-            className="absolute inset-y-0 left-0 w-1/2 bg-white"
+            className="absolute inset-y-0 left-0 w-1/2 bg-[#050B0A]"
             initial={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           />
           <motion.div
-            className="absolute inset-y-0 right-0 w-1/2 bg-white"
+            className="absolute inset-y-0 right-0 w-1/2 bg-[#050B0A]"
             initial={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
@@ -58,44 +58,24 @@ export default function PagePreloader() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {/* SVG letter-draw */}
-            <svg width="260" height="80" viewBox="0 0 260 80" className="overflow-visible">
-              <text
-                className="preloader-text"
-                x="50%" y="50%"
-                textAnchor="middle"
-                dominantBaseline="central"
-                className="font-heading"
-                style={{
-                  fontFamily: 'Inter, system-ui, sans-serif',
-                  fontWeight: 900,
-                  fontSize: 52,
-                  fill: 'none',
-                  stroke: '#A3FF35',
-                  strokeWidth: 1.2,
-                  letterSpacing: '0.05em',
-                }}
-              >
-                ADB LABS
-              </text>
-            </svg>
-            <style>{`
-              .preloader-text {
-                stroke-dasharray: 1000;
-                stroke-dashoffset: 1000;
-                animation: draw 1.4s ease forwards;
-              }
-              @keyframes draw { to { stroke-dashoffset: 0; } }
-            `}</style>
+            {/* Official ADB LABS Wordmark Logo Reveal */}
+            <motion.img
+              src="/images/adblabs_logo.png"
+              alt="ADB LABS"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="h-10 sm:h-12 w-auto object-contain"
+            />
 
             {/* Progress bar */}
             <div className="w-56 h-[2px] bg-white/10 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-[#16A34A] shadow-[0_0_12px_#A3FF35]"
+                className="h-full bg-[#A3FF35] shadow-[0_0_12px_#A3FF35]"
                 style={{ width: `${progress * 100}%` }}
               />
             </div>
-            <div className="text-[10px] font-mono tracking-widest text-slate-500 uppercase">
+            <div className="text-[10px] font-mono tracking-widest text-[#A3ADA5] uppercase">
               INITIALIZING SYSTEMS — {Math.round(progress * 100)}%
             </div>
           </motion.div>

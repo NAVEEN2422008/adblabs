@@ -1,22 +1,28 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export default function PageTransition({ children }) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className="relative">{children}</div>;
+  }
+
   return (
     <motion.div
       className="relative"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Lime slash wipe overlay */}
+      {/* Sleek emerald-lime scanline sweep accent */}
       <motion.div
-        className="fixed inset-0 z-[9996] pointer-events-none bg-[#A3FF35] origin-left"
-        style={{ transform: 'skewX(-18deg)' }}
-        initial={{ scaleX: 0, x: '-10%' }}
-        animate={{ scaleX: [0, 1, 0], x: ['-10%', '0%', '110%'] }}
-        transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1], times: [0, 0.5, 1] }}
+        className="fixed top-0 left-0 right-0 h-[2px] z-[9996] pointer-events-none bg-gradient-to-r from-transparent via-[#A3FF35] to-transparent origin-left"
+        initial={{ scaleX: 0, opacity: 0.9 }}
+        animate={{ scaleX: [0, 1, 0], opacity: [0.9, 1, 0] }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], times: [0, 0.5, 1] }}
       />
       {children}
     </motion.div>

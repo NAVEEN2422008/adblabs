@@ -324,30 +324,30 @@ export default function PS1ProductViewer() {
   const currentAngleObj = angles.find((a) => a.id === activeAngle) || angles[0];
 
   return (
-    <div className="w-full bg-[#F8FAF9] border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+    <div className="w-full bg-[#091310] border border-[#1E2E26] rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
       
       {/* Viewer Mode Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#1E2E26]">
         <div className="flex items-center gap-3">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse"></div>
+          <div className="w-2.5 h-2.5 rounded-full bg-[#A3FF35] animate-pulse"></div>
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#16A34A] font-bold">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] font-bold">
               CAD Interactive Hardware Explorer
             </span>
-            <h4 className="text-xl sm:text-2xl font-bold font-heading text-[#0B1310]">
+            <h4 className="text-xl sm:text-2xl font-bold font-heading text-[#F5F7F2]">
               ADB Labs PS1 Platform
             </h4>
           </div>
         </div>
 
         {/* View Mode Toggle: 5-Angle CAD vs 3D WebGL */}
-        <div className="flex items-center gap-2 bg-[#F4F7F5] p-1 rounded-full border border-slate-200">
+        <div className="flex items-center gap-2 bg-[#101C17] p-1 rounded-full border border-[#1E2E26]">
           <button
             onClick={() => setViewMode('angle')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
               viewMode === 'angle'
-                ? 'bg-[#16A34A] text-white shadow-md font-bold'
-                : 'text-slate-600 hover:text-[#0B1310]'
+                ? 'bg-[#A3FF35] text-[#050B0A] shadow-md font-bold'
+                : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -357,8 +357,8 @@ export default function PS1ProductViewer() {
             onClick={() => setViewMode('3d')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
               viewMode === '3d'
-                ? 'bg-[#16A34A] text-white shadow-md font-bold'
-                : 'text-slate-600 hover:text-[#0B1310]'
+                ? 'bg-[#A3FF35] text-[#050B0A] shadow-md font-bold'
+                : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
             }`}
           >
             <Box className="w-3.5 h-3.5" />
@@ -368,12 +368,12 @@ export default function PS1ProductViewer() {
       </div>
 
       {/* Main Stage */}
-      <div className="relative mt-6 aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center">
+      <div className="relative mt-6 aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl bg-[#050B0A] border border-[#1E2E26] overflow-hidden flex items-center justify-center">
         
         {viewMode === 'angle' ? (
           <div className="relative w-full h-full flex flex-col items-center justify-center p-6 sm:p-10">
             {/* Background Ambient Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#16A34A]/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#A3FF35]/5 rounded-full blur-3xl pointer-events-none"></div>
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -393,12 +393,12 @@ export default function PS1ProductViewer() {
             </AnimatePresence>
 
             {/* Technical Subsystem HUD overlay */}
-            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 p-4 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
+            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 p-4 rounded-xl bg-[#091310]/90 border border-[#1E2E26] backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
               <div>
-                <span className="text-[10px] font-mono text-[#16A34A] uppercase font-bold tracking-wider">
+                <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold tracking-wider">
                   Active View: {currentAngleObj.label}
                 </span>
-                <p className="text-xs text-slate-600 mt-0.5 max-w-xl">
+                <p className="text-xs text-[#A3ADA5] mt-0.5 max-w-xl">
                   {currentAngleObj.desc}
                 </p>
               </div>
@@ -407,8 +407,8 @@ export default function PS1ProductViewer() {
                   onClick={() => setIsRotating(!isRotating)}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono border transition flex items-center gap-1.5 ${
                     isRotating
-                      ? 'bg-[#16A34A]/15 border-[#16A34A] text-[#16A34A]'
-                      : 'border-slate-200 text-slate-600 hover:text-[#0B1310]'
+                      ? 'bg-[#A3FF35]/15 border-[#A3FF35] text-[#A3FF35]'
+                      : 'border-[#1E2E26] text-[#A3ADA5] hover:text-[#F5F7F2]'
                   }`}
                 >
                   <RotateCw className={`w-3 h-3 ${isRotating ? 'animate-spin' : ''}`} />
@@ -422,11 +422,11 @@ export default function PS1ProductViewer() {
             <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
             
             {/* 3D Canvas Controls Prompt */}
-            <div className="absolute top-4 left-4 p-3 rounded-xl bg-white/90 border border-slate-200 backdrop-blur-md text-left text-xs pointer-events-none">
-              <span className="text-[10px] font-mono text-[#16A34A] uppercase font-bold block">
+            <div className="absolute top-4 left-4 p-3 rounded-xl bg-[#091310]/90 border border-[#1E2E26] backdrop-blur-md text-left text-xs pointer-events-none">
+              <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold block">
                 Three.js WebGL Interactive View
               </span>
-              <span className="text-slate-600 text-[11px] mt-0.5 block">
+              <span className="text-[#A3ADA5] text-[11px] mt-0.5 block">
                 Click & drag mouse or swipe to rotate 3D chassis 360°
               </span>
             </div>
@@ -450,16 +450,16 @@ export default function PS1ProductViewer() {
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 } ${
                   isSelected
-                    ? 'bg-[#F4F7F5] border-[#16A34A] text-[#0B1310] shadow-[0_0_15px_rgba(22,163,74,0.15)]'
-                    : 'bg-[#F8FAF9] border-slate-200 text-slate-600 hover:border-white/25 hover:text-[#0B1310]'
+                    ? 'bg-[#101C17] border-[#A3FF35] text-[#F5F7F2] shadow-[0_0_15px_rgba(163,255,53,0.15)]'
+                    : 'bg-[#091310] border-[#1E2E26] text-[#A3ADA5] hover:border-[#A3FF35]/40 hover:text-[#F5F7F2]'
                 }`}
               >
-                <div className="w-10 h-10 rounded-lg overflow-hidden bg-white border border-slate-200 flex-shrink-0 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg overflow-hidden bg-[#050B0A] border border-[#1E2E26] flex-shrink-0 flex items-center justify-center">
                   <img src={ang.image} alt={ang.label} className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <div className="text-xs font-bold leading-tight">{ang.label}</div>
-                  <div className={`text-[9px] font-mono uppercase mt-0.5 ${isSelected ? 'text-[#16A34A] font-bold' : 'text-slate-500'}`}>
+                  <div className={`text-[9px] font-mono uppercase mt-0.5 ${isSelected ? 'text-[#A3FF35] font-bold' : 'text-[#7B877E]'}`}>
                     {isSelected ? 'Selected CAD' : 'Inspect View'}
                   </div>
                 </div>
@@ -470,26 +470,26 @@ export default function PS1ProductViewer() {
       )}
 
       {/* Quick Specs Badges Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-200 text-left">
-        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
-          <div className="text-[10px] font-mono text-slate-500 uppercase">Continuous Rating</div>
-          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">3.0 kW Pure Sine</div>
-          <div className="text-[11px] text-[#16A34A]">6 kW Inrush Surge</div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#1E2E26] text-left">
+        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
+          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Continuous Rating</div>
+          <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">3.0 kW Pure Sine</div>
+          <div className="text-[11px] text-[#A3FF35]">6 kW Inrush Surge</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
-          <div className="text-[10px] font-mono text-slate-500 uppercase">Core Capacity</div>
-          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">6.144 kWh LFP</div>
-          <div className="text-[11px] text-slate-600">Expandable to 12.288 kWh</div>
+        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
+          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Core Capacity</div>
+          <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">6.144 kWh LFP</div>
+          <div className="text-[11px] text-[#A3ADA5]">Expandable to 12.288 kWh</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
-          <div className="text-[10px] font-mono text-slate-500 uppercase">Solar Absorption</div>
-          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">2,880 Wp Max</div>
-          <div className="text-[11px] text-[#16A34A]">Dual 12V–150V MPPT</div>
+        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
+          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Solar Absorption</div>
+          <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">2,880 Wp Max</div>
+          <div className="text-[11px] text-[#A3FF35]">Dual 12V–150V MPPT</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F4F7F5] border border-slate-200">
-          <div className="text-[10px] font-mono text-slate-500 uppercase">Cell Longevity</div>
-          <div className="text-lg font-bold font-heading text-[#0B1310] mt-0.5">3,500+ Cycles</div>
-          <div className="text-[11px] text-slate-600">To 80% Initial Capacity</div>
+        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
+          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Cell Longevity</div>
+          <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">3,500+ Cycles</div>
+          <div className="text-[11px] text-[#A3ADA5]">To 80% Initial Capacity</div>
         </div>
       </div>
 
