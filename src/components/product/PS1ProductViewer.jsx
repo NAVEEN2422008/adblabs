@@ -324,10 +324,10 @@ export default function PS1ProductViewer() {
   const currentAngleObj = angles.find((a) => a.id === activeAngle) || angles[0];
 
   return (
-    <div className="w-full bg-[#091310] border border-[#1E2E26] rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+    <div className="w-full bg-[#0E0E10]/85 border border-zinc-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
       
       {/* Viewer Mode Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#1E2E26]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-zinc-800">
         <div className="flex items-center gap-3">
           <div className="w-2.5 h-2.5 rounded-full bg-[#A3FF35] animate-pulse"></div>
           <div>
@@ -341,13 +341,13 @@ export default function PS1ProductViewer() {
         </div>
 
         {/* View Mode Toggle: 5-Angle CAD vs 3D WebGL */}
-        <div className="flex items-center gap-2 bg-[#101C17] p-1 rounded-full border border-[#1E2E26]">
+        <div className="flex items-center gap-2 bg-[#141417] p-1 rounded-full border border-zinc-800">
           <button
             onClick={() => setViewMode('angle')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
               viewMode === 'angle'
-                ? 'bg-[#A3FF35] text-[#050B0A] shadow-md font-bold'
-                : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
+                ? 'bg-[#A3FF35] text-[#050506] shadow-md font-bold'
+                : 'text-zinc-400 hover:text-[#F5F7F2]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -357,8 +357,8 @@ export default function PS1ProductViewer() {
             onClick={() => setViewMode('3d')}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2 ${
               viewMode === '3d'
-                ? 'bg-[#A3FF35] text-[#050B0A] shadow-md font-bold'
-                : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
+                ? 'bg-[#A3FF35] text-[#050506] shadow-md font-bold'
+                : 'text-zinc-400 hover:text-[#F5F7F2]'
             }`}
           >
             <Box className="w-3.5 h-3.5" />
@@ -368,12 +368,12 @@ export default function PS1ProductViewer() {
       </div>
 
       {/* Main Stage */}
-      <div className="relative mt-6 aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl bg-[#050B0A] border border-[#1E2E26] overflow-hidden flex items-center justify-center">
+      <div className="relative mt-6 aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl bg-site-grid border border-zinc-800 overflow-hidden flex items-center justify-center">
         
         {viewMode === 'angle' ? (
           <div className="relative w-full h-full flex flex-col items-center justify-center p-6 sm:p-10">
             {/* Background Ambient Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#A3FF35]/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-white/[0.025] rounded-full blur-3xl pointer-events-none"></div>
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -393,12 +393,12 @@ export default function PS1ProductViewer() {
             </AnimatePresence>
 
             {/* Technical Subsystem HUD overlay */}
-            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 p-4 rounded-xl bg-[#091310]/90 border border-[#1E2E26] backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
+            <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 p-4 rounded-xl bg-[#0E0E10]/85/90 border border-zinc-800 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-left">
               <div>
                 <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold tracking-wider">
                   Active View: {currentAngleObj.label}
                 </span>
-                <p className="text-xs text-[#A3ADA5] mt-0.5 max-w-xl">
+                <p className="text-xs text-zinc-400 mt-0.5 max-w-xl">
                   {currentAngleObj.desc}
                 </p>
               </div>
@@ -408,7 +408,7 @@ export default function PS1ProductViewer() {
                   className={`px-3 py-1 rounded-full text-[10px] font-mono border transition flex items-center gap-1.5 ${
                     isRotating
                       ? 'bg-[#A3FF35]/15 border-[#A3FF35] text-[#A3FF35]'
-                      : 'border-[#1E2E26] text-[#A3ADA5] hover:text-[#F5F7F2]'
+                      : 'border-zinc-800 text-zinc-400 hover:text-[#F5F7F2]'
                   }`}
                 >
                   <RotateCw className={`w-3 h-3 ${isRotating ? 'animate-spin' : ''}`} />
@@ -422,11 +422,11 @@ export default function PS1ProductViewer() {
             <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
             
             {/* 3D Canvas Controls Prompt */}
-            <div className="absolute top-4 left-4 p-3 rounded-xl bg-[#091310]/90 border border-[#1E2E26] backdrop-blur-md text-left text-xs pointer-events-none">
+            <div className="absolute top-4 left-4 p-3 rounded-xl bg-[#0E0E10]/85/90 border border-zinc-800 backdrop-blur-md text-left text-xs pointer-events-none">
               <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold block">
                 Three.js WebGL Interactive View
               </span>
-              <span className="text-[#A3ADA5] text-[11px] mt-0.5 block">
+              <span className="text-zinc-400 text-[11px] mt-0.5 block">
                 Click & drag mouse or swipe to rotate 3D chassis 360°
               </span>
             </div>
@@ -450,16 +450,16 @@ export default function PS1ProductViewer() {
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 } ${
                   isSelected
-                    ? 'bg-[#101C17] border-[#A3FF35] text-[#F5F7F2] shadow-[0_0_15px_rgba(163,255,53,0.15)]'
-                    : 'bg-[#091310] border-[#1E2E26] text-[#A3ADA5] hover:border-[#A3FF35]/40 hover:text-[#F5F7F2]'
+                    ? 'bg-[#141417] border-[#A3FF35] text-[#F5F7F2] shadow-[0_0_15px_rgba(163,255,53,0.15)]'
+                    : 'bg-[#0E0E10]/85 border-zinc-800 text-zinc-400 hover:border-[#A3FF35]/40 hover:text-[#F5F7F2]'
                 }`}
               >
-                <div className="w-10 h-10 rounded-lg overflow-hidden bg-[#050B0A] border border-[#1E2E26] flex-shrink-0 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg overflow-hidden bg-site-grid border border-zinc-800 flex-shrink-0 flex items-center justify-center">
                   <img src={ang.image} alt={ang.label} className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <div className="text-xs font-bold leading-tight">{ang.label}</div>
-                  <div className={`text-[9px] font-mono uppercase mt-0.5 ${isSelected ? 'text-[#A3FF35] font-bold' : 'text-[#7B877E]'}`}>
+                  <div className={`text-[9px] font-mono uppercase mt-0.5 ${isSelected ? 'text-[#A3FF35] font-bold' : 'text-zinc-500'}`}>
                     {isSelected ? 'Selected CAD' : 'Inspect View'}
                   </div>
                 </div>
@@ -470,26 +470,26 @@ export default function PS1ProductViewer() {
       )}
 
       {/* Quick Specs Badges Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#1E2E26] text-left">
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
-          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Continuous Rating</div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-zinc-800 text-left">
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-zinc-800">
+          <div className="text-[10px] font-mono text-zinc-400 uppercase">Continuous Rating</div>
           <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">3.0 kW Pure Sine</div>
           <div className="text-[11px] text-[#A3FF35]">6 kW Inrush Surge</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
-          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Core Capacity</div>
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-zinc-800">
+          <div className="text-[10px] font-mono text-zinc-400 uppercase">Core Capacity</div>
           <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">6.144 kWh LFP</div>
-          <div className="text-[11px] text-[#A3ADA5]">Expandable to 12.288 kWh</div>
+          <div className="text-[11px] text-zinc-400">Expandable to 12.288 kWh</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
-          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Solar Absorption</div>
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-zinc-800">
+          <div className="text-[10px] font-mono text-zinc-400 uppercase">Solar Absorption</div>
           <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">2,880 Wp Max</div>
           <div className="text-[11px] text-[#A3FF35]">Dual 12V–150V MPPT</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26]">
-          <div className="text-[10px] font-mono text-[#A3ADA5] uppercase">Cell Longevity</div>
+        <div className="p-3.5 rounded-xl bg-[#141417] border border-zinc-800">
+          <div className="text-[10px] font-mono text-zinc-400 uppercase">Cell Longevity</div>
           <div className="text-lg font-bold font-heading text-[#F5F7F2] mt-0.5">3,500+ Cycles</div>
-          <div className="text-[11px] text-[#A3ADA5]">To 80% Initial Capacity</div>
+          <div className="text-[11px] text-zinc-400">To 80% Initial Capacity</div>
         </div>
       </div>
 

@@ -128,11 +128,11 @@ export default function ItelHardwareExplorer() {
               onClick={() => setActivePillar(pil.id)}
               className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
                 isActive
-                  ? 'bg-[#101C17] border border-[#A3FF35] text-[#A3FF35] shadow-[0_0_25px_rgba(163,255,55,0.2)] font-bold'
-                  : 'bg-[#101C17]/60 border border-white/10 text-[#A3ADA5] hover:text-white hover:bg-[#101C17]'
+                  ? 'bg-[#141417] border border-[#A3FF35] text-[#A3FF35] shadow-[0_0_25px_rgba(163,255,55,0.2)] font-bold'
+                  : 'bg-[#141417]/60 border border-white/10 text-zinc-400 hover:text-white hover:bg-[#141417]'
               }`}
             >
-              <PilIcon className={`w-4 h-4 ${isActive ? 'text-[#A3FF35]' : 'text-[#68776D]'}`} />
+              <PilIcon className={`w-4 h-4 ${isActive ? 'text-[#A3FF35]' : 'text-zinc-500'}`} />
               <span>{pil.tabLabel}</span>
             </button>
           );
@@ -140,8 +140,8 @@ export default function ItelHardwareExplorer() {
       </div>
 
       {/* Main Interactive Stage - Clean 2-Column Bento (No scroll trapping!) */}
-      <div className="rounded-3xl bg-[#101C17] border border-white/10 p-6 sm:p-10 lg:p-12 text-left relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#A3FF35]/5 rounded-full blur-[140px] pointer-events-none"></div>
+      <div className="rounded-3xl bg-[#141417] border border-white/10 p-6 sm:p-10 lg:p-12 text-left relative overflow-hidden shadow-2xl">
+        <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-white/[0.025] rounded-full blur-[140px] pointer-events-none"></div>
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -160,7 +160,7 @@ export default function ItelHardwareExplorer() {
                   <IconComponent className="w-3.5 h-3.5 text-[#A3FF35]" />
                   <span>{currentPillar.badge}</span>
                 </span>
-                <span className="text-[11px] font-mono text-[#68776D]">
+                <span className="text-[11px] font-mono text-zinc-500">
                   ENGINEERING SPECIFICATION // REV 3.2
                 </span>
               </div>
@@ -172,22 +172,22 @@ export default function ItelHardwareExplorer() {
                 <p className="text-sm sm:text-base font-semibold text-[#A3FF35] mt-2">
                   {currentPillar.tagline}
                 </p>
-                <p className="text-xs sm:text-sm text-[#A3ADA5] mt-3 leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
                   {currentPillar.desc}
                 </p>
               </div>
 
               {/* Big Stat Banner */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#050B0A] border border-white/10 flex items-center justify-between">
+              <div className="p-4 sm:p-5 rounded-2xl bg-site-grid border border-white/10 flex items-center justify-between">
                 <div>
                   <div className="text-2xl sm:text-3xl font-heading font-black text-[#A3FF35]">
                     {currentPillar.statPrimary}
                   </div>
-                  <div className="text-xs text-[#A3ADA5] mt-0.5">
+                  <div className="text-xs text-zinc-400 mt-0.5">
                     {currentPillar.statLabel}
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-[#101C17] border border-white/10 flex items-center justify-center text-[#A3FF35]">
+                <div className="w-10 h-10 rounded-xl bg-[#141417] border border-white/10 flex items-center justify-center text-[#A3FF35]">
                   <Activity className="w-5 h-5" />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function ItelHardwareExplorer() {
               {/* Technical Bullet Points */}
               <div className="space-y-2.5 pt-2">
                 {currentPillar.points.map((pt, pIdx) => (
-                  <div key={pIdx} className="flex items-start gap-2.5 text-xs text-[#A3ADA5]">
+                  <div key={pIdx} className="flex items-start gap-2.5 text-xs text-zinc-400">
                     <CheckCircle2 className="w-4 h-4 text-[#A3FF35] flex-shrink-0 mt-0.5" />
                     <span>{pt}</span>
                   </div>
@@ -213,7 +213,7 @@ export default function ItelHardwareExplorer() {
                 </Link>
                 <Link
                   to="/get-a-quote"
-                  className="bg-[#050B0A] hover:bg-white/10 text-white border border-white/15 font-semibold text-xs px-5 py-3 rounded-full transition"
+                  className="bg-site-grid hover:bg-white/10 text-white border border-white/15 font-semibold text-xs px-5 py-3 rounded-full transition"
                 >
                   <span>Consult Engineering Team</span>
                 </Link>
@@ -223,25 +223,25 @@ export default function ItelHardwareExplorer() {
 
             {/* Right Column: Visual Frame with Specs Matrix */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-[#050B0A] border border-white/10 p-6 flex items-center justify-center group shadow-xl">
+              <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-site-grid border border-white/10 p-6 flex items-center justify-center group shadow-xl">
                 <img
                   src={currentPillar.image}
                   alt={currentPillar.title}
                   className="max-h-full max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3 bg-[#101C17]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono text-[#A3FF35] border border-white/10">
+                <div className="absolute top-3 left-3 bg-[#141417]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono text-[#A3FF35] border border-white/10">
                   VERIFIED HARDWARE
                 </div>
               </div>
 
               {/* Telemetry Matrix */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#050B0A] border border-white/10 space-y-2 font-mono text-[11px]">
-                <div className="text-[10px] text-[#68776D] font-bold uppercase tracking-wider mb-2">
+              <div className="p-4 sm:p-5 rounded-2xl bg-site-grid border border-white/10 space-y-2 font-mono text-[11px]">
+                <div className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-2">
                   Bench Tested Specs
                 </div>
                 {currentPillar.specs.map((sp, idx) => (
                   <div key={idx} className="flex items-center justify-between py-1 border-b border-white/5">
-                    <span className="text-[#68776D]">{sp.label}</span>
+                    <span className="text-zinc-500">{sp.label}</span>
                     <span className="text-white font-sans font-semibold text-right">{sp.value}</span>
                   </div>
                 ))}

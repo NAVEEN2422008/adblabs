@@ -42,7 +42,7 @@ const CARDS = [
 
 export default function HorizontalScroll() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#0E0E10]/85">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 text-left">
           <div>
@@ -53,7 +53,7 @@ export default function HorizontalScroll() {
               Built From <span className="text-[#A3FF35]">First Principles.</span>
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#A3ADA5] max-w-md">
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-md">
             Every subsystem inside ADB Labs energy storage is engineered for continuous tropical durability.
           </p>
         </div>
@@ -68,17 +68,17 @@ export default function HorizontalScroll() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: i * 0.06 }}
-                className="group rounded-3xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/50 overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1.5"
+                className="group rounded-3xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/50 overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1.5"
               >
                 {/* Clean High-Res Feature Image */}
-                <div className="relative aspect-[16/9] w-full bg-[#050B0A] overflow-hidden border-b border-white/10">
+                <div className="relative aspect-[16/9] w-full bg-site-grid overflow-hidden border-b border-white/10">
                   <img
                     src={c.image}
                     alt={c.title}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
-                  <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050B0A]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#A3FF35]">
+                  <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050506]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#A3FF35]">
                     {c.tag}
                   </div>
                 </div>
@@ -87,13 +87,13 @@ export default function HorizontalScroll() {
                 <div className="p-5 text-left flex-grow flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono text-[#68776D]">0{i + 1}</span>
+                      <span className="text-[10px] font-mono text-zinc-500">0{i + 1}</span>
                       <Icon className="w-4 h-4 text-[#A3FF35]" />
                     </div>
                     <h3 className="text-lg font-black font-heading text-white group-hover:text-[#A3FF35] transition-colors">
                       {c.title}
                     </h3>
-                    <p className="text-xs text-[#A3ADA5] mt-2 leading-relaxed">
+                    <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
                       {c.desc}
                     </p>
                   </div>

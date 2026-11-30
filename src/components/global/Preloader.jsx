@@ -41,7 +41,7 @@ export default function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[9999] bg-[#050B0A] flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[9999] bg-site-grid flex flex-col items-center justify-center"
         >
           <div className="flex items-center justify-center mb-8">
             <img 
@@ -56,7 +56,7 @@ export default function Preloader() {
               style={{ width: `${progress * 100}%` }}
             />
           </div>
-          <div className="mt-3 text-[10px] font-mono text-[#68776D] tracking-widest">
+          <div className="mt-3 text-[10px] font-mono text-zinc-500 tracking-widest">
             INITIALIZING SYSTEMS
           </div>
         </motion.div>

@@ -63,13 +63,13 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
+    <div className="bg-site-grid text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
       
       {/* SECTION 1: HERO + RIGHT-TO-LEFT PRODUCT BANNER SLIDESHOW + CLEAN MARQUEE */}
       <HomeHero />
 
       {/* SECTION 2: ENERGY SYSTEMS SERIES & MODULAR LINEUP */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#050B0A]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-site-grid">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 text-left">
             <div>
@@ -96,7 +96,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-3xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/40 transition-all duration-300 p-6 flex flex-col justify-between group text-left shadow-xl hover:-translate-y-1"
+                className="rounded-3xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/40 transition-all duration-300 p-6 flex flex-col justify-between group text-left shadow-xl hover:-translate-y-1"
               >
                 <div>
                   <span className="text-[10px] font-mono text-[#A3FF35] bg-[#A3FF35]/10 border border-[#A3FF35]/25 px-2.5 py-1 rounded-full font-bold">
@@ -105,11 +105,11 @@ export default function HomePage() {
                   <h3 className="text-xl sm:text-2xl font-black font-heading text-white mt-3 group-hover:text-[#A3FF35] transition-colors">
                     {p.title}
                   </h3>
-                  <div className="text-xs font-mono text-[#A3ADA5] mt-1 flex items-center gap-1.5">
+                  <div className="text-xs font-mono text-zinc-400 mt-1 flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5 text-[#A3FF35] shrink-0" />
                     <span>{p.spec}</span>
                   </div>
-                  <div className="relative aspect-[16/9] my-4 rounded-2xl bg-[#050B0A] border border-white/10 overflow-hidden">
+                  <div className="relative aspect-[16/9] my-4 rounded-2xl bg-site-grid border border-white/10 overflow-hidden">
                     <img
                       src={p.img}
                       alt={p.title}
@@ -117,12 +117,12 @@ export default function HomePage() {
                       loading="lazy"
                     />
                   </div>
-                  <p className="text-xs text-[#A3ADA5] leading-relaxed">{p.desc}</p>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{p.desc}</p>
                 </div>
                 <div className="pt-5 mt-5 border-t border-white/10">
                   <Link
                     to={p.to}
-                    className="w-full bg-[#050B0A] hover:bg-[#A3FF35] text-white hover:text-black border border-white/15 hover:border-[#A3FF35] font-bold text-xs py-3 rounded-xl transition flex items-center justify-center gap-1.5 font-heading"
+                    className="w-full bg-site-grid hover:bg-[#A3FF35] text-white hover:text-black border border-white/15 hover:border-[#A3FF35] font-bold text-xs py-3 rounded-xl transition flex items-center justify-center gap-1.5 font-heading"
                   >
                     <span>Explore Specs</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -144,9 +144,9 @@ export default function HomePage() {
       <HorizontalScroll />
 
       {/* SECTION 6: STANDARDS, BENCHMARK COMPARISON & DIRECT CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#050B0A] to-[#091310]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-transparent">
         <div className="max-w-6xl mx-auto space-y-20">
-          <Suspense fallback={<div className="py-12 text-center text-[#A3ADA5] font-mono text-sm">Syncing Benchmarks…</div>}>
+          <Suspense fallback={<div className="py-12 text-center text-zinc-400 font-mono text-sm">Syncing Benchmarks…</div>}>
             <TrustAndComparisonSection />
           </Suspense>
 
@@ -157,7 +157,7 @@ export default function HomePage() {
             <h2 className="text-4xl sm:text-6xl font-black font-heading text-white tracking-tight">
               Let’s find the right power configuration.
             </h2>
-            <p className="text-[#A3ADA5] text-base max-w-xl mx-auto leading-relaxed">
+            <p className="text-zinc-400 text-base max-w-xl mx-auto leading-relaxed">
               Speak directly with an ADB Labs energy specialist in Chennai to review load sizing and commercial availability.
             </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
@@ -170,7 +170,7 @@ export default function HomePage() {
               </Link>
               <a
                 href="tel:+918310704488"
-                className="bg-[#101C17] hover:bg-[#162720] text-white border border-white/15 font-semibold text-sm px-8 py-4 rounded-full transition"
+                className="bg-[#141417] hover:bg-[#1E1E22] text-white border border-white/15 font-semibold text-sm px-8 py-4 rounded-full transition"
               >
                 <span>Call: +91 8310704488</span>
               </a>

@@ -11,13 +11,13 @@ export default function OrzoViewer() {
   const reduced = useReducedMotion();
   if (reduced) {
     return (
-      <div className="aspect-square w-full rounded-3xl bg-[#101C17] border border-white/10 flex items-center justify-center text-[#A3ADA5] text-sm">
+      <div className="aspect-square w-full rounded-3xl bg-[#141417] border border-white/10 flex items-center justify-center text-zinc-400 text-sm">
         3D preview disabled (reduced motion)
       </div>
     );
   }
   return (
-    <div className="aspect-square w-full rounded-3xl bg-[#050B0A] border border-white/10 overflow-hidden">
+    <div className="aspect-square w-full rounded-3xl bg-site-grid border border-white/10 overflow-hidden">
       <WebGLErrorBoundary>
       <Canvas camera={{ position: [3, 1.5, 3], fov: 40 }} dpr={mobile ? [1, 1.25] : [1, 1.5]} gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}>
         <ambientLight intensity={0.4} />

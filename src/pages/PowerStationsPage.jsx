@@ -88,47 +88,15 @@ export default function PowerStationsPage() {
   ];
 
   return (
-    <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
+    <div className="bg-site-grid text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
       
-      {/* Hero with Right-to-Left Product Banner Slideshow */}
-      <section className="relative pt-16 sm:pt-20 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 text-center overflow-hidden">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-[#A3FF35]/10 rounded-full blur-[150px] pointer-events-none -z-10" />
-
-        <div className="max-w-6xl mx-auto space-y-6">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block">
-            PORTABLE ENERGY HARDWARE // ADB LABS
-          </span>
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black font-heading text-white tracking-tight">
-            Power Without <span className="text-[#A3FF35]">Boundaries.</span>
-          </h1>
-          <p className="text-[#A3ADA5] text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
-            From 512 Wh retail UPS units and 1,024–1,152 Wh residential stations up to 16.1 kWh commercial off-grid installations — engineered for continuous Indian operating demands.
-          </p>
-          <div className="pt-2 pb-4 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/power-stations/adb-ps1"
-              className="bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-sm px-8 py-3.5 rounded-full transition shadow-[0_0_25px_rgba(163,255,53,0.3)] flex items-center gap-2 font-heading"
-            >
-              <span>Explore Flagship PS1</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/get-a-quote"
-              className="bg-[#101C17] hover:bg-[#162720] text-white border border-white/15 font-semibold text-sm px-8 py-3.5 rounded-full transition"
-            >
-              <span>Calculate Load Sizing</span>
-            </Link>
-          </div>
-
-          {/* Right-to-Left Slideshow Matching Home Page */}
-          <div className="pt-4">
-            <BannerSlideshow />
-          </div>
-        </div>
+      {/* Full-Bleed Left-to-Right Product Banner Slideshow Hero */}
+      <section className="relative border-b border-white/10 overflow-hidden">
+        <BannerSlideshow fullBleed />
       </section>
 
       {/* Modular Power Configurations (Official Quotation & Brochure Lineup) */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#0E0E10]/85">
         <div className="max-w-7xl mx-auto">
           
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -138,7 +106,7 @@ export default function PowerStationsPage() {
             <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
               Modular Power <span className="text-[#A3FF35]">Configurations.</span>
             </h2>
-            <p className="text-[#A3ADA5] text-sm sm:text-base mt-3">
+            <p className="text-zinc-400 text-sm sm:text-base mt-3">
               Complete ADB Labs product portfolio — spanning retail godown backup, residential smart stations, and heavy commercial off-grid solar systems.
             </p>
           </div>
@@ -151,14 +119,14 @@ export default function PowerStationsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45 }}
-                className="p-6 sm:p-7 rounded-3xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/40 flex flex-col justify-between text-left relative overflow-hidden shadow-2xl transition group"
+                className="p-6 sm:p-7 rounded-3xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/40 flex flex-col justify-between text-left relative overflow-hidden shadow-2xl transition group"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3FF35] bg-[#A3FF35]/10 px-2.5 py-1 rounded-full border border-[#A3FF35]/30 font-bold">
                       {prod.tier}
                     </span>
-                    <span className="text-[10px] font-mono text-[#A3ADA5]">
+                    <span className="text-[10px] font-mono text-zinc-400">
                       {prod.status}
                     </span>
                   </div>
@@ -167,12 +135,12 @@ export default function PowerStationsPage() {
                     {prod.name}
                   </h3>
 
-                  <p className="text-[#A3ADA5] text-xs mt-2.5 leading-relaxed">
+                  <p className="text-zinc-400 text-xs mt-2.5 leading-relaxed">
                     {prod.desc}
                   </p>
 
                   {/* Product Visual */}
-                  <div className="my-5 aspect-[16/9] rounded-2xl overflow-hidden bg-[#050B0A] border border-white/10">
+                  <div className="my-5 aspect-[16/9] rounded-2xl overflow-hidden bg-site-grid border border-white/10">
                     <img
                       src={prod.image}
                       alt={prod.name}
@@ -184,19 +152,19 @@ export default function PowerStationsPage() {
                   {/* Spec Matrix */}
                   <div className="grid grid-cols-2 gap-3 py-3 border-y border-white/10 font-mono text-[11px]">
                     <div>
-                      <div className="text-[9px] text-[#68776D] uppercase">CAPACITY</div>
+                      <div className="text-[9px] text-zinc-500 uppercase">CAPACITY</div>
                       <div className="text-xs font-bold text-white mt-0.5">{prod.capacity}</div>
                     </div>
                     <div>
-                      <div className="text-[9px] text-[#68776D] uppercase">OUTPUT</div>
+                      <div className="text-[9px] text-zinc-500 uppercase">OUTPUT</div>
                       <div className="text-xs font-bold text-[#A3FF35] mt-0.5">{prod.output}</div>
                     </div>
                     <div>
-                      <div className="text-[9px] text-[#68776D] uppercase">CHARGING / SOLAR</div>
+                      <div className="text-[9px] text-zinc-500 uppercase">CHARGING / SOLAR</div>
                       <div className="text-xs font-bold text-white mt-0.5">{prod.charger}</div>
                     </div>
                     <div>
-                      <div className="text-[9px] text-[#68776D] uppercase">LIFESPAN / RUN</div>
+                      <div className="text-[9px] text-zinc-500 uppercase">LIFESPAN / RUN</div>
                       <div className="text-xs font-bold text-[#A3FF35] mt-0.5">{prod.warranty}</div>
                     </div>
                   </div>
@@ -225,7 +193,7 @@ export default function PowerStationsPage() {
       </section>
 
       {/* Interactive Stacking Simulator */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#050B0A]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-site-grid">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
@@ -234,7 +202,7 @@ export default function PowerStationsPage() {
             <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
               Build Your Modular Energy Stack.
             </h2>
-            <p className="text-[#A3ADA5] text-sm sm:text-base mt-3">
+            <p className="text-zinc-400 text-sm sm:text-base mt-3">
               Compare GoDown 512Wh, Residential 1152Wh, PS1 Single 6.144 kWh, PS2 Dual 12.288 kWh, and PS1 16.1 kWh Off-Grid configurations.
             </p>
           </div>
@@ -244,39 +212,39 @@ export default function PowerStationsPage() {
       </section>
 
       {/* Technical Applications */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#091310]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0E0E10]/85">
         <div className="max-w-6xl mx-auto text-left">
           <h2 className="text-3xl sm:text-4xl font-bold font-heading text-white mb-10">
             Portable Energy Use Cases
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#101C17] border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#050B0A] border border-white/10 flex items-center justify-center text-[#A3FF35]">
+            <div className="p-6 rounded-2xl bg-[#141417] border border-white/10 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-site-grid border border-white/10 flex items-center justify-center text-[#A3FF35]">
                 <Zap className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold font-heading text-white">Commercial Retail &amp; Stalls</h3>
-              <p className="text-xs text-[#A3ADA5] leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Run deep freezers, waffle irons, blenders, billing POS terminals, and CCTV cameras silently without generator emissions.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#101C17] border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#050B0A] border border-white/10 flex items-center justify-center text-[#A3FF35]">
+            <div className="p-6 rounded-2xl bg-[#141417] border border-white/10 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-site-grid border border-white/10 flex items-center justify-center text-[#A3FF35]">
                 <Sun className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold font-heading text-white">Off-Grid Coastal Deployments</h3>
-              <p className="text-xs text-[#A3ADA5] leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Marine salt-spray sealed aluminum alloy unibody engineered to thrive in humid coastal beach environments.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#101C17] border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#050B0A] border border-white/10 flex items-center justify-center text-[#A3FF35]">
+            <div className="p-6 rounded-2xl bg-[#141417] border border-white/10 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-site-grid border border-white/10 flex items-center justify-center text-[#A3FF35]">
                 <Battery className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold font-heading text-white">Home &amp; Robotics Power</h3>
-              <p className="text-xs text-[#A3ADA5] leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Sub-15ms residential UPS backup (including emergency EV scooter top-up) plus DC field charging for ORZO robotics platforms.
               </p>
             </div>

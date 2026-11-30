@@ -133,7 +133,7 @@ export default function ItelProductMatrix() {
     <div className="w-full">
       {/* Category Tab Filter Strip (Inspired by energy.itel-life.com product tabs) */}
       <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-4 gap-2 scrollbar-none">
-        <div className="inline-flex items-center p-1.5 rounded-full bg-[#101C17] border border-white/10 backdrop-blur-md">
+        <div className="inline-flex items-center p-1.5 rounded-full bg-[#141417] border border-white/10 backdrop-blur-md">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -141,7 +141,7 @@ export default function ItelProductMatrix() {
               className={`px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeCategory === cat.id
                   ? 'bg-[#A3FF35] text-black shadow-[0_0_20px_rgba(163,255,55,0.35)] font-bold'
-                  : 'text-[#A3ADA5] hover:text-white hover:bg-white/5'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
               {cat.label}
@@ -164,10 +164,10 @@ export default function ItelProductMatrix() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="group tilt-card rounded-3xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/40 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between text-left relative overflow-hidden shadow-xl hover:shadow-[0_0_40px_rgba(163,255,55,0.25)] noise-card"
+              className="group tilt-card rounded-3xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/40 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between text-left relative overflow-hidden shadow-xl hover:shadow-[0_0_40px_rgba(163,255,55,0.25)] noise-card"
             >
               {/* Subtle top ambient glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#A3FF35]/5 rounded-full blur-3xl group-hover:bg-[#A3FF35]/10 transition pointer-events-none"></div>
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white/[0.025] rounded-full blur-3xl group-hover:bg-[#A3FF35]/10 transition pointer-events-none"></div>
               {/* Rotating conic border */}
               <div className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition" style={{ padding: 1 }}>
                 <div className="absolute inset-0 rounded-3xl animate-spin-slow" style={{ background: 'conic-gradient(from 0deg, transparent, #A3FF35, transparent 30%)' }} />
@@ -187,13 +187,13 @@ export default function ItelProductMatrix() {
                 </h3>
                 
                 {/* Power / Capacity Stat Pill */}
-                <div className="mt-2 text-xs font-mono font-semibold text-[#A3ADA5] flex items-center gap-1.5">
+                <div className="mt-2 text-xs font-mono font-semibold text-zinc-400 flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-[#A3FF35]" />
                   <span>{prod.capacity}</span>
                 </div>
 
                 {/* Product Image Frame */}
-                <div className="relative aspect-[16/11] my-5 rounded-2xl overflow-hidden bg-[#050B0A] border border-white/10 flex items-center justify-center p-4 group-hover:border-white/20 transition">
+                <div className="relative aspect-[16/11] my-5 rounded-2xl overflow-hidden bg-site-grid border border-white/10 flex items-center justify-center p-4 group-hover:border-white/20 transition">
                   <img
                     src={prod.image}
                     alt={prod.title}
@@ -202,7 +202,7 @@ export default function ItelProductMatrix() {
                   />
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#A3ADA5] leading-relaxed line-clamp-2">
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2">
                   {prod.tagline}
                 </p>
 
@@ -210,7 +210,7 @@ export default function ItelProductMatrix() {
                 <div className="mt-5 space-y-2 pt-4 border-t border-white/10 font-mono text-[11px]">
                   {prod.specs.map((sp, idx) => (
                     <div key={idx} className="flex items-center justify-between py-1 border-b border-white/5">
-                      <span className="text-[#68776D]">{sp.label}</span>
+                      <span className="text-zinc-500">{sp.label}</span>
                       <span className="text-white font-sans font-semibold text-right">{sp.value}</span>
                     </div>
                   ))}
@@ -228,7 +228,7 @@ export default function ItelProductMatrix() {
                 </Link>
                 <Link
                   to={prod.secondaryAction}
-                  className="bg-[#050B0A] hover:bg-white/10 text-white border border-white/15 font-semibold text-xs py-3 px-3.5 rounded-xl transition text-center"
+                  className="bg-site-grid hover:bg-white/10 text-white border border-white/15 font-semibold text-xs py-3 px-3.5 rounded-xl transition text-center"
                 >
                   {prod.secondaryText}
                 </Link>

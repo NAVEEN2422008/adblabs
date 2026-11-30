@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function LaunchOfferBanner() {
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-gradient-to-r from-[#0B1A12] to-[#050B0A]">
+    <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-gradient-to-r from-[#0B1A12] to-[#050506]">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="text-center lg:text-left space-y-3">
           <span className="text-xs font-mono uppercase tracking-widest text-[#16A34A] font-bold">ADB PS1 AVAILABLE NOW</span>

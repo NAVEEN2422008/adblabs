@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 const METAL = new THREE.MeshStandardMaterial({ color: '#1b2433', metalness: 0.85, roughness: 0.32 });
 const DARK = new THREE.MeshStandardMaterial({ color: '#0a0f18', metalness: 0.6, roughness: 0.5 });
-const SCREEN = new THREE.MeshStandardMaterial({ color: '#050B0A', emissive: '#A3FF35', emissiveIntensity: 0.6, metalness: 0.2, roughness: 0.4 });
+const SCREEN = new THREE.MeshStandardMaterial({ color: '#050506', emissive: '#A3FF35', emissiveIntensity: 0.6, metalness: 0.2, roughness: 0.4 });
 const ACCENT = new THREE.MeshStandardMaterial({ color: '#A3FF35', emissive: '#A3FF35', emissiveIntensity: 0.4, metalness: 0.4, roughness: 0.3 });
 
 // Reuse materials (module scope) to avoid recreation.

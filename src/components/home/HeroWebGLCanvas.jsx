@@ -156,15 +156,15 @@ export default function HeroWebGLCanvas() {
   }, [mobile, reduced]);
 
   if (mobile || reduced) {
-    return <div className="absolute inset-0 bg-gradient-to-b from-[#050B0A] via-[#091310] to-[#050B0A]" />;
+    return <div className="absolute inset-0 bg-gradient-to-b from-[#050506] via-[#0C0C0E] to-[#050506]" />;
   }
 
   return (
     <div ref={sectionRef} className="absolute inset-0">
       <WebGLErrorBoundary>
       <Canvas camera={{ position: [0, 0, 7], fov: 50 }} dpr={[1, 1.5]} gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}>
-        <color attach="background" args={['#050B0A']} />
-        <hemisphereLight args={['#A3FF35', '#050B0A', 0.4]} />
+        <color attach="background" args={['#050506']} />
+        <hemisphereLight args={['#A3FF35', '#050506', 0.4]} />
         <directionalLight position={[5, 5, 4]} intensity={1.2} color="#ffffff" />
         <directionalLight position={[-4, 2, -3]} intensity={0.8} color="#38bdf8" />
         <PS1Box progressRef={progressRef} />

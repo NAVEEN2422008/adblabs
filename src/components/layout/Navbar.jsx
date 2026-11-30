@@ -42,8 +42,8 @@ export default function Navbar() {
   ];
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'px-4 pt-3' : 'bg-[#050B0A]/90 backdrop-blur-xl border-b border-white/10'}`}>
-      <div className={`max-w-7xl mx-auto flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-14 px-5 rounded-full bg-[#091310]/95 backdrop-blur-2xl border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.6)]' : 'h-18 px-4 sm:px-6 lg:px-8'}`}>
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'px-4 pt-3' : 'bg-[#050506]/90 backdrop-blur-xl border-b border-white/10'}`}>
+      <div className={`max-w-7xl mx-auto flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-14 px-5 rounded-full bg-[#0E0E10]/85/95 backdrop-blur-2xl border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.6)]' : 'h-18 px-4 sm:px-6 lg:px-8'}`}>
         
         {/* Official Wordmark Logo (No Standalone Icon) */}
         <Link to="/" className="flex items-center group focus:outline-none py-1" aria-label="ADB LABS Home">
@@ -55,7 +55,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-6 text-xs font-medium text-[#A3ADA5]" aria-label="Main navigation">
+        <nav className="hidden xl:flex items-center gap-6 text-xs font-medium text-zinc-400" aria-label="Main navigation">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.path;
             return (
@@ -95,7 +95,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2.5 rounded-xl bg-[#101C17] border border-white/10 text-white hover:bg-white/10 transition"
+            className="xl:hidden p-2.5 rounded-xl bg-[#141417] border border-white/10 text-white hover:bg-white/10 transition"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -113,10 +113,10 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'calc(100vh - 72px)' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="xl:hidden fixed top-18 left-0 right-0 bg-[#050B0A]/98 backdrop-blur-3xl border-b border-white/10 px-6 py-8 overflow-y-auto flex flex-col justify-between shadow-2xl"
+            className="xl:hidden fixed top-18 left-0 right-0 bg-[#050506]/98 backdrop-blur-3xl border-b border-white/10 px-6 py-8 overflow-y-auto flex flex-col justify-between shadow-2xl"
           >
             <div className="space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-[#68776D] mb-4 px-2">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-4 px-2">
                 <span className="text-[#A3FF35] font-bold">ADB</span> LABS SYSTEM DIRECTORY
               </div>
 
@@ -140,14 +140,14 @@ export default function Navbar() {
                     to={item.path}
                     className={`flex items-center justify-between p-3.5 rounded-2xl transition font-medium text-sm ${
                       isActive 
-                        ? 'bg-[#101C17] text-[#A3FF35] font-bold border border-[#A3FF35]/30' 
+                        ? 'bg-[#141417] text-[#A3FF35] font-bold border border-[#A3FF35]/30' 
                         : item.cta
                         ? 'bg-[#A3FF35] text-black font-extrabold mt-3'
-                        : 'text-[#A3ADA5] hover:text-white hover:bg-white/[0.04]'
+                        : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#A3FF35]' : item.cta ? 'text-black' : 'text-[#68776D]'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#A3FF35]' : item.cta ? 'text-black' : 'text-zinc-500'}`} />
                       <span>{item.label}</span>
                     </div>
                     {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#A3FF35]"></span>}
@@ -160,12 +160,12 @@ export default function Navbar() {
             <div className="mt-8 pt-6 border-t border-white/10 space-y-3">
               <a
                 href="tel:+918310704488"
-                className="w-full bg-[#101C17] border border-white/10 text-white font-semibold text-xs py-3 rounded-full flex items-center justify-center gap-2"
+                className="w-full bg-[#141417] border border-white/10 text-white font-semibold text-xs py-3 rounded-full flex items-center justify-center gap-2"
               >
                 <Phone className="w-3.5 h-3.5 text-[#A3FF35]" />
                 <span>Call Engineering: +91 8310704488</span>
               </a>
-              <div className="text-[10px] font-mono text-center text-[#68776D]">
+              <div className="text-[10px] font-mono text-center text-zinc-500">
                 SHOLINGANALLUR, CHENNAI · REAL-WORLD R&amp;D
               </div>
             </div>

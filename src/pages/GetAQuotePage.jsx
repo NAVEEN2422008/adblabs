@@ -121,11 +121,11 @@ export default function GetAQuotePage() {
   };
 
   return (
-    <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-[#050B0A]">
+    <div className="bg-site-grid text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-[#050506]">
       
       {/* Header */}
-      <section className="relative pt-20 pb-12 px-4 sm:px-6 lg:px-8 border-b border-[#1E2E26] text-center overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#A3FF35]/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+      <section className="relative pt-20 pb-12 px-4 sm:px-6 lg:px-8 border-b border-zinc-800 text-center overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-white/[0.035] rounded-full blur-[140px] pointer-events-none -z-10"></div>
 
         <div className="max-w-4xl mx-auto space-y-4">
           <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block">
@@ -134,14 +134,14 @@ export default function GetAQuotePage() {
           <h1 className="text-4xl sm:text-6xl font-black font-heading text-[#F5F7F2] tracking-tight">
             Configure Your Solution.
           </h1>
-          <p className="text-[#A3ADA5] text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
             Answer a few quick technical questions to generate an accurate load profile and receive a customized engineering quotation.
           </p>
 
           {/* Stepper Progress Bar */}
           {!isSubmitted && (
             <div className="pt-8 max-w-2xl mx-auto">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#7B877E] mb-2 uppercase">
+              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-2 uppercase">
                 <span>Step {currentStep} of {totalSteps}</span>
                 <span className="text-[#A3FF35]">
                   {currentStep === 1 && 'Application'}
@@ -152,7 +152,7 @@ export default function GetAQuotePage() {
                   {currentStep === 6 && 'Review & Submit'}
                 </span>
               </div>
-              <div className="w-full h-2 rounded-full bg-[#091310] border border-[#1E2E26] overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-[#0E0E10]/85 border border-zinc-800 overflow-hidden">
                 <motion.div
                   className="h-full bg-gradient-to-r from-[#16A34A] to-[#A3FF35]"
                   animate={{ width: `${(currentStep / totalSteps) * 100}%` }}
@@ -168,7 +168,7 @@ export default function GetAQuotePage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#091310] border border-[#1E2E26] shadow-2xl text-left">
+          <div className="p-8 sm:p-12 rounded-3xl bg-[#0E0E10]/85 border border-zinc-800 shadow-2xl text-left">
             
             {!isSubmitted ? (
               <div>
@@ -181,7 +181,7 @@ export default function GetAQuotePage() {
                       <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#F5F7F2] mt-1">
                         What is your primary application?
                       </h2>
-                      <p className="text-xs text-[#A3ADA5] mt-1">Select the operational domain you are designing for.</p>
+                      <p className="text-xs text-zinc-400 mt-1">Select the operational domain you are designing for.</p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
@@ -202,18 +202,18 @@ export default function GetAQuotePage() {
                             onClick={() => setFormData({ ...formData, application: item.title })}
                             className={`p-5 rounded-2xl border cursor-pointer transition flex items-start gap-4 ${
                               isSelected
-                                ? 'bg-[#101C17] border-[#A3FF35] shadow-[0_0_20px_rgba(163,255,53,0.15)]'
-                                : 'bg-[#050B0A] border-[#1E2E26] hover:border-[#A3FF35]/40'
+                                ? 'bg-[#141417] border-[#A3FF35] shadow-[0_0_20px_rgba(163,255,53,0.15)]'
+                                : 'bg-site-grid border-zinc-800 hover:border-[#A3FF35]/40'
                             }`}
                           >
-                            <div className={`p-2 rounded-xl flex-shrink-0 ${isSelected ? 'bg-[#A3FF35] text-[#050B0A]' : 'bg-[#101C17] text-[#A3FF35]'}`}>
+                            <div className={`p-2 rounded-xl flex-shrink-0 ${isSelected ? 'bg-[#A3FF35] text-[#050506]' : 'bg-[#141417] text-[#A3FF35]'}`}>
                               <Icon className="w-5 h-5" />
                             </div>
                             <div>
                               <div className={`font-heading font-bold text-sm ${isSelected ? 'text-[#A3FF35]' : 'text-[#F5F7F2]'}`}>
                                 {item.title}
                               </div>
-                              <div className="text-xs text-[#A3ADA5] mt-0.5">{item.desc}</div>
+                              <div className="text-xs text-zinc-400 mt-0.5">{item.desc}</div>
                             </div>
                           </div>
                         );
@@ -230,7 +230,7 @@ export default function GetAQuotePage() {
                       <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#F5F7F2] mt-1">
                         What is the scale of the deployment?
                       </h2>
-                      <p className="text-xs text-[#A3ADA5] mt-1">This guides battery capacity and solar array engineering.</p>
+                      <p className="text-xs text-zinc-400 mt-1">This guides battery capacity and solar array engineering.</p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -247,19 +247,19 @@ export default function GetAQuotePage() {
                             onClick={() => setFormData({ ...formData, scale: item.title })}
                             className={`p-6 rounded-2xl border cursor-pointer transition space-y-2 ${
                               isSelected
-                                ? 'bg-[#101C17] border-[#A3FF35] shadow-[0_0_20px_rgba(163,255,53,0.15)]'
-                                : 'bg-[#050B0A] border-[#1E2E26] hover:border-[#A3FF35]/40'
+                                ? 'bg-[#141417] border-[#A3FF35] shadow-[0_0_20px_rgba(163,255,53,0.15)]'
+                                : 'bg-site-grid border-zinc-800 hover:border-[#A3FF35]/40'
                             }`}
                           >
                             <div className="flex items-center justify-between">
                               <span className={`font-heading font-bold text-base ${isSelected ? 'text-[#A3FF35]' : 'text-[#F5F7F2]'}`}>
                                 {item.title}
                               </span>
-                              <span className="text-[10px] font-mono text-[#A3ADA5] bg-[#101C17] px-2 py-0.5 rounded border border-[#1E2E26]">
+                              <span className="text-[10px] font-mono text-zinc-400 bg-[#141417] px-2 py-0.5 rounded border border-zinc-800">
                                 {item.capacity}
                               </span>
                             </div>
-                            <p className="text-xs text-[#A3ADA5]">{item.desc}</p>
+                            <p className="text-xs text-zinc-400">{item.desc}</p>
                           </div>
                         );
                       })}
@@ -275,7 +275,7 @@ export default function GetAQuotePage() {
                       <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#F5F7F2] mt-1">
                         Specify Your Connected Equipment
                       </h2>
-                      <p className="text-xs text-[#A3ADA5] mt-1">Select active appliances to compute expected continuous wattage.</p>
+                      <p className="text-xs text-zinc-400 mt-1">Select active appliances to compute expected continuous wattage.</p>
                     </div>
 
                     <div className="space-y-4 pt-2">
@@ -300,12 +300,12 @@ export default function GetAQuotePage() {
                               })}
                               className={`p-3.5 rounded-xl border text-left text-xs font-mono transition flex flex-col justify-between ${
                                 isActive
-                                  ? 'bg-[#101C17] border-[#A3FF35] text-[#F5F7F2] shadow'
-                                  : 'bg-[#050B0A] border-[#1E2E26] text-[#A3ADA5]'
+                                  ? 'bg-[#141417] border-[#A3FF35] text-[#F5F7F2] shadow'
+                                  : 'bg-site-grid border-zinc-800 text-zinc-400'
                               }`}
                             >
                               <span className="font-semibold">{app.label}</span>
-                              <span className={`text-[10px] mt-2 font-bold ${isActive ? 'text-[#A3FF35]' : 'text-[#7B877E]'}`}>
+                              <span className={`text-[10px] mt-2 font-bold ${isActive ? 'text-[#A3FF35]' : 'text-zinc-500'}`}>
                                 {isActive ? '✓ SELECTED' : '+ ADD'}
                               </span>
                             </button>
@@ -313,13 +313,13 @@ export default function GetAQuotePage() {
                         })}
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#1E2E26]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-zinc-800">
                         <div>
-                          <label className="text-[11px] font-mono text-[#A3ADA5] block mb-1">DAILY OPERATING HOURS</label>
+                          <label className="text-[11px] font-mono text-zinc-400 block mb-1">DAILY OPERATING HOURS</label>
                           <select
                             value={formData.operatingHours}
                             onChange={(e) => setFormData({ ...formData, operatingHours: e.target.value })}
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
                           >
                             <option>4-6 hours / day (Evening only)</option>
                             <option>8-10 hours / day (Standard shift)</option>
@@ -329,11 +329,11 @@ export default function GetAQuotePage() {
                         </div>
 
                         <div>
-                          <label className="text-[11px] font-mono text-[#A3ADA5] block mb-1">CURRENT POWER SOURCE</label>
+                          <label className="text-[11px] font-mono text-zinc-400 block mb-1">CURRENT POWER SOURCE</label>
                           <select
                             value={formData.existingSource}
                             onChange={(e) => setFormData({ ...formData, existingSource: e.target.value })}
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
                           >
                             <option>Commercial Diesel Generator (Replacing)</option>
                             <option>Unstable / Intermittent Grid Connection</option>
@@ -354,28 +354,28 @@ export default function GetAQuotePage() {
                       <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#F5F7F2] mt-1">
                         Timeline &amp; Site Characteristics
                       </h2>
-                      <p className="text-xs text-[#A3ADA5] mt-1">Help us prepare mounting hardware and delivery scheduling.</p>
+                      <p className="text-xs text-zinc-400 mt-1">Help us prepare mounting hardware and delivery scheduling.</p>
                     </div>
 
                     <div className="space-y-4 pt-2">
                       <div>
-                        <label className="text-[11px] font-mono text-[#A3ADA5] block mb-1">INSTALLATION LOCATION / CITY *</label>
+                        <label className="text-[11px] font-mono text-zinc-400 block mb-1">INSTALLATION LOCATION / CITY *</label>
                         <input
                           type="text"
                           value={formData.location}
                           onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                           placeholder="e.g. Sholinganallur, Chennai, Tamil Nadu"
-                          className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-2.5 rounded-xl text-[#F5F7F2] placeholder:text-[#7B877E] text-xs focus:border-[#A3FF35] outline-none"
+                          className="w-full bg-site-grid border border-zinc-800 px-4 py-2.5 rounded-xl text-[#F5F7F2] placeholder:text-zinc-500 text-xs focus:border-[#A3FF35] outline-none"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="text-[11px] font-mono text-[#A3ADA5] block mb-1">TARGET TIMELINE</label>
+                          <label className="text-[11px] font-mono text-zinc-400 block mb-1">TARGET TIMELINE</label>
                           <select
                             value={formData.timeline}
                             onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
                           >
                             <option>Immediate (Within 30 Days)</option>
                             <option>1 to 3 Months</option>
@@ -385,11 +385,11 @@ export default function GetAQuotePage() {
                         </div>
 
                         <div>
-                          <label className="text-[11px] font-mono text-[#A3ADA5] block mb-1">BUDGET BRACKET (ESTIMATE)</label>
+                          <label className="text-[11px] font-mono text-zinc-400 block mb-1">BUDGET BRACKET (ESTIMATE)</label>
                           <select
                             value={formData.budgetRange}
                             onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-2.5 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
                           >
                             <option>₹1.0 Lakh – ₹1.8 Lakhs (Starter Setup)</option>
                             <option>₹1.8 Lakhs – ₹3.2 Lakhs (Expanded Dual Stack)</option>
@@ -400,13 +400,13 @@ export default function GetAQuotePage() {
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-mono text-[#A3ADA5] block mb-1">ADDITIONAL NOTES / SPECIFIC REQUIREMENTS</label>
+                        <label className="text-[11px] font-mono text-zinc-400 block mb-1">ADDITIONAL NOTES / SPECIFIC REQUIREMENTS</label>
                         <textarea
                           rows={3}
                           value={formData.projectDescription}
                           onChange={(e) => setFormData({ ...formData, projectDescription: e.target.value })}
                           placeholder="Any details regarding roof canopy dimensions, marine coastal salt air, or special surge equipment..."
-                          className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-2.5 rounded-xl text-[#F5F7F2] placeholder:text-[#7B877E] text-xs focus:border-[#A3FF35] outline-none"
+                          className="w-full bg-site-grid border border-zinc-800 px-4 py-2.5 rounded-xl text-[#F5F7F2] placeholder:text-zinc-500 text-xs focus:border-[#A3FF35] outline-none"
                         />
                       </div>
                     </div>
@@ -421,12 +421,12 @@ export default function GetAQuotePage() {
                       <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#F5F7F2] mt-1">
                         Where should we transmit your quote?
                       </h2>
-                      <p className="text-xs text-[#A3ADA5] mt-1">An ADB Labs commercial energy engineer will contact you directly.</p>
+                      <p className="text-xs text-zinc-400 mt-1">An ADB Labs commercial energy engineer will contact you directly.</p>
                     </div>
 
                     <div className="space-y-4 pt-2">
                       <div>
-                        <label htmlFor="quote-name" className="text-[11px] font-mono text-[#A3ADA5] block mb-1">FULL NAME *</label>
+                        <label htmlFor="quote-name" className="text-[11px] font-mono text-zinc-400 block mb-1">FULL NAME *</label>
                         <input
                           id="quote-name"
                           required
@@ -435,14 +435,14 @@ export default function GetAQuotePage() {
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                           placeholder="e.g. Senthil Nathan"
-                          className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-[#7B877E] text-xs focus:border-[#A3FF35] outline-none"
+                          className="w-full bg-site-grid border border-zinc-800 px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-zinc-500 text-xs focus:border-[#A3FF35] outline-none"
                         />
                         {errors.fullName && <p className="text-xs text-red-400 mt-1">{errors.fullName}</p>}
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="quote-email" className="text-[11px] font-mono text-[#A3ADA5] block mb-1">EMAIL ADDRESS *</label>
+                          <label htmlFor="quote-email" className="text-[11px] font-mono text-zinc-400 block mb-1">EMAIL ADDRESS *</label>
                           <input
                             id="quote-email"
                             required
@@ -451,13 +451,13 @@ export default function GetAQuotePage() {
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             placeholder="you@business.com"
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-[#7B877E] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-zinc-500 text-xs focus:border-[#A3FF35] outline-none"
                           />
                           {errors.email && <p className="text-xs text-red-400 mt-1">{errors.email}</p>}
                         </div>
 
                         <div>
-                          <label htmlFor="quote-phone" className="text-[11px] font-mono text-[#A3ADA5] block mb-1">PHONE NUMBER (10-DIGIT INDIAN) *</label>
+                          <label htmlFor="quote-phone" className="text-[11px] font-mono text-zinc-400 block mb-1">PHONE NUMBER (10-DIGIT INDIAN) *</label>
                           <input
                             id="quote-phone"
                             required
@@ -467,7 +467,7 @@ export default function GetAQuotePage() {
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                             placeholder="+91 9840012345"
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-[#7B877E] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-zinc-500 text-xs focus:border-[#A3FF35] outline-none"
                           />
                           {errors.phone && <p className="text-xs text-red-400 mt-1">{errors.phone}</p>}
                         </div>
@@ -475,7 +475,7 @@ export default function GetAQuotePage() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="quote-company" className="text-[11px] font-mono text-[#A3ADA5] block mb-1">BUSINESS / ENTITY NAME</label>
+                          <label htmlFor="quote-company" className="text-[11px] font-mono text-zinc-400 block mb-1">BUSINESS / ENTITY NAME</label>
                           <input
                             id="quote-company"
                             type="text"
@@ -483,17 +483,17 @@ export default function GetAQuotePage() {
                             value={formData.company}
                             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                             placeholder="e.g. Marina Fresh Seafoods"
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-[#7B877E] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-3 rounded-xl text-[#F5F7F2] placeholder:text-zinc-500 text-xs focus:border-[#A3FF35] outline-none"
                           />
                         </div>
 
                         <div>
-                          <label htmlFor="quote-contact-method" className="text-[11px] font-mono text-[#A3ADA5] block mb-1">PREFERRED CONTACT METHOD</label>
+                          <label htmlFor="quote-contact-method" className="text-[11px] font-mono text-zinc-400 block mb-1">PREFERRED CONTACT METHOD</label>
                           <select
                             id="quote-contact-method"
                             value={formData.preferredContact}
                             onChange={(e) => setFormData({ ...formData, preferredContact: e.target.value })}
-                            className="w-full bg-[#050B0A] border border-[#1E2E26] px-4 py-3 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
+                            className="w-full bg-site-grid border border-zinc-800 px-4 py-3 rounded-xl text-[#F5F7F2] text-xs focus:border-[#A3FF35] outline-none"
                           >
                             <option>Phone Call</option>
                             <option>WhatsApp Message</option>
@@ -513,41 +513,41 @@ export default function GetAQuotePage() {
                       <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#F5F7F2] mt-1">
                         Review Your Engineering Dossier
                       </h2>
-                      <p className="text-xs text-[#A3ADA5] mt-1">Confirm all parameters before formal submission to ADB Labs dispatch.</p>
+                      <p className="text-xs text-zinc-400 mt-1">Confirm all parameters before formal submission to ADB Labs dispatch.</p>
                     </div>
 
-                    <div className="space-y-4 bg-[#050B0A] p-6 rounded-2xl border border-[#1E2E26] font-mono text-xs">
-                      <div className="flex justify-between py-2 border-b border-[#1E2E26]">
-                        <span className="text-[#7B877E]">APPLICATION:</span>
+                    <div className="space-y-4 bg-site-grid p-6 rounded-2xl border border-zinc-800 font-mono text-xs">
+                      <div className="flex justify-between py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500">APPLICATION:</span>
                         <span className="text-[#F5F7F2] font-bold">{formData.application}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-[#1E2E26]">
-                        <span className="text-[#7B877E]">SCALE:</span>
+                      <div className="flex justify-between py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500">SCALE:</span>
                         <span className="text-[#A3FF35] font-bold">{formData.scale}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-[#1E2E26]">
-                        <span className="text-[#7B877E]">OPERATING HOURS:</span>
+                      <div className="flex justify-between py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500">OPERATING HOURS:</span>
                         <span className="text-[#F5F7F2]">{formData.operatingHours}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-[#1E2E26]">
-                        <span className="text-[#7B877E]">LOCATION:</span>
+                      <div className="flex justify-between py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500">LOCATION:</span>
                         <span className="text-[#F5F7F2]">{formData.location}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-[#1E2E26]">
-                        <span className="text-[#7B877E]">CONTACT NAME:</span>
+                      <div className="flex justify-between py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500">CONTACT NAME:</span>
                         <span className="text-[#F5F7F2] font-bold">{formData.fullName}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-[#1E2E26]">
-                        <span className="text-[#7B877E]">EMAIL &amp; PHONE:</span>
+                      <div className="flex justify-between py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500">EMAIL &amp; PHONE:</span>
                         <span className="text-[#A3FF35]">{formData.email} · {formData.phone}</span>
                       </div>
                       <div className="flex justify-between py-2">
-                        <span className="text-[#7B877E]">TARGET TIMELINE:</span>
+                        <span className="text-zinc-500">TARGET TIMELINE:</span>
                         <span className="text-[#F5F7F2]">{formData.timeline}</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#101C17] border border-[#A3FF35]/20 text-xs text-[#A3ADA5] flex items-start gap-3">
+                    <div className="p-4 rounded-xl bg-[#141417] border border-[#A3FF35]/20 text-xs text-zinc-400 flex items-start gap-3">
                       <ShieldCheck className="w-5 h-5 text-[#A3FF35] flex-shrink-0 mt-0.5" />
                       <span>
                         Your information is processed directly by ADB Labs commercial energy staff in Chennai. We do not sell or share customer contact records.
@@ -557,12 +557,12 @@ export default function GetAQuotePage() {
                 )}
 
                 {/* Form Navigation Controls */}
-                <div className="mt-10 pt-6 border-t border-[#1E2E26] flex items-center justify-between">
+                <div className="mt-10 pt-6 border-t border-zinc-800 flex items-center justify-between">
                   {currentStep > 1 ? (
                     <button
                       type="button"
                       onClick={handleBack}
-                      className="px-6 py-2.5 rounded-full text-xs font-semibold text-[#A3ADA5] hover:text-[#F5F7F2] transition flex items-center gap-2 border border-[#1E2E26]"
+                      className="px-6 py-2.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-[#F5F7F2] transition flex items-center gap-2 border border-zinc-800"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       <span>Back</span>
@@ -573,7 +573,7 @@ export default function GetAQuotePage() {
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050B0A] font-extrabold text-xs px-7 py-3 rounded-full transition font-heading shadow flex items-center gap-2"
+                      className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050506] font-extrabold text-xs px-7 py-3 rounded-full transition font-heading shadow flex items-center gap-2"
                     >
                       <span>Continue to Next Step</span>
                       <ArrowRight className="w-4 h-4" />
@@ -583,7 +583,7 @@ export default function GetAQuotePage() {
                       type="button"
                       onClick={handleSubmit}
                       disabled={isSubmitting}
-                      className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050B0A] font-extrabold text-xs px-8 py-3.5 rounded-full transition font-heading shadow flex items-center gap-2 disabled:opacity-50"
+                      className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050506] font-extrabold text-xs px-8 py-3.5 rounded-full transition font-heading shadow flex items-center gap-2 disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <span>Processing Transmission...</span>
@@ -612,28 +612,28 @@ export default function GetAQuotePage() {
                   <h2 className="text-3xl font-black font-heading text-[#F5F7F2]">
                     Request Logged: {submissionId}
                   </h2>
-                  <p className="text-sm text-[#A3ADA5] max-w-md mx-auto leading-relaxed">
+                  <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
                     Thank you, <span className="text-[#F5F7F2] font-bold">{formData.fullName}</span>! Your system requirements for <span className="text-[#A3FF35] font-mono">{formData.application}</span> have been allocated to our technical review desk.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#050B0A] border border-[#1E2E26] max-w-md mx-auto text-left font-mono text-xs space-y-2">
-                  <div className="text-[#7B877E] uppercase">WHAT HAPPENS NEXT:</div>
-                  <div className="text-[#A3ADA5]">• Detailed load audit calculation &amp; battery sizing</div>
-                  <div className="text-[#A3ADA5]">• Direct phone consultation via {formData.phone}</div>
-                  <div className="text-[#A3ADA5]">• Formal quotation transmission to {formData.email}</div>
+                <div className="p-5 rounded-2xl bg-site-grid border border-zinc-800 max-w-md mx-auto text-left font-mono text-xs space-y-2">
+                  <div className="text-zinc-500 uppercase">WHAT HAPPENS NEXT:</div>
+                  <div className="text-zinc-400">• Detailed load audit calculation &amp; battery sizing</div>
+                  <div className="text-zinc-400">• Direct phone consultation via {formData.phone}</div>
+                  <div className="text-zinc-400">• Formal quotation transmission to {formData.email}</div>
                 </div>
 
                 <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
                   <Link
                     to="/"
-                    className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050B0A] font-extrabold text-xs px-8 py-3 rounded-full transition font-heading shadow"
+                    className="bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050506] font-extrabold text-xs px-8 py-3 rounded-full transition font-heading shadow"
                   >
                     Return to Homepage
                   </Link>
                   <Link
                     to="/power-stations/adb-ps1"
-                    className="bg-[#101C17] hover:bg-[#15251E] text-[#F5F7F2] border border-[#1E2E26] text-xs font-semibold px-6 py-3 rounded-full transition"
+                    className="bg-[#141417] hover:bg-[#1C1C20] text-[#F5F7F2] border border-zinc-800 text-xs font-semibold px-6 py-3 rounded-full transition"
                   >
                     View ADB PS1 Specifications
                   </Link>

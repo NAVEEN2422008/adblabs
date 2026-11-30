@@ -67,7 +67,7 @@ export default function InternshipPage() {
       
       {/* Hero */}
       <section className="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 text-center overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-[#16A34A]/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[500px] bg-zinc-400/[0.035] rounded-full blur-[150px] pointer-events-none -z-10"></div>
 
         <div className="max-w-5xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F7F5] border border-slate-200 text-xs font-mono text-[#16A34A] uppercase tracking-wider">

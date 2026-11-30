@@ -112,7 +112,7 @@ const slideVariants = {
   }),
 };
 
-export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = false }) {
+export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = false, fullBleed = false }) {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1); // 1 = right-to-left (advancing forward)
@@ -152,10 +152,22 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
       aria-label="ADB Labs Power Station Product Banners"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden bg-[#091310] border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85)] select-none"
+      className={
+        fullBleed
+          ? 'relative w-full overflow-hidden bg-[#050506] select-none'
+          : 'relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden bg-[#0C0C0E] border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85)] select-none'
+      }
     >
-      {/* Main Sliding Editorial Stage (Split Layout: Document Specs Left + Clean 16:9 Hardware Visual Right) */}
-      <div className={`relative w-full overflow-hidden touch-pan-y bg-[#050B0A] ${compact ? 'min-h-[540px] sm:min-h-[520px] lg:min-h-[400px]' : 'min-h-[610px] sm:min-h-[600px] lg:min-h-[440px]'}`}>
+      {/* Full-Bleed Left-to-Right Sliding Editorial Stage */}
+      <div
+        className={`relative w-full overflow-hidden touch-pan-y bg-[#050506] ${
+          fullBleed
+            ? 'min-h-[540px] sm:min-h-[600px] lg:h-[78vh] lg:min-h-[540px] lg:max-h-[760px]'
+            : compact
+              ? 'min-h-[540px] sm:min-h-[520px] lg:min-h-[400px]'
+              : 'min-h-[610px] sm:min-h-[600px] lg:min-h-[440px]'
+        }`}
+      >
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={current.id}
@@ -175,69 +187,139 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${count}`}
-            className="absolute inset-0 w-full h-full bg-[#050B0A] grid grid-cols-1 lg:grid-cols-12 items-stretch"
+            className="absolute inset-0 w-full h-full bg-[#050506]"
           >
-            {/* Left Info & Brochure Specs Panel */}
-            <div className="lg:col-span-5 order-2 lg:order-1 p-5 sm:p-8 lg:pl-14 lg:pr-6 flex flex-col justify-center text-left z-10 bg-[#050B0A]">
-              <div className="space-y-3 sm:space-y-4">
-                <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] bg-[#101C17] border border-[#A3FF35]/30 px-3 py-1 rounded-full font-bold">
-                  {current.badge}
-                </span>
+            {fullBleed ? (
+              <>
+                {/* Full-Bleed Hardware Image Filling Left-to-Right Edge-to-Edge */}
+                <img
+                  src={current.image}
+                  alt={current.title}
+                  className="absolute inset-0 w-full h-full object-cover object-center sm:object-[68%_center]"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
 
-                <h3 className="text-xl sm:text-3xl font-black font-heading text-white leading-tight">
-                  {current.title}
-                </h3>
+                {/* Greyish-Black Architectural Blend Overlays */}
+                <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#050506]/95 via-[#050506]/65 to-black/10 pointer-events-none" />
+                <div className="lg:hidden absolute inset-0 bg-gradient-to-t from-[#050506] via-[#050506]/75 to-black/25 pointer-events-none" />
 
-                <p className="text-xs sm:text-sm text-[#A3ADA5] leading-relaxed line-clamp-2 sm:line-clamp-3">
-                  {current.subtitle}
-                </p>
+                {/* Left Editorial Typographic Overlay */}
+                <div className="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex items-end lg:items-center pb-8 lg:pb-0">
+                  <div className="max-w-xl space-y-3 sm:space-y-4 text-left">
+                    <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#A3FF35] bg-zinc-900/85 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#A3FF35]" />
+                      {current.badge}
+                    </span>
 
-                {current.specs && (
-                  <div className="grid grid-cols-2 gap-2 pt-1">
-                    {current.specs.map((sp) => (
-                      <div key={sp.label} className="rounded-xl bg-[#091310] border border-[#1E2E26] px-3 py-2">
-                        <div className="text-[9px] font-mono uppercase tracking-wider text-[#68776D]">{sp.label}</div>
-                        <div className="text-xs font-bold text-[#F5F7F2] mt-0.5 truncate">{sp.value}</div>
+                    {index === 0 ? (
+                      <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-heading text-white leading-[1.03] tracking-tight drop-shadow-[0_6px_25px_rgba(0,0,0,0.85)]">
+                        {current.title}
+                      </h1>
+                    ) : (
+                      <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black font-heading text-white leading-[1.03] tracking-tight drop-shadow-[0_6px_25px_rgba(0,0,0,0.85)]">
+                        {current.title}
+                      </h2>
+                    )}
+
+                    <p className="text-xs sm:text-sm lg:text-base text-zinc-300 leading-relaxed max-w-lg line-clamp-2 sm:line-clamp-3">
+                      {current.subtitle}
+                    </p>
+
+                    {current.specs && (
+                      <div className="grid grid-cols-2 gap-2 pt-1 max-w-md">
+                        {current.specs.map((sp) => (
+                          <div key={sp.label} className="rounded-xl bg-zinc-900/80 backdrop-blur-md border border-white/10 px-3 py-2">
+                            <div className="text-[9px] font-mono uppercase tracking-wider text-zinc-400">{sp.label}</div>
+                            <div className="text-xs font-bold text-white mt-0.5 truncate">{sp.value}</div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                )}
+                    )}
 
-                <div className="pt-1">
-                  <Link
-                    to={current.ctaLink}
-                    className="inline-flex items-center gap-1.5 bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-xs px-5 py-2.5 rounded-full transition shadow-[0_0_20px_rgba(163,255,53,0.28)] font-heading"
-                  >
-                    <span>{current.ctaText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Link
+                        to={current.ctaLink}
+                        className="inline-flex items-center gap-1.5 bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-[0_0_25px_rgba(163,255,53,0.3)] font-heading"
+                      >
+                        <span>{current.ctaText}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        to="/get-a-quote"
+                        className="inline-flex items-center gap-1.5 bg-zinc-900/85 hover:bg-zinc-800 text-white border border-white/15 backdrop-blur-md font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
+                      >
+                        <span>Request Quote</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {/* Left Info & Brochure Specs Panel */}
+                <div className="lg:col-span-5 order-2 lg:order-1 p-5 sm:p-8 lg:pl-14 lg:pr-6 flex flex-col justify-center text-left z-10 bg-[#050506]">
+                  <div className="space-y-3 sm:space-y-4">
+                    <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] bg-[#141417] border border-white/15 px-3 py-1 rounded-full font-bold">
+                      {current.badge}
+                    </span>
+
+                    <h3 className="text-xl sm:text-3xl font-black font-heading text-white leading-tight">
+                      {current.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                      {current.subtitle}
+                    </p>
+
+                    {current.specs && (
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        {current.specs.map((sp) => (
+                          <div key={sp.label} className="rounded-xl bg-[#121215] border border-zinc-800 px-3 py-2">
+                            <div className="text-[9px] font-mono uppercase tracking-wider text-zinc-500">{sp.label}</div>
+                            <div className="text-xs font-bold text-[#F5F7F2] mt-0.5 truncate">{sp.value}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="pt-1">
+                      <Link
+                        to={current.ctaLink}
+                        className="inline-flex items-center gap-1.5 bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-xs px-5 py-2.5 rounded-full transition shadow-[0_0_20px_rgba(163,255,53,0.28)] font-heading"
+                      >
+                        <span>{current.ctaText}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Full-Bleed 16:9 Hardware Showcase Viewport */}
+                <div className="lg:col-span-7 order-1 lg:order-2 relative aspect-[16/9] lg:aspect-auto w-full h-full overflow-hidden bg-[#050506]">
+                  <img
+                    src={current.image}
+                    alt={current.title}
+                    className="w-full h-full object-cover object-center"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  {/* Subtle Edge Feathers Blending Cleanly into Dark Stage */}
+                  <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#050506] to-transparent pointer-events-none" />
+                  <div className="lg:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#050506] to-transparent pointer-events-none" />
                 </div>
               </div>
-            </div>
-
-            {/* Right Full-Bleed 16:9 Hardware Showcase Viewport */}
-            <div className="lg:col-span-7 order-1 lg:order-2 relative aspect-[16/9] lg:aspect-auto w-full h-full overflow-hidden bg-[#050B0A]">
-              <img
-                src={current.image}
-                alt={current.title}
-                className="w-full h-full object-cover object-center"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-              {/* Subtle Edge Feathers Blending Cleanly into Dark Stage */}
-              <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#050B0A] to-transparent pointer-events-none" />
-              <div className="lg:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#050B0A] to-transparent pointer-events-none" />
-            </div>
+            )}
           </motion.div>
         </AnimatePresence>
 
         {/* Left / Right Navigation Overlay Buttons */}
-        <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-2.5 sm:px-3 pointer-events-none z-20">
+        <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-2.5 sm:px-4 pointer-events-none z-20">
           <button
             type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="pointer-events-auto w-11 h-11 rounded-full bg-[#050B0A]/80 hover:bg-[#A3FF35] text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
+            className="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/80 hover:bg-white text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -246,7 +328,7 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
             type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="pointer-events-auto w-11 h-11 rounded-full bg-[#050B0A]/80 hover:bg-[#A3FF35] text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
+            className="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/80 hover:bg-white text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -254,46 +336,48 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
       </div>
 
       {/* Carousel Footer Bar: Controls + Progress Markers */}
-      <div className="bg-[#091310] border-t border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Play banner slideshow' : 'Pause banner slideshow'}
-            className="w-9 h-9 rounded-full bg-[#101C17] hover:bg-white/10 border border-white/15 text-[#A3FF35] flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35]"
-          >
-            {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-          </button>
-          <span className="text-[11px] font-mono text-[#A3ADA5]">
-            {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-          </span>
-        </div>
+      <div className="bg-[#0B0B0D]/95 border-t border-white/10">
+        <div className={`${fullBleed ? 'max-w-7xl mx-auto px-4 sm:px-8' : 'px-4 sm:px-6'} py-3 flex items-center justify-between gap-4`}>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? 'Play banner slideshow' : 'Pause banner slideshow'}
+              className="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35]"
+            >
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            </button>
+            <span className="text-[11px] font-mono text-zinc-400">
+              {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+            </span>
+          </div>
 
-        {/* Slide Marker Dots */}
-        <nav className="flex items-center gap-2" aria-label="Choose a banner slide">
-          {banners.map((b, i) => {
-            const active = i === index;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => goToSlide(i)}
-                aria-label={`Go to slide ${i + 1}: ${b.title}`}
-                aria-current={active ? 'true' : undefined}
-                className="p-2 -m-1 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#A3FF35] rounded-full touch-manipulation"
-              >
-                <span
-                  className={`block h-2 rounded-full transition-all duration-300 ${
-                    active ? 'w-8 bg-[#A3FF35] shadow-[0_0_10px_#A3FF35]' : 'w-2.5 bg-white/25 hover:bg-white/50'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </nav>
+          {/* Slide Marker Dots */}
+          <nav className="flex items-center gap-2" aria-label="Choose a banner slide">
+            {banners.map((b, i) => {
+              const active = i === index;
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => goToSlide(i)}
+                  aria-label={`Go to slide ${i + 1}: ${b.title}`}
+                  aria-current={active ? 'true' : undefined}
+                  className="p-2 -m-1 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#A3FF35] rounded-full touch-manipulation"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${
+                      active ? 'w-8 bg-[#A3FF35] shadow-[0_0_10px_#A3FF35]' : 'w-2.5 bg-white/25 hover:bg-white/50'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </nav>
 
-        <div className="hidden sm:block text-[10px] font-mono text-[#68776D] uppercase tracking-wider">
-          Swipe or Click to Browse
+          <div className="hidden sm:block text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+            Swipe or Click to Browse
+          </div>
         </div>
       </div>
 

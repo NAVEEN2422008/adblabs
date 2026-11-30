@@ -81,14 +81,14 @@ export default function PS1ProductPage() {
   ];
 
   return (
-    <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
+    <div className="bg-site-grid text-[#F5F7F2] min-h-screen selection:bg-[#A3FF35] selection:text-black">
       
       {/* SECTION 1: CINEMATIC PRODUCT HERO & BANNER SLIDESHOW */}
       <section className="relative pt-16 sm:pt-20 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 text-center overflow-hidden">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-gradient-to-b from-[#A3FF35]/12 via-[#101C17]/30 to-transparent rounded-full blur-[160px] pointer-events-none -z-10" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-gradient-to-b from-[#A3FF35]/12 via-[#141417]/30 to-transparent rounded-full blur-[160px] pointer-events-none -z-10" />
 
         <div className="max-w-6xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#101C17] border border-white/15 text-xs font-mono text-[#A3FF35] tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#141417] border border-white/15 text-xs font-mono text-[#A3FF35] tracking-widest uppercase">
             <span className="w-2 h-2 rounded-full bg-[#A3FF35] animate-ping"></span>
             <span>FLAGSHIP PORTABLE POWER STATION</span>
           </div>
@@ -97,11 +97,11 @@ export default function PS1ProductPage() {
             ADB LABS <span className="text-[#A3FF35]">PS1</span>
           </h1>
 
-          <p className="text-xl sm:text-3xl font-heading text-[#A3ADA5] max-w-3xl mx-auto font-light">
+          <p className="text-xl sm:text-3xl font-heading text-zinc-400 max-w-3xl mx-auto font-light">
             Portable Power. <span className="text-white font-medium">Engineered for Possibility.</span>
           </p>
 
-          <p className="text-[#A3ADA5] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          <p className="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             3.0 kW pure sine inverter, 6.144 kWh automotive LiFePO₄ prismatic core, dual 12V–150V MPPT solar tracking, and modular expansion up to 16.1 kWh.
           </p>
 
@@ -115,7 +115,7 @@ export default function PS1ProductPage() {
             </Link>
             <a
               href="#specs"
-              className="bg-[#101C17] hover:bg-[#162720] text-white border border-white/15 font-semibold text-sm px-8 py-4 rounded-full transition"
+              className="bg-[#141417] hover:bg-[#1E1E22] text-white border border-white/15 font-semibold text-sm px-8 py-4 rounded-full transition"
             >
               <span>Request Specifications</span>
             </a>
@@ -129,7 +129,7 @@ export default function PS1ProductPage() {
       </section>
 
       {/* SECTION 2: INTERACTIVE 3D & 5-ANGLE PRODUCT VIEWER */}
-      <section id="cad" className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+      <section id="cad" className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#0E0E10]/85">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
@@ -138,7 +138,7 @@ export default function PS1ProductPage() {
             <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
               Interactive Product Exploration.
             </h2>
-            <p className="text-[#A3ADA5] text-base mt-3">
+            <p className="text-zinc-400 text-base mt-3">
               Switch between 5-angle photographic CAD views and live interactive Three.js 3D WebGL orbit canvas.
             </p>
           </div>
@@ -148,7 +148,7 @@ export default function PS1ProductPage() {
       </section>
 
       {/* SECTION 3: HARDWARE SUBSYSTEM ANATOMY + WAVEFORM COMPARISON */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#050B0A]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-site-grid">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
@@ -165,7 +165,7 @@ export default function PS1ProductPage() {
       </section>
 
       {/* SECTION 4: LOAD CALCULATION TOOL */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#091310]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#0E0E10]/85">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
@@ -174,7 +174,7 @@ export default function PS1ProductPage() {
             <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
               Calculate Your Operational Autonomy.
             </h2>
-            <p className="text-[#A3ADA5] text-base mt-3">
+            <p className="text-zinc-400 text-base mt-3">
               Toggle specific commercial appliance loads or select presets to view real-world hours for Single (6.1 kWh) vs Dual Stack (12.3 kWh).
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function PS1ProductPage() {
       </section>
 
       {/* SECTION 5: COMPLETE TECHNICAL SPECIFICATION MATRIX */}
-      <section id="specs" className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#050B0A]">
+      <section id="specs" className="py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-site-grid">
         <div className="max-w-6xl mx-auto">
           <div className="text-left max-w-3xl mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-2">
@@ -193,7 +193,7 @@ export default function PS1ProductPage() {
             <h2 className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight">
               Technical Specifications.
             </h2>
-            <p className="text-[#A3ADA5] text-base mt-2">
+            <p className="text-zinc-400 text-base mt-2">
               All electrical ratings and chemical attributes reflect verified specifications from ADB Labs engineering documentation.
             </p>
           </div>
@@ -202,7 +202,7 @@ export default function PS1ProductPage() {
             {specCategories.map((cat, idx) => (
               <div
                 key={idx}
-                className="p-8 rounded-3xl bg-[#101C17] border border-white/10 text-left space-y-4 shadow-xl"
+                className="p-8 rounded-3xl bg-[#141417] border border-white/10 text-left space-y-4 shadow-xl"
               >
                 <div className="flex items-center gap-3 pb-3 border-b border-white/10">
                   <div className="w-2 h-2 rounded-full bg-[#A3FF35]"></div>
@@ -214,7 +214,7 @@ export default function PS1ProductPage() {
                 <div className="space-y-3 font-mono text-xs">
                   {cat.specs.map((s, i) => (
                     <div key={i} className="flex flex-col sm:flex-row sm:justify-between py-1.5 border-b border-white/5 gap-1">
-                      <span className="text-[#A3ADA5] font-normal">{s.label}</span>
+                      <span className="text-zinc-400 font-normal">{s.label}</span>
                       <span className="text-white font-semibold sm:text-right">{s.value}</span>
                     </div>
                   ))}
@@ -226,7 +226,7 @@ export default function PS1ProductPage() {
       </section>
 
       {/* SECTION 6: FREQUENTLY ASKED QUESTIONS & FINAL CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#091310]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0E0E10]/85">
         <div className="max-w-4xl mx-auto text-left space-y-16">
           <div>
             <div className="text-center mb-12">
@@ -244,7 +244,7 @@ export default function PS1ProductPage() {
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl bg-[#101C17] border border-white/10 overflow-hidden transition"
+                    className="rounded-2xl bg-[#141417] border border-white/10 overflow-hidden transition"
                   >
                     <button
                       type="button"
@@ -256,7 +256,7 @@ export default function PS1ProductPage() {
                       <ChevronDown className={`w-5 h-5 flex-shrink-0 text-[#A3FF35] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {isOpen && (
-                      <div className="px-6 pb-6 text-sm text-[#A3ADA5] leading-relaxed border-t border-white/10 pt-4">
+                      <div className="px-6 pb-6 text-sm text-zinc-400 leading-relaxed border-t border-white/10 pt-4">
                         {faq.a}
                       </div>
                     )}
@@ -273,7 +273,7 @@ export default function PS1ProductPage() {
             <h2 className="text-4xl sm:text-6xl font-black font-heading text-white tracking-tight">
               Let’s find the right power configuration.
             </h2>
-            <p className="text-[#A3ADA5] text-base max-w-xl mx-auto">
+            <p className="text-zinc-400 text-base max-w-xl mx-auto">
               Speak directly with an ADB Labs commercial energy specialist in Chennai to review load sizing and hardware availability.
             </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
@@ -286,7 +286,7 @@ export default function PS1ProductPage() {
               </Link>
               <a
                 href="tel:+918310704488"
-                className="bg-[#101C17] hover:bg-[#162720] text-white border border-white/15 font-semibold text-sm px-8 py-4 rounded-full transition"
+                className="bg-[#141417] hover:bg-[#1E1E22] text-white border border-white/15 font-semibold text-sm px-8 py-4 rounded-full transition"
               >
                 <span>Call: +91 8310704488</span>
               </a>

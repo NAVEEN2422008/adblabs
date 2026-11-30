@@ -39,13 +39,13 @@ export default function PowerFlowDiagram() {
   const current = configs[timeOfDay];
 
   return (
-    <div className="rounded-[32px] bg-gradient-to-b from-[#091310] to-[#050B0A] border border-[#1E2E26] p-6 sm:p-10 backdrop-blur-2xl shadow-2xl relative overflow-hidden text-left">
+    <div className="rounded-[32px] bg-[#09090B]/70 border border-zinc-800 p-6 sm:p-10 backdrop-blur-2xl shadow-2xl relative overflow-hidden text-left">
       
       {/* Background CAD Ambient Grid */}
       <div className="absolute inset-0 bg-cad-grid opacity-30 pointer-events-none"></div>
 
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-[#1E2E26] gap-4 relative z-10">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-zinc-800 gap-4 relative z-10">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#A3FF35] animate-pulse"></span>
@@ -56,17 +56,17 @@ export default function PowerFlowDiagram() {
           <h3 className="text-2xl sm:text-3xl font-extrabold text-[#F5F7F2] mt-1">
             Dynamic Day / Night Energy Routing
           </h3>
-          <p className="text-[#A3ADA5] text-xs sm:text-sm mt-1">
+          <p className="text-zinc-400 text-xs sm:text-sm mt-1">
             Simulate how the 2.88 kWp bifacial solar array, 12.3 kWh LiFePO₄ bus, and 3kW pure sine inverter interact across a 24-hour cycle.
           </p>
         </div>
 
         {/* Time of Day Switcher */}
-        <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#101C17] border border-[#1E2E26] self-start lg:self-center">
+        <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#141417] border border-zinc-800 self-start lg:self-center">
           <button
             onClick={() => setTimeOfDay('noon')}
             className={`px-4 py-2 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
-              timeOfDay === 'noon' ? 'bg-amber-300 text-black shadow-lg' : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
+              timeOfDay === 'noon' ? 'bg-amber-300 text-black shadow-lg' : 'text-zinc-400 hover:text-[#F5F7F2]'
             }`}
           >
             <Sun className="w-3.5 h-3.5" />
@@ -76,7 +76,7 @@ export default function PowerFlowDiagram() {
           <button
             onClick={() => setTimeOfDay('evening')}
             className={`px-4 py-2 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
-              timeOfDay === 'evening' ? 'bg-orange-500 text-white shadow-lg' : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
+              timeOfDay === 'evening' ? 'bg-orange-500 text-white shadow-lg' : 'text-zinc-400 hover:text-[#F5F7F2]'
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
@@ -86,7 +86,7 @@ export default function PowerFlowDiagram() {
           <button
             onClick={() => setTimeOfDay('night')}
             className={`px-4 py-2 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
-              timeOfDay === 'night' ? 'bg-[#A3FF35] text-[#050B0A] shadow-lg' : 'text-[#A3ADA5] hover:text-[#F5F7F2]'
+              timeOfDay === 'night' ? 'bg-[#A3FF35] text-[#050506] shadow-lg' : 'text-zinc-400 hover:text-[#F5F7F2]'
             }`}
           >
             <Moon className="w-3.5 h-3.5" />
@@ -102,26 +102,26 @@ export default function PowerFlowDiagram() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
           
           {/* Node 1: Solar Generation */}
-          <div className="p-5 rounded-2xl bg-[#101C17] border border-[#1E2E26] relative group">
+          <div className="p-5 rounded-2xl bg-[#141417] border border-zinc-800 relative group">
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] font-mono uppercase text-amber-300 font-bold">Generation</span>
               <Sun className={`w-5 h-5 ${current.sunIntensity} transition-colors duration-500`} />
             </div>
             <div className="text-2xl font-black text-[#F5F7F2] font-mono">{current.solarW} W</div>
-            <span className="text-xs text-[#A3ADA5] block mt-1">2.88 kWp Bifacial Array</span>
+            <span className="text-xs text-zinc-400 block mt-1">2.88 kWp Bifacial Array</span>
             <div className="text-[10px] font-mono text-[#A3FF35] mt-2">
               {timeOfDay === 'noon' ? 'Direct Solar Absorption' : timeOfDay === 'evening' ? 'Low Twilight Harvest' : 'Zero Solar Irradiation'}
             </div>
           </div>
 
           {/* Node 2: Dual MPPT Core */}
-          <div className="p-5 rounded-2xl bg-[#101C17] border border-[#1E2E26] relative group">
+          <div className="p-5 rounded-2xl bg-[#141417] border border-zinc-800 relative group">
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] font-mono uppercase text-[#A3FF35] font-bold">DC Bus Core</span>
               <Cpu className="w-5 h-5 text-[#A3FF35]" />
             </div>
             <div className="text-2xl font-black text-[#F5F7F2] font-mono">98.4%</div>
-            <span className="text-xs text-[#A3ADA5] block mt-1">Dual MPPT Tracking</span>
+            <span className="text-xs text-zinc-400 block mt-1">Dual MPPT Tracking</span>
             <div className="text-[10px] font-mono text-[#A3FF35] mt-2">
               CAN-Bus Active Sync
             </div>
@@ -130,28 +130,28 @@ export default function PowerFlowDiagram() {
           {/* Node 3: LiFePO4 Battery Stack */}
           <div className={`p-5 rounded-2xl border transition-all duration-500 relative group ${
             current.batteryFlow === 'charging' 
-              ? 'bg-[#0B1712] border-[#A3FF35]/40 shadow-[0_0_30px_rgba(163,255,53,0.12)]' 
-              : 'bg-[#101C17] border-[#16A34A]/40 shadow-[0_0_30px_rgba(22,163,74,0.12)]'
+              ? 'bg-[#121215] border-[#A3FF35]/40 shadow-[0_0_30px_rgba(163,255,53,0.12)]' 
+              : 'bg-[#141417] border-[#16A34A]/40 shadow-[0_0_30px_rgba(22,163,74,0.12)]'
           }`}>
             <div className="flex items-center justify-between mb-3">
               <span className="text-[10px] font-mono uppercase text-[#A3FF35] font-bold">Storage Bus</span>
               <Battery className="w-5 h-5 text-[#A3FF35]" />
             </div>
             <div className="text-2xl font-black text-[#F5F7F2] font-mono">12.288 kWh</div>
-            <span className="text-xs text-[#A3ADA5] block mt-1">Dual LiFePO₄ Stack</span>
+            <span className="text-xs text-zinc-400 block mt-1">Dual LiFePO₄ Stack</span>
             <div className="text-[10px] font-mono font-bold mt-2 flex items-center gap-1 text-[#A3FF35]">
               {current.batteryFlow === 'charging' ? `▲ CHARGING (+${current.batteryNetW}W)` : `▼ SUPPLYING (${current.batteryNetW}W)`}
             </div>
           </div>
 
           {/* Node 4: Commercial Retail Load */}
-          <div className="p-5 rounded-2xl bg-[#101C17] border border-[#1E2E26] relative group">
+          <div className="p-5 rounded-2xl bg-[#141417] border border-zinc-800 relative group">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-mono uppercase text-[#A3ADA5] font-bold">Live Demand</span>
+              <span className="text-[10px] font-mono uppercase text-zinc-400 font-bold">Live Demand</span>
               <Snowflake className="w-5 h-5 text-[#A3FF35]" />
             </div>
             <div className="text-2xl font-black text-[#F5F7F2] font-mono">{current.loadW} W</div>
-            <span className="text-xs text-[#A3ADA5] block mt-1">Continuous 230V Load</span>
+            <span className="text-xs text-zinc-400 block mt-1">Continuous 230V Load</span>
             <div className="text-[10px] font-mono text-[#A3FF35] mt-2">
               {timeOfDay === 'evening' ? 'High Surge Food Equipment' : 'Commercial Deep Chiller'}
             </div>
@@ -160,12 +160,12 @@ export default function PowerFlowDiagram() {
         </div>
 
         {/* Dynamic Energy Status Readout */}
-        <div className="mt-8 p-4 rounded-2xl bg-[#101C17] border border-[#1E2E26] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+        <div className="mt-8 p-4 rounded-2xl bg-[#141417] border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
           <div className="flex items-center gap-2.5">
             <RefreshCw className="w-4 h-4 text-[#A3FF35] animate-spin [animation-duration:8s]" />
             <span className="text-[#F5F7F2] font-bold">{current.label}</span>
           </div>
-          <div className="text-[#A3ADA5]">
+          <div className="text-zinc-400">
             STATUS: <span className="text-[#A3FF35]">{current.status}</span>
           </div>
         </div>

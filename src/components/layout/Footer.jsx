@@ -47,7 +47,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-[#050B0A] text-[#F5F7F2] pt-20 pb-10 overflow-hidden border-t border-white/10">
+    <footer className="relative bg-site-grid text-[#F5F7F2] pt-20 pb-10 overflow-hidden border-t border-white/10">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#A3FF35]/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -63,12 +63,12 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="text-[#A3ADA5] text-sm leading-relaxed max-w-sm">
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
               Engineering and R&amp;D initiative building practical energy, robotics and intelligent engineering
               solutions — moving ideas from research and design to real-world deployment.
             </p>
 
-            <div className="space-y-2.5 text-xs text-[#A3ADA5]">
+            <div className="space-y-2.5 text-xs text-zinc-400">
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-[#A3FF35] flex-shrink-0" />
                 <span>Sholinganallur, Chennai, Tamil Nadu, India</span>
@@ -85,7 +85,7 @@ export default function Footer() {
 
             {/* Newsletter */}
             <form onSubmit={submit} className="pt-2">
-              <label htmlFor="footer-newsletter-email" className="text-[10px] font-mono uppercase tracking-widest text-[#68776D] mb-2 block">
+              <label htmlFor="footer-newsletter-email" className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2 block">
                 Newsletter
               </label>
               <div className="flex items-center gap-2">
@@ -97,7 +97,7 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="flex-1 bg-[#101C17] border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-[#68776D] focus:outline-none focus:border-[#A3FF35] transition"
+                  className="flex-1 bg-[#141417] border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-[#68776D] focus:outline-none focus:border-[#A3FF35] transition"
                 />
                 <button
                   type="submit"
@@ -124,7 +124,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-9 h-9 rounded-xl bg-[#101C17] border border-white/10 flex items-center justify-center text-[#A3ADA5] hover:text-[#A3FF35] hover:border-[#A3FF35]/40 transition"
+                    className="w-9 h-9 rounded-xl bg-[#141417] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-[#A3FF35] hover:border-[#A3FF35]/40 transition"
                   >
                     <Icon className="w-4 h-4" />
                   </a>
@@ -137,7 +137,7 @@ export default function Footer() {
           {cols.map((col) => (
             <div key={col.title} className="text-left space-y-4">
               <span className="text-[11px] font-mono uppercase tracking-widest text-[#A3FF35] font-bold block">{col.title}</span>
-              <ul className="space-y-2.5 text-xs text-[#A3ADA5]">
+              <ul className="space-y-2.5 text-xs text-zinc-400">
                 {col.links.map((l) => (
                   <li key={l.to}>
                     <Link to={l.to} className="hover:text-white transition inline-flex items-center gap-1.5">
@@ -152,10 +152,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#68776D]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div>© {new Date().getFullYear()} <span className="text-[#A3FF35] font-bold">ADB</span> LABS (Aurelius Dynamics Bengaluru &amp; Chennai R&amp;D). All rights reserved.</div>
           <div className="flex items-center gap-6">
-            <span className="text-[11px] font-mono text-[#A3ADA5]">INDUSTRIAL DARK V3.1</span>
+            <span className="text-[11px] font-mono text-zinc-400">INDUSTRIAL DARK V3.1</span>
             <Link to="/privacy" className="hover:text-white transition">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition">Terms of Engineering</Link>
           </div>

@@ -30,11 +30,11 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <PageTransition key={location.pathname}>
         <Suspense fallback={
-          <div className="min-h-[65vh] flex flex-col items-center justify-center gap-3 bg-[#050B0A]">
-            <div className="w-10 h-10 rounded-xl border border-[#A3FF35]/40 bg-[#101C17] flex items-center justify-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#A3FF35] animate-ping" />
+          <div className="min-h-[65vh] flex flex-col items-center justify-center gap-3 bg-site-grid">
+            <div className="w-10 h-10 rounded-xl border border-white/15 bg-[#121215] flex items-center justify-center">
+              <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 animate-ping" />
             </div>
-            <span className="text-[#A3ADA5] font-mono text-[11px] uppercase tracking-[0.2em]">Syncing Telemetry…</span>
+            <span className="text-zinc-400 font-mono text-[11px] uppercase tracking-[0.2em]">Syncing Telemetry…</span>
           </div>
         }>
           <Routes location={location} key={location.pathname}>
@@ -65,7 +65,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <SmoothScrollProvider>
-        <div className="bg-[#050B0A] text-[#F5F7F2] min-h-screen flex flex-col font-sans selection:bg-[#A3FF35] selection:text-black">
+        <div className="bg-site-grid text-[#F5F7F2] min-h-screen flex flex-col font-sans selection:bg-[#A3FF35] selection:text-black">
           <ScrollToTop />
           <PagePreloader />
           <CustomCursor />

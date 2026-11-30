@@ -23,7 +23,7 @@ export default function InfiniteMarquee() {
   );
 
   return (
-    <div className="py-6 border-t border-white/10 bg-[#091310]/80 overflow-hidden" aria-label="Key technical capabilities">
+    <div className="py-6 border-t border-white/10 bg-[#0E0E10]/85/80 overflow-hidden" aria-label="Key technical capabilities">
       {row(false)}
       {row(true)}
       <style>{`

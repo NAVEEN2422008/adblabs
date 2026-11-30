@@ -62,7 +62,7 @@ export default function TrustAndComparisonSection() {
           <h3 className="text-2xl sm:text-4xl font-black font-heading text-white">
             Built to Rigorous Industrial Standards
           </h3>
-          <p className="text-xs sm:text-sm text-[#A3ADA5] max-w-xl mx-auto mt-2">
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto mt-2">
             Every ADB Labs system undergoes full qualification testing for electrical safety, vibration resistance, and extreme ambient operation.
           </p>
         </div>
@@ -71,7 +71,7 @@ export default function TrustAndComparisonSection() {
           {certifications.map((cert, i) => (
             <div 
               key={i} 
-              className={`p-4 sm:p-5 rounded-2xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/40 transition text-left flex flex-col justify-between ${
+              className={`p-4 sm:p-5 rounded-2xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/40 transition text-left flex flex-col justify-between ${
                 i === 4 ? 'col-span-2 sm:col-span-3 lg:col-span-1' : ''
               }`}
             >
@@ -86,7 +86,7 @@ export default function TrustAndComparisonSection() {
                   {cert.label}
                 </div>
               </div>
-              <div className="text-[11px] text-[#A3ADA5] mt-2">
+              <div className="text-[11px] text-zinc-400 mt-2">
                 {cert.detail}
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function TrustAndComparisonSection() {
       </div>
 
       {/* 2. Direct Side-by-Side Comparison Matrix */}
-      <div className="rounded-3xl bg-[#101C17] border border-white/10 p-6 sm:p-10 text-left overflow-hidden shadow-2xl">
+      <div className="rounded-3xl bg-[#141417] border border-white/10 p-6 sm:p-10 text-left overflow-hidden shadow-2xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#A3FF35] font-bold block mb-1">
@@ -116,8 +116,8 @@ export default function TrustAndComparisonSection() {
         {/* Mobile Comparison Cards (<640px) */}
         <div className="space-y-3 sm:hidden">
           {comparisonRows.map((row, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-[#050B0A] border border-white/10 space-y-2.5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#A3ADA5] font-bold">
+            <div key={idx} className="p-4 rounded-2xl bg-site-grid border border-white/10 space-y-2.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">
                 {row.feature}
               </div>
               <div className="flex items-start gap-2 text-xs text-white font-semibold bg-[#A3FF35]/10 border border-[#A3FF35]/25 rounded-xl p-2.5">
@@ -128,12 +128,12 @@ export default function TrustAndComparisonSection() {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 text-[11px]">
-                <div className="p-2 rounded-xl bg-[#091310] border border-white/10 text-[#A3ADA5]">
+                <div className="p-2 rounded-xl bg-[#0E0E10]/85 border border-white/10 text-zinc-400">
                   <span className="text-[9px] font-mono text-rose-400 block uppercase">Diesel Gen</span>
                   {row.diesel}
                 </div>
-                <div className="p-2 rounded-xl bg-[#091310] border border-white/10 text-[#68776D]">
-                  <span className="text-[9px] font-mono text-[#A3ADA5] block uppercase">Generic Pack</span>
+                <div className="p-2 rounded-xl bg-[#0E0E10]/85 border border-white/10 text-zinc-500">
+                  <span className="text-[9px] font-mono text-zinc-400 block uppercase">Generic Pack</span>
                   {row.consumer}
                 </div>
               </div>
@@ -146,10 +146,10 @@ export default function TrustAndComparisonSection() {
           <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[620px]">
             <thead>
               <tr className="border-b border-white/10 text-xs font-mono uppercase tracking-wider">
-                <th className="py-3 px-4 text-[#A3ADA5]">Parameter</th>
+                <th className="py-3 px-4 text-zinc-400">Parameter</th>
                 <th className="py-3 px-4 text-[#A3FF35] bg-[#A3FF35]/10 rounded-t-xl font-bold">ADB Labs PS1</th>
-                <th className="py-3 px-4 text-[#A3ADA5]">Traditional Diesel Gen</th>
-                <th className="py-3 px-4 text-[#A3ADA5]">Generic Portable Pack</th>
+                <th className="py-3 px-4 text-zinc-400">Traditional Diesel Gen</th>
+                <th className="py-3 px-4 text-zinc-400">Generic Portable Pack</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
@@ -164,13 +164,13 @@ export default function TrustAndComparisonSection() {
                       <span>{row.adb}</span>
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 text-[#A3ADA5]">
+                  <td className="py-3.5 px-4 text-zinc-400">
                     <div className="flex items-center gap-2">
                       <XCircle className="w-4 h-4 text-rose-500/80 flex-shrink-0" />
                       <span>{row.diesel}</span>
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 text-[#68776D]">
+                  <td className="py-3.5 px-4 text-zinc-500">
                     {row.consumer}
                   </td>
                 </tr>

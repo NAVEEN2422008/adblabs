@@ -104,8 +104,8 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
   const active = CONFIGS.find((c) => c.id === selectedId) || CONFIGS[3];
 
   return (
-    <div className="rounded-[32px] bg-[#101C17] border border-white/10 p-6 sm:p-10 shadow-2xl relative overflow-hidden text-left">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#A3FF35]/5 rounded-full blur-[130px] pointer-events-none" />
+    <div className="rounded-[32px] bg-[#141417] border border-white/10 p-6 sm:p-10 shadow-2xl relative overflow-hidden text-left">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-white/[0.025] rounded-full blur-[130px] pointer-events-none" />
 
       {/* Top Header */}
       <div className="flex flex-col gap-6 pb-8 border-b border-white/10">
@@ -119,7 +119,7 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-heading">
             Configure Your Energy System
           </h3>
-          <p className="text-[#A3ADA5] text-xs sm:text-sm mt-1">
+          <p className="text-zinc-400 text-xs sm:text-sm mt-1">
             Select a hardware tier from our brochures and enterprise quotations to inspect capacity, inverter rating, and runtime.
           </p>
         </div>
@@ -136,7 +136,7 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
                 className={`px-4 py-2.5 rounded-full text-xs font-mono font-bold transition flex items-center gap-1.5 ${
                   isSel
                     ? 'bg-[#A3FF35] text-black shadow-[0_0_20px_rgba(163,255,53,0.35)]'
-                    : 'bg-[#050B0A] text-[#A3ADA5] hover:text-white border border-white/10'
+                    : 'bg-site-grid text-zinc-400 hover:text-white border border-white/10'
                 }`}
               >
                 <Battery className="w-3.5 h-3.5" />
@@ -158,8 +158,8 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8"
         >
           {/* Left: Product Image & Stack Blocks */}
-          <div className="lg:col-span-6 bg-[#050B0A] rounded-3xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative min-h-[420px]">
-            <div className="w-full flex items-center justify-between text-[10px] font-mono text-[#A3ADA5] pb-4 mb-4 border-b border-white/10">
+          <div className="lg:col-span-6 bg-site-grid rounded-3xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative min-h-[420px]">
+            <div className="w-full flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-4 mb-4 border-b border-white/10">
               <span>{active.badge}</span>
               <span className="text-[#A3FF35] font-bold flex items-center gap-1">
                 <Lock className="w-3 h-3" />
@@ -167,7 +167,7 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
               </span>
             </div>
 
-            <div className="relative aspect-[16/9] w-full rounded-2xl bg-[#091310] border border-white/10 overflow-hidden mb-5">
+            <div className="relative aspect-[16/9] w-full rounded-2xl bg-[#0E0E10]/85 border border-white/10 overflow-hidden mb-5">
               <img
                 src={active.image}
                 alt={active.name}
@@ -179,15 +179,15 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
               {active.modules.map((m) => (
                 <div
                   key={m.code}
-                  className="w-full p-3.5 rounded-2xl bg-[#101C17] border border-white/10 flex items-center justify-between"
+                  className="w-full p-3.5 rounded-2xl bg-[#141417] border border-white/10 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#050B0A] border border-[#A3FF35]/40 flex items-center justify-center text-[#A3FF35] font-mono font-bold text-xs">
+                    <div className="w-9 h-9 rounded-xl bg-site-grid border border-[#A3FF35]/40 flex items-center justify-center text-[#A3FF35] font-mono font-bold text-xs">
                       {m.code}
                     </div>
                     <div>
                       <span className="text-xs font-bold text-white block">{m.title}</span>
-                      <span className="text-[10px] text-[#A3ADA5] font-mono">{m.sub}</span>
+                      <span className="text-[10px] text-zinc-400 font-mono">{m.sub}</span>
                     </div>
                   </div>
                   <span className="w-2 h-2 rounded-full bg-[#A3FF35] animate-pulse" />
@@ -198,47 +198,47 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
 
           {/* Right: Specs & CTA */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#091310] border border-white/10">
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#0E0E10]/85 border border-white/10">
               <div className="text-xs font-mono uppercase text-[#A3FF35] font-bold mb-1">
                 {active.name}
               </div>
               <div className="text-2xl sm:text-4xl font-extrabold text-white font-heading">
                 {active.capacity}
               </div>
-              <p className="text-xs sm:text-sm text-[#A3ADA5] mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
                 {active.desc}
               </p>
 
               <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/10 text-left">
                 <div>
-                  <span className="text-[10px] font-mono text-[#68776D] uppercase block">Benchmark Runtime</span>
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase block">Benchmark Runtime</span>
                   <div className="text-2xl font-black text-[#A3FF35] font-mono mt-0.5">{active.runtimeHeadline}</div>
-                  <span className="text-[10px] text-[#A3ADA5]">{active.runtimeSub}</span>
+                  <span className="text-[10px] text-zinc-400">{active.runtimeSub}</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-mono text-[#68776D] uppercase block">Pricing / Protection</span>
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase block">Pricing / Protection</span>
                   <div className="text-2xl font-black text-white font-mono mt-0.5">{active.savingsHeadline}</div>
-                  <span className="text-[10px] text-[#A3ADA5]">{active.savingsSub}</span>
+                  <span className="text-[10px] text-zinc-400">{active.savingsSub}</span>
                 </div>
               </div>
 
               <div className="mt-6 pt-4 border-t border-white/10 space-y-2 text-xs font-mono">
                 <div className="flex justify-between">
-                  <span className="text-[#68776D] flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#A3FF35]" /> INVERTER</span>
+                  <span className="text-zinc-500 flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-[#A3FF35]" /> INVERTER</span>
                   <span className="text-white font-bold">{active.inverter}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#68776D] flex items-center gap-1.5"><Sun className="w-3.5 h-3.5 text-[#A3FF35]" /> CHARGING / SOLAR</span>
+                  <span className="text-zinc-500 flex items-center gap-1.5"><Sun className="w-3.5 h-3.5 text-[#A3FF35]" /> CHARGING / SOLAR</span>
                   <span className="text-[#A3FF35] font-bold">{active.solar}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-[#050B0A] border border-white/10">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-site-grid border border-white/10">
               <div>
                 <span className="text-xs font-bold text-white block">Ready for Site Assessment or Quotation?</span>
-                <span className="text-[10px] text-[#A3ADA5] font-mono">Sholinganallur, Chennai · +91 8310704488</span>
+                <span className="text-[10px] text-zinc-400 font-mono">Sholinganallur, Chennai · +91 8310704488</span>
               </div>
               {onSelectPackage ? (
                 <button

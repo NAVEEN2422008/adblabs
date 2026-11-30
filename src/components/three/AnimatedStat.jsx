@@ -40,7 +40,7 @@ export default function AnimatedStat({ value, suffix = '', prefix = '', label, d
       <div className="text-4xl sm:text-5xl lg:text-6xl font-black font-heading tracking-tight bg-gradient-to-b from-white to-[#94a3b8] bg-clip-text text-transparent">
         {prefix}{formatted}{suffix}
       </div>
-      <div className="mt-2 text-[11px] font-mono uppercase tracking-widest text-[#68776D]">{label}</div>
+      <div className="mt-2 text-[11px] font-mono uppercase tracking-widest text-zinc-500">{label}</div>
     </div>
   );
 }

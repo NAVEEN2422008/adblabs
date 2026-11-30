@@ -94,7 +94,7 @@ export default function RuntimeCalculator({ onOpenQuote }) {
   const inverterLoadPct = Math.min(100, Math.round((totalWatts / 3000) * 100));
 
   return (
-    <section id="calculator" className="py-12 sm:py-16 bg-[#050B0A] relative overflow-hidden">
+    <section id="calculator" className="py-12 sm:py-16 bg-site-grid relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
@@ -102,22 +102,22 @@ export default function RuntimeCalculator({ onOpenQuote }) {
           <div className="text-xs font-mono text-[#A3FF35] uppercase tracking-widest mb-2 font-bold">
             INTERACTIVE RUNTIME SIMULATOR
           </div>
-          <p className="text-[#A3ADA5] text-sm sm:text-base">
+          <p className="text-zinc-400 text-sm sm:text-base">
             Real-time ADB Labs energy profiler. See exactly how many continuous hours the PS1 runs your commercial or residential loads with optional solar PV direct-drive offset.
           </p>
         </div>
 
         {/* Quick Presets Bar */}
         <div className="flex flex-wrap items-center gap-2 mb-8">
-          <span className="text-xs font-mono text-[#A3ADA5] mr-2">QUICK PRESETS:</span>
+          <span className="text-xs font-mono text-zinc-400 mr-2">QUICK PRESETS:</span>
           {PRESETS.map((preset) => (
             <button
               key={preset.id}
               onClick={() => handleApplyPreset(preset)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
                 activePreset === preset.id
-                  ? 'bg-[#A3FF35] text-[#050B0A] font-bold shadow-[0_0_15px_rgba(163,255,53,0.3)]'
-                  : 'bg-[#091310] text-[#A3ADA5] hover:text-[#F5F7F2] border border-[#1E2E26]'
+                  ? 'bg-[#A3FF35] text-[#050506] font-bold shadow-[0_0_15px_rgba(163,255,53,0.3)]'
+                  : 'bg-[#0E0E10]/85 text-zinc-400 hover:text-[#F5F7F2] border border-zinc-800'
               }`}
             >
               {preset.name}
@@ -129,8 +129,8 @@ export default function RuntimeCalculator({ onOpenQuote }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Appliance Load Builder */}
-          <div className="lg:col-span-7 bg-[#091310] rounded-2xl border border-[#1E2E26] p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1E2E26] text-xs font-mono text-[#A3ADA5]">
+          <div className="lg:col-span-7 bg-[#0E0E10]/85 rounded-2xl border border-zinc-800 p-6 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-800 text-xs font-mono text-zinc-400">
               <span>CONNECTED APPLIANCES</span>
               <button
                 onClick={() => setCounts({ freezer: 0, sign: 0, led: 0, blender: 0, waffle: 0, pos: 0 })}
@@ -150,26 +150,26 @@ export default function RuntimeCalculator({ onOpenQuote }) {
                     key={app.id}
                     className={`p-3.5 rounded-xl border transition-all flex items-center justify-between ${
                       isActive
-                        ? 'bg-[#101C17] border-[#A3FF35]/50 text-[#F5F7F2] shadow-[0_0_15px_rgba(163,255,53,0.12)]'
-                        : 'bg-[#050B0A] border-[#1E2E26] text-[#A3ADA5]'
+                        ? 'bg-[#141417] border-[#A3FF35]/50 text-[#F5F7F2] shadow-[0_0_15px_rgba(163,255,53,0.12)]'
+                        : 'bg-site-grid border-zinc-800 text-zinc-400'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className={`p-2 rounded-lg ${isActive ? 'bg-[#A3FF35]/15 text-[#A3FF35]' : 'bg-[#101C17] text-[#7B877E]'}`}>
+                      <div className={`p-2 rounded-lg ${isActive ? 'bg-[#A3FF35]/15 text-[#A3FF35]' : 'bg-[#141417] text-zinc-500'}`}>
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[#F5F7F2]">{app.name}</div>
-                        <div className="text-[10px] font-mono text-[#A3ADA5]">{app.watts} W</div>
+                        <div className="text-[10px] font-mono text-zinc-400">{app.watts} W</div>
                       </div>
                     </div>
 
                     {/* Stepper Buttons */}
-                    <div className="flex items-center gap-1.5 bg-[#050B0A] rounded-lg p-1 border border-[#1E2E26]">
+                    <div className="flex items-center gap-1.5 bg-site-grid rounded-lg p-1 border border-zinc-800">
                       <button
                         onClick={() => handleCountChange(app.id, -1)}
                         disabled={count === 0}
-                        className="w-6 h-6 rounded flex items-center justify-center text-[#A3ADA5] hover:bg-[#101C17] hover:text-[#F5F7F2] disabled:opacity-30 text-xs"
+                        className="w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:bg-[#141417] hover:text-[#F5F7F2] disabled:opacity-30 text-xs"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
@@ -178,7 +178,7 @@ export default function RuntimeCalculator({ onOpenQuote }) {
                       </span>
                       <button
                         onClick={() => handleCountChange(app.id, 1)}
-                        className="w-6 h-6 rounded flex items-center justify-center text-[#A3ADA5] hover:bg-[#101C17] hover:text-[#F5F7F2] text-xs"
+                        className="w-6 h-6 rounded flex items-center justify-center text-zinc-400 hover:bg-[#141417] hover:text-[#F5F7F2] text-xs"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -189,7 +189,7 @@ export default function RuntimeCalculator({ onOpenQuote }) {
             </div>
 
             {/* Interactive Solar PV Boost Slider */}
-            <div className="pt-4 border-t border-[#1E2E26] space-y-2">
+            <div className="pt-4 border-t border-zinc-800 space-y-2">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="flex items-center gap-1.5 text-amber-400 font-bold">
                   <Sun className="w-4 h-4" /> ACTIVE SOLAR PV GENERATION:
@@ -203,9 +203,9 @@ export default function RuntimeCalculator({ onOpenQuote }) {
                 step="360"
                 value={solarWatts}
                 onChange={(e) => setSolarWatts(Number(e.target.value))}
-                className="w-full accent-[#A3FF35] cursor-pointer h-2 bg-[#101C17] rounded-lg"
+                className="w-full accent-[#A3FF35] cursor-pointer h-2 bg-[#141417] rounded-lg"
               />
-              <div className="flex justify-between text-[10px] font-mono text-[#7B877E]">
+              <div className="flex justify-between text-[10px] font-mono text-zinc-500">
                 <span>0W (Night / Pure Battery)</span>
                 <span>720W (1 Panel)</span>
                 <span>1440W (2 Panels)</span>
@@ -213,8 +213,8 @@ export default function RuntimeCalculator({ onOpenQuote }) {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#1E2E26] flex items-center justify-between font-mono text-xs">
-              <span className="text-[#A3ADA5]">NET DISCHARGE LOAD:</span>
+            <div className="pt-3 border-t border-zinc-800 flex items-center justify-between font-mono text-xs">
+              <span className="text-zinc-400">NET DISCHARGE LOAD:</span>
               <span className="text-lg font-bold text-[#A3FF35]">
                 {netDrawWatts} Watts {isSolarDirect && <span className="text-xs text-amber-400 font-normal">(100% Solar Direct Powered)</span>}
               </span>
@@ -223,7 +223,7 @@ export default function RuntimeCalculator({ onOpenQuote }) {
 
           {/* Right Column: Speedometer HUD & Calculated Runtimes */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-gradient-to-b from-[#091310] to-[#050B0A] rounded-2xl border border-[#A3FF35]/30 p-6 sm:p-7 shadow-[0_0_35px_rgba(163,255,53,0.12)] space-y-6">
+            <div className="bg-[#09090B]/70 rounded-2xl border border-[#A3FF35]/30 p-6 sm:p-7 shadow-[0_0_35px_rgba(163,255,53,0.12)] space-y-6">
               
               <div>
                 <span className="text-[10px] font-mono text-[#A3FF35] uppercase tracking-wider">
@@ -233,15 +233,15 @@ export default function RuntimeCalculator({ onOpenQuote }) {
               </div>
 
               {/* 3-Zone Inverter Load Bar */}
-              <div className="p-4 rounded-xl bg-[#101C17] border border-[#1E2E26] space-y-2">
-                <div className="flex justify-between text-xs font-mono text-[#A3ADA5]">
+              <div className="p-4 rounded-xl bg-[#141417] border border-zinc-800 space-y-2">
+                <div className="flex justify-between text-xs font-mono text-zinc-400">
                   <span>3 kW Inverter Utilization</span>
                   <span className={inverterLoadPct > 80 ? 'text-amber-400 font-bold' : 'text-[#A3FF35] font-bold'}>
                     {inverterLoadPct}% ({totalWatts} / 3000W)
                   </span>
                 </div>
                 
-                <div className="w-full bg-[#050B0A] rounded-full h-3 overflow-hidden p-0.5 border border-[#1E2E26]">
+                <div className="w-full bg-site-grid rounded-full h-3 overflow-hidden p-0.5 border border-zinc-800">
                   <div
                     style={{ width: `${inverterLoadPct}%` }}
                     className={`h-full rounded-full transition-all duration-300 ${
@@ -254,7 +254,7 @@ export default function RuntimeCalculator({ onOpenQuote }) {
                   ></div>
                 </div>
 
-                <div className="flex justify-between text-[9px] font-mono text-[#7B877E] pt-1">
+                <div className="flex justify-between text-[9px] font-mono text-zinc-500 pt-1">
                   <span className="text-[#A3FF35]">0-2000W CONTINUOUS</span>
                   <span className="text-yellow-400">2000-3000W NOMINAL</span>
                   <span className="text-amber-400">3000-6000W SURGE</span>
@@ -265,29 +265,29 @@ export default function RuntimeCalculator({ onOpenQuote }) {
               <div className="grid grid-cols-2 gap-4">
                 
                 {/* 6.144 kWh Single Unit */}
-                <div className="p-4 rounded-xl bg-[#101C17] border border-[#1E2E26] text-center">
-                  <span className="text-[10px] font-mono text-[#A3ADA5] uppercase">
+                <div className="p-4 rounded-xl bg-[#141417] border border-zinc-800 text-center">
+                  <span className="text-[10px] font-mono text-zinc-400 uppercase">
                     PS1 SINGLE (6.144 kWh)
                   </span>
                   <div className="text-3xl font-mono font-black text-[#F5F7F2] mt-2 flex items-center justify-center gap-1">
                     {singleHours === '∞' ? <InfinityIcon className="w-7 h-7 text-[#A3FF35]" /> : singleHours}
-                    {singleHours !== '∞' && <span className="text-xs font-normal text-[#A3ADA5]">Hours</span>}
+                    {singleHours !== '∞' && <span className="text-xs font-normal text-zinc-400">Hours</span>}
                   </div>
-                  <span className="text-[10px] text-[#7B877E] font-mono mt-1 block">
+                  <span className="text-[10px] text-zinc-500 font-mono mt-1 block">
                     {singleHours === '∞' ? 'Infinite Autonomy' : 'Continuous Operation'}
                   </span>
                 </div>
 
                 {/* 12.288 kWh Dual Stack */}
-                <div className="p-4 rounded-xl bg-[#0B1712] border border-[#A3FF35]/50 text-center shadow-[0_0_20px_rgba(163,255,53,0.12)]">
+                <div className="p-4 rounded-xl bg-[#121215] border border-[#A3FF35]/50 text-center shadow-[0_0_20px_rgba(163,255,53,0.12)]">
                   <span className="text-[10px] font-mono text-[#A3FF35] uppercase font-bold">
                     PS1 DUAL (12.288 kWh)
                   </span>
                   <div className="text-3xl font-mono font-black text-[#A3FF35] mt-2 flex items-center justify-center gap-1">
                     {dualHours === '∞' ? <InfinityIcon className="w-7 h-7 text-[#A3FF35]" /> : dualHours}
-                    {dualHours !== '∞' && <span className="text-xs font-normal text-[#A3ADA5]">Hours</span>}
+                    {dualHours !== '∞' && <span className="text-xs font-normal text-zinc-400">Hours</span>}
                   </div>
-                  <span className="text-[10px] text-[#A3ADA5] font-mono mt-1 block">
+                  <span className="text-[10px] text-zinc-400 font-mono mt-1 block">
                     {dualHours === '∞' ? 'Surplus Solar Charging' : '2 Full Days Autonomy'}
                   </span>
                 </div>
@@ -295,7 +295,7 @@ export default function RuntimeCalculator({ onOpenQuote }) {
               </div>
 
               {/* Verified Field Note */}
-              <div className="p-3.5 rounded-xl bg-[#101C17] border border-[#1E2E26] text-[11px] font-mono text-[#A3ADA5] flex items-start gap-2.5">
+              <div className="p-3.5 rounded-xl bg-[#141417] border border-zinc-800 text-[11px] font-mono text-zinc-400 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-[#A3FF35] shrink-0 mt-0.5" />
                 <span>
                   Calibrated against real-world Besant Nagar commercial load telemetry with LiFePO₄ 88% usable capacity ratio and sub-20ms switchover.
@@ -304,10 +304,10 @@ export default function RuntimeCalculator({ onOpenQuote }) {
 
               <button
                 onClick={onOpenQuote}
-                className="w-full py-3.5 rounded-full bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050B0A] font-bold text-xs uppercase font-mono tracking-wider shadow-[0_0_20px_rgba(163,255,53,0.3)] transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-[#A3FF35] hover:bg-[#b5ff5c] text-[#050506] font-bold text-xs uppercase font-mono tracking-wider shadow-[0_0_20px_rgba(163,255,53,0.3)] transition-all flex items-center justify-center gap-2"
               >
                 <span>Request Custom Sizing & Solar Quote</span>
-                <ArrowRight className="w-4 h-4 text-[#050B0A]" />
+                <ArrowRight className="w-4 h-4 text-[#050506]" />
               </button>
 
             </div>

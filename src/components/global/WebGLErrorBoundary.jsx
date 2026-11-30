@@ -15,7 +15,7 @@ export default class WebGLErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return this.props.fallback || (
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050B0A] via-[#091310] to-[#050B0A]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050506] via-[#0C0C0E] to-[#050506]" />
       );
     }
     return this.props.children;

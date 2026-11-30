@@ -42,9 +42,9 @@ export default function PS1CinematicScroll() {
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl sm:text-5xl font-black font-heading text-white">ADB PS1 — Cinematic View</h2>
-          <p className="text-[#A3ADA5] mt-4">Interactive 3D view available on desktop.</p>
-          <div className="mt-8 aspect-video rounded-3xl bg-[#101C17] border border-white/10 flex items-center justify-center">
-            <span className="text-[#68776D] text-sm font-mono">PS1 STUDIO RENDER</span>
+          <p className="text-zinc-400 mt-4">Interactive 3D view available on desktop.</p>
+          <div className="mt-8 aspect-video rounded-3xl bg-[#141417] border border-white/10 flex items-center justify-center">
+            <span className="text-zinc-500 text-sm font-mono">PS1 STUDIO RENDER</span>
           </div>
         </div>
       </section>
@@ -56,7 +56,7 @@ export default function PS1CinematicScroll() {
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <WebGLErrorBoundary>
         <Canvas camera={{ position: [4, 1.8, 4], fov: 42 }} dpr={[1, 1.5]} gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}>
-          <color attach="background" args={['#050B0A']} />
+          <color attach="background" args={['#050506']} />
           <ambientLight intensity={0.35} />
           <directionalLight position={[6, 6, 4]} intensity={1.2} color="#ffffff" />
           <directionalLight position={[-5, 2, -4]} intensity={0.7} color="#38bdf8" />
@@ -71,12 +71,12 @@ export default function PS1CinematicScroll() {
           <div ref={overlay1} className="absolute top-[18%] left-1/2 -translate-x-1/2 text-center">
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] mb-2">CINEMATIC SCROLL</div>
             <h3 className="text-3xl sm:text-5xl font-black font-heading text-white" data-split>ADB PS1 Power Station</h3>
-            <p className="text-[#A3ADA5] mt-3 max-w-md mx-auto text-sm">Scroll to disassemble the architecture.</p>
+            <p className="text-zinc-400 mt-3 max-w-md mx-auto text-sm">Scroll to disassemble the architecture.</p>
           </div>
           <div ref={overlay2} className="absolute top-[18%] left-1/2 -translate-x-1/2 text-center">
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#38bdf8] mb-2">EXPLODED VIEW</div>
             <h3 className="text-3xl sm:text-5xl font-black font-heading text-white">Modular Subsystems</h3>
-            <p className="text-[#A3ADA5] mt-3 max-w-md mx-auto text-sm">Every component engineered for field serviceability.</p>
+            <p className="text-zinc-400 mt-3 max-w-md mx-auto text-sm">Every component engineered for field serviceability.</p>
           </div>
           <div ref={overlay3} className="absolute bottom-[12%] left-1/2 -translate-x-1/2 text-center">
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] mb-2">READY</div>
