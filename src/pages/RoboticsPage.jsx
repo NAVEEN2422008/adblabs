@@ -50,7 +50,7 @@ export default function RoboticsPage() {
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E0E10]/85 border border-zinc-800 text-[10px] sm:text-xs font-mono text-[#A3FF35] uppercase tracking-wider whitespace-nowrap">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E0E10]/85 border border-zinc-800 text-[10px] sm:text-xs font-mono text-[#A3FF35] uppercase tracking-wider">
               <Bot className="w-3.5 h-3.5 text-[#A3FF35] shrink-0" />
               <span>AUTONOMOUS SYSTEMS // ADB LABS</span>
             </div>

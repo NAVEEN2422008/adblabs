@@ -40,11 +40,11 @@ export default function PowerEssentialsSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="flex items-center justify-between gap-4 rounded-2xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/40 px-5 py-3.5 transition-colors"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-[#141417] border border-white/10 hover:border-[#A3FF35]/40 px-4 sm:px-5 py-3.5 transition-colors"
                 >
-                  <span className="text-sm font-semibold text-white">{e.name}</span>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-black font-heading text-[#A3FF35]">{e.watts}</span>
+                  <span className="text-xs sm:text-sm font-semibold text-white min-w-0 break-words">{e.name}</span>
+                  <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <span className="text-xs sm:text-sm font-black font-heading text-[#A3FF35]">{e.watts}</span>
                     <CheckCircle2 className="w-4 h-4 text-[#A3FF35]" />
                   </div>
                 </motion.li>

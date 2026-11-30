@@ -27,13 +27,13 @@ export default function SavingsSection() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-[#141417] border border-white/10 p-4 text-center">
-              <div className="text-2xl font-black font-heading text-zinc-400">10+ yrs</div>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="rounded-2xl bg-[#141417] border border-white/10 p-3.5 sm:p-4 text-center">
+              <div className="text-xl sm:text-2xl font-black font-heading text-zinc-300">10+ yrs</div>
               <div className="text-[10px] font-mono text-zinc-500 uppercase mt-1">LiFePO₄ Design Lifespan</div>
             </div>
-            <div className="rounded-2xl bg-[#141417] border border-[#A3FF35]/40 p-4 text-center">
-              <div className="text-2xl font-black font-heading text-[#A3FF35]">~14–24 mos</div>
+            <div className="rounded-2xl bg-[#141417] border border-[#A3FF35]/40 p-3.5 sm:p-4 text-center">
+              <div className="text-xl sm:text-2xl font-black font-heading text-[#A3FF35]">~14–24 mos</div>
               <div className="text-[10px] font-mono text-zinc-400 uppercase mt-1">Commercial Fuel Payback</div>
             </div>
           </div>

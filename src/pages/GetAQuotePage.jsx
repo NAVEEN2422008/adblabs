@@ -516,34 +516,34 @@ export default function GetAQuotePage() {
                       <p className="text-xs text-zinc-400 mt-1">Confirm all parameters before formal submission to ADB Labs dispatch.</p>
                     </div>
 
-                    <div className="space-y-4 bg-site-grid p-6 rounded-2xl border border-zinc-800 font-mono text-xs">
-                      <div className="flex justify-between py-2 border-b border-zinc-800">
-                        <span className="text-zinc-500">APPLICATION:</span>
-                        <span className="text-[#F5F7F2] font-bold">{formData.application}</span>
+                    <div className="space-y-4 bg-site-grid p-4 sm:p-6 rounded-2xl border border-zinc-800 font-mono text-xs">
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500 shrink-0">APPLICATION:</span>
+                        <span className="text-[#F5F7F2] font-bold sm:text-right break-words">{formData.application}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-zinc-800">
-                        <span className="text-zinc-500">SCALE:</span>
-                        <span className="text-[#A3FF35] font-bold">{formData.scale}</span>
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500 shrink-0">SCALE:</span>
+                        <span className="text-[#A3FF35] font-bold sm:text-right break-words">{formData.scale}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-zinc-800">
-                        <span className="text-zinc-500">OPERATING HOURS:</span>
-                        <span className="text-[#F5F7F2]">{formData.operatingHours}</span>
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500 shrink-0">OPERATING HOURS:</span>
+                        <span className="text-[#F5F7F2] sm:text-right break-words">{formData.operatingHours}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-zinc-800">
-                        <span className="text-zinc-500">LOCATION:</span>
-                        <span className="text-[#F5F7F2]">{formData.location}</span>
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500 shrink-0">LOCATION:</span>
+                        <span className="text-[#F5F7F2] sm:text-right break-words">{formData.location}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-zinc-800">
-                        <span className="text-zinc-500">CONTACT NAME:</span>
-                        <span className="text-[#F5F7F2] font-bold">{formData.fullName}</span>
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500 shrink-0">CONTACT NAME:</span>
+                        <span className="text-[#F5F7F2] font-bold sm:text-right break-words">{formData.fullName}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-zinc-800">
-                        <span className="text-zinc-500">EMAIL &amp; PHONE:</span>
-                        <span className="text-[#A3FF35]">{formData.email} · {formData.phone}</span>
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-zinc-800">
+                        <span className="text-zinc-500 shrink-0">EMAIL &amp; PHONE:</span>
+                        <span className="text-[#A3FF35] sm:text-right break-all">{formData.email} · {formData.phone}</span>
                       </div>
-                      <div className="flex justify-between py-2">
-                        <span className="text-zinc-500">TARGET TIMELINE:</span>
-                        <span className="text-[#F5F7F2]">{formData.timeline}</span>
+                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2">
+                        <span className="text-zinc-500 shrink-0">TARGET TIMELINE:</span>
+                        <span className="text-[#F5F7F2] sm:text-right break-words">{formData.timeline}</span>
                       </div>
                     </div>
 
