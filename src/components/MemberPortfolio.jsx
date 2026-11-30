@@ -73,8 +73,7 @@ function getHeroJobTitle(member) {
     'ADB-446-009': 'INTERNS', // Canva ID & User: INTERNS
     'ADB-446-010': 'INTERNS', // Canva ID & User: INTERNS
     'ADB-446-011': 'INTERNS', // Canva ID & User: INTERNS
-    'ADB-446-012': 'INTERNS', // Canva ID & User: INTERNS
-    'ADB-446-013': 'CAD DESIGNER' // Canva ID: CAD Designer
+    'ADB-446-012': 'INTERNS' // Canva ID & User: INTERNS
   };
 
   if (member?.id && map[member.id]) return map[member.id];
