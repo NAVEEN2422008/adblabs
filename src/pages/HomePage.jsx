@@ -109,11 +109,11 @@ export default function HomePage() {
                     <Zap className="w-3.5 h-3.5 text-[#A3FF35] shrink-0" />
                     <span>{p.spec}</span>
                   </div>
-                  <div className="relative aspect-[16/10] my-4 rounded-2xl bg-[#050B0A] border border-white/10 flex items-center justify-center overflow-hidden p-2">
+                  <div className="relative aspect-[16/9] my-4 rounded-2xl bg-[#050B0A] border border-white/10 overflow-hidden">
                     <img
                       src={p.img}
                       alt={p.title}
-                      className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                   </div>

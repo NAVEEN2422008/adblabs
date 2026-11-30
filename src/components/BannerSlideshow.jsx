@@ -6,64 +6,94 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export const PRODUCT_BANNERS = [
   {
-    id: 'ps-1000w-poster',
-    badge: 'OFFICIAL POSTER · 1000W / 1024Wh',
-    title: 'Power Anywhere. Live More.',
-    subtitle: '1000W Pure Sine Power · 1024Wh LiFePO₄ · Compact 420×210×250mm Aluminium Build',
-    image: '/images/products/banner_ps_1000w.jpg',
-    ctaText: 'Explore Lineup',
-    ctaLink: '/power-stations',
-    fit: 'contain'
-  },
-  {
     id: 'ps1-commercial-flagship',
-    badge: 'FLAGSHIP COMMERCIAL · 3.0 kW / 6.144 kWh',
+    badge: 'FLAGSHIP COMMERCIAL · PS1 SERIES',
     title: 'ADB LABS PS1 Power Station',
-    subtitle: '6.144 kWh Automotive LiFePO₄ · 3.0 kW Continuous (6 kW Surge) · Dual 12V–150V MPPT Solar',
+    subtitle: 'All-in-one commercial pure sine inverter + automotive LiFePO₄ system engineered for continuous Indian retail & solar duty cycles.',
     image: '/images/products/ps1_studio_official.jpg',
+    specs: [
+      { label: 'Capacity', value: '6.144 kWh LFP' },
+      { label: 'AC Output', value: '3.0 kW (6 kW Surge)' },
+      { label: 'Solar Input', value: '2× 720W (1.44 kWp)' },
+      { label: 'Launch Price', value: '₹1,99,900' }
+    ],
     ctaText: 'Explore ADB PS1',
-    ctaLink: '/power-stations/adb-ps1',
-    fit: 'cover'
+    ctaLink: '/power-stations/adb-ps1'
   },
   {
     id: 'ps1-16kwh-offgrid',
     badge: 'OFF-GRID SYSTEM · 16.1 kWh + 50A CHARGER',
     title: 'ADB PS1 16.1 kWh Off-Grid Package',
-    subtitle: '51.4V 314Ah Smart Battery + 3 kW PS1 Inverter + 50A Intelligent Charger · 5-Year Warranty',
+    subtitle: '51.4V 314Ah touchscreen LFP battery paired with the 3 kW PS1 inverter and 51.4V 50A intelligent industrial charger.',
     image: '/images/products/ps1_16kwh_offgrid.jpg',
+    specs: [
+      { label: 'Battery Bank', value: '16.1 kWh (314 Ah)' },
+      { label: 'Inverter', value: '3.0 kW PS1 Pure Sine' },
+      { label: 'Charger', value: '51.4V · 50A Included' },
+      { label: 'Warranty', value: '5 Years Comprehensive' }
+    ],
     ctaText: 'View Configuration',
-    ctaLink: '/power-stations',
-    fit: 'contain'
+    ctaLink: '/power-stations'
+  },
+  {
+    id: 'ps-1000w-allterrain',
+    badge: 'ALL-TERRAIN SERIES · 1000W / 1024Wh',
+    title: 'Power Anywhere. Live More.',
+    subtitle: 'Compact brushed aluminum field power station with smart cooling airflow, 100W USB-C PD, and < 1.5% THD pure sine AC.',
+    image: '/images/products/adb_1000w_allterrain.jpg',
+    specs: [
+      { label: 'Capacity', value: '1,024 Wh LiFePO₄' },
+      { label: 'AC Output', value: '1,000W Pure Sine' },
+      { label: 'USB-C / DC', value: '100W PD + 12V 120W' },
+      { label: 'Footprint', value: '420×210×250 mm' }
+    ],
+    ctaText: 'Explore Lineup',
+    ctaLink: '/power-stations'
   },
   {
     id: 'residential-edition',
     badge: 'RESIDENTIAL EDITION · 1500W / 1152Wh',
     title: 'Power Cuts End. Comfort Doesn’t.',
-    subtitle: 'Silent indoor whole-room backup running fans, Wi-Fi, laptops, refrigerators & emergency EV top-up.',
-    image: '/images/products/banner_residential_home.jpg',
+    subtitle: 'Engineered in India for silent home backup—powering Wi-Fi, laptops, TVs, fans, refrigerators, and emergency EV scooter top-up.',
+    image: '/images/products/adb_residential_1152wh.jpg',
+    specs: [
+      { label: 'Capacity', value: '1,152 Wh (14.8V)' },
+      { label: 'Inverter', value: '1500W (3000W Peak)' },
+      { label: 'Recharge', value: 'AC / Car / 200W Solar' },
+      { label: 'Lifespan', value: '3,000+ Cycles · 13.5kg' }
+    ],
     ctaText: 'Home Backup Specs',
-    ctaLink: '/energy-solutions#backup',
-    fit: 'cover'
+    ctaLink: '/energy-solutions#backup'
   },
   {
     id: 'godown-edition',
     badge: 'GODOWN & RETAIL · 500W / 512Wh',
     title: 'Keep Your Business Running',
-    subtitle: 'Uninterrupted backup for billing POS, CCTV security, pharmacy refrigeration & warehouse routers.',
+    subtitle: 'Zero downtime & zero restart hassles—instant UPS backup keeping billing POS, CCTV security, pharmacies, and warehouses online.',
     image: '/images/products/adb_godown_512wh.jpg',
+    specs: [
+      { label: 'Capacity', value: '512 Wh (12.8V LFP)' },
+      { label: 'Inverter', value: '500W (1000W Peak)' },
+      { label: 'POS / CCTV', value: 'Up to 8–12 Hrs Run' },
+      { label: 'Switchover', value: 'Instant UPS Backup' }
+    ],
     ctaText: 'Retail Backup Info',
-    ctaLink: '/power-stations',
-    fit: 'contain'
+    ctaLink: '/power-stations'
   },
   {
     id: 'modular-solar-stack',
     badge: 'MODULAR ECOSYSTEM · UP TO 2.88 kWp',
-    title: 'Scalable Clean Energy Ecosystem',
-    subtitle: 'Stackable high-density LFP battery racks paired with high-efficiency bifacial solar generation.',
-    image: '/images/products/banner_solar_stack.jpg',
+    title: 'Scalable Clean Energy Stack',
+    subtitle: 'Plug-and-play DC battery expansion modules paired with coastal bifacial solar arrays for extended multi-day commercial autonomy.',
+    image: '/images/products/pillar_modular_power.jpg',
+    specs: [
+      { label: 'Dual Tower', value: '12.288 kWh Total' },
+      { label: 'Solar Array', value: '4× 720W (2.88 kWp)' },
+      { label: 'Chiller Run', value: '39.5 Hrs Verified' },
+      { label: 'Fuel Saved', value: '₹14,000+/mo Saved' }
+    ],
     ctaText: 'Request Custom Quote',
-    ctaLink: '/get-a-quote',
-    fit: 'cover'
+    ctaLink: '/get-a-quote'
   }
 ];
 
@@ -124,8 +154,8 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
       onMouseLeave={() => setIsPaused(false)}
       className="relative w-full max-w-6xl mx-auto rounded-3xl overflow-hidden bg-[#091310] border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85)] select-none"
     >
-      {/* Main Sliding Poster Stage */}
-      <div className={`relative w-full overflow-hidden touch-pan-y ${compact ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-[4/3] sm:aspect-[16/8.2]'}`}>
+      {/* Main Sliding Editorial Stage (Split Layout: Document Specs Left + Clean 16:9 Hardware Visual Right) */}
+      <div className={`relative w-full overflow-hidden touch-pan-y bg-[#050B0A] ${compact ? 'min-h-[540px] sm:min-h-[520px] lg:min-h-[400px]' : 'min-h-[610px] sm:min-h-[600px] lg:min-h-[440px]'}`}>
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={current.id}
@@ -145,48 +175,69 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${count}`}
-            className="absolute inset-0 w-full h-full bg-[#050B0A] flex items-center justify-center"
+            className="absolute inset-0 w-full h-full bg-[#050B0A] grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
-            <img
-              src={current.image}
-              alt={current.title}
-              className={`w-full h-full ${current.fit === 'contain' ? 'object-contain' : 'object-cover'} object-center`}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-
-            {/* Bottom Gradient Legibility Scrim + Caption Banner */}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050B0A] via-[#050B0A]/80 to-transparent pt-16 pb-5 sm:pb-7 px-5 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
-              <div className="space-y-1.5 max-w-2xl">
-                <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] bg-[#101C17]/90 border border-[#A3FF35]/30 px-2.5 py-0.5 rounded-full font-bold">
+            {/* Left Info & Brochure Specs Panel */}
+            <div className="lg:col-span-5 order-2 lg:order-1 p-5 sm:p-8 lg:pl-14 lg:pr-6 flex flex-col justify-center text-left z-10 bg-[#050B0A]">
+              <div className="space-y-3 sm:space-y-4">
+                <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-[#A3FF35] bg-[#101C17] border border-[#A3FF35]/30 px-3 py-1 rounded-full font-bold">
                   {current.badge}
                 </span>
-                <h3 className="text-xl sm:text-3xl font-black font-heading text-white leading-tight drop-shadow">
+
+                <h3 className="text-xl sm:text-3xl font-black font-heading text-white leading-tight">
                   {current.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#D1DCD4] line-clamp-2">
+
+                <p className="text-xs sm:text-sm text-[#A3ADA5] leading-relaxed line-clamp-2 sm:line-clamp-3">
                   {current.subtitle}
                 </p>
-              </div>
 
-              <Link
-                to={current.ctaLink}
-                className="self-start sm:self-end shrink-0 bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-xs px-5 py-2.5 rounded-full transition shadow-[0_0_20px_rgba(163,255,53,0.3)] flex items-center gap-1.5 font-heading"
-              >
-                <span>{current.ctaText}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+                {current.specs && (
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    {current.specs.map((sp) => (
+                      <div key={sp.label} className="rounded-xl bg-[#091310] border border-[#1E2E26] px-3 py-2">
+                        <div className="text-[9px] font-mono uppercase tracking-wider text-[#68776D]">{sp.label}</div>
+                        <div className="text-xs font-bold text-[#F5F7F2] mt-0.5 truncate">{sp.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="pt-1">
+                  <Link
+                    to={current.ctaLink}
+                    className="inline-flex items-center gap-1.5 bg-[#A3FF35] hover:bg-[#8ee827] text-black font-extrabold text-xs px-5 py-2.5 rounded-full transition shadow-[0_0_20px_rgba(163,255,53,0.28)] font-heading"
+                  >
+                    <span>{current.ctaText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Full-Bleed 16:9 Hardware Showcase Viewport */}
+            <div className="lg:col-span-7 order-1 lg:order-2 relative aspect-[16/9] lg:aspect-auto w-full h-full overflow-hidden bg-[#050B0A]">
+              <img
+                src={current.image}
+                alt={current.title}
+                className="w-full h-full object-cover object-center"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              {/* Subtle Edge Feathers Blending Cleanly into Dark Stage */}
+              <div className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#050B0A] to-transparent pointer-events-none" />
+              <div className="lg:hidden absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#050B0A] to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </AnimatePresence>
 
         {/* Left / Right Navigation Overlay Buttons */}
-        <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-3 sm:px-4 pointer-events-none z-20">
+        <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-2.5 sm:px-3 pointer-events-none z-20">
           <button
             type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="pointer-events-auto w-11 h-11 rounded-full bg-[#050B0A]/75 hover:bg-[#A3FF35] text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
+            className="pointer-events-auto w-11 h-11 rounded-full bg-[#050B0A]/80 hover:bg-[#A3FF35] text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -195,7 +246,7 @@ export default function BannerSlideshow({ banners = PRODUCT_BANNERS, compact = f
             type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="pointer-events-auto w-11 h-11 rounded-full bg-[#050B0A]/75 hover:bg-[#A3FF35] text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
+            className="pointer-events-auto w-11 h-11 rounded-full bg-[#050B0A]/80 hover:bg-[#A3FF35] text-white hover:text-black border border-white/20 backdrop-blur-md flex items-center justify-center transition focus-visible:outline-2 focus-visible:outline-[#A3FF35] touch-manipulation"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

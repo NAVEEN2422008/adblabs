@@ -81,7 +81,7 @@ export default function PowerStationsPage() {
       output: '1000W Pure Sine Power',
       charger: '100W USB-C + 12V + AC',
       warranty: 'Aluminum Compact (210×420×250mm)',
-      image: '/images/products/banner_ps_1000w.jpg',
+      image: '/images/products/adb_1000w_allterrain.jpg',
       desc: 'Power Anywhere. Live More. Premium brushed aluminum build with smart cooling airflow, multi-layer safety protection, intelligent runtime LCD, and zero-emission field autonomy.',
       status: 'Field, Drone & Camping Ready'
     }
@@ -172,11 +172,11 @@ export default function PowerStationsPage() {
                   </p>
 
                   {/* Product Visual */}
-                  <div className="my-5 aspect-[16/10] rounded-2xl overflow-hidden bg-[#050B0A] border border-white/10 flex items-center justify-center p-2">
+                  <div className="my-5 aspect-[16/9] rounded-2xl overflow-hidden bg-[#050B0A] border border-white/10">
                     <img
                       src={prod.image}
                       alt={prod.name}
-                      className="w-full h-full object-contain group-hover:scale-105 transition duration-500 rounded-xl"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
                       loading="lazy"
                     />
                   </div>

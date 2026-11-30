@@ -6,7 +6,7 @@ const CARDS = [
   {
     title: 'Modular Power',
     desc: 'LiFePO₄ storage scaling cleanly from 512 Wh up to 16.1 kWh via quick-latch DC coupling.',
-    image: '/images/products/banner_solar_stack.jpg',
+    image: '/images/products/pillar_modular_power.jpg',
     tag: '0.5 – 16.1 kWh',
     icon: Layers
   },
@@ -34,7 +34,7 @@ const CARDS = [
   {
     title: 'Zero Diesel',
     desc: 'Whisper-quiet (< 30 dB), emission-free commercial backup replacing loud generators.',
-    image: '/images/fish_stall_night.jpg',
+    image: '/images/products/pillar_zero_diesel.jpg',
     tag: '₹14,000+/mo Saved',
     icon: VolumeX
   },
@@ -71,11 +71,11 @@ export default function HorizontalScroll() {
                 className="group rounded-3xl bg-[#101C17] border border-white/10 hover:border-[#A3FF35]/50 overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300 hover:-translate-y-1.5"
               >
                 {/* Clean High-Res Feature Image */}
-                <div className="relative aspect-[16/10] w-full bg-[#050B0A] overflow-hidden border-b border-white/10">
+                <div className="relative aspect-[16/9] w-full bg-[#050B0A] overflow-hidden border-b border-white/10">
                   <img
                     src={c.image}
                     alt={c.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
                   <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050B0A]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#A3FF35]">

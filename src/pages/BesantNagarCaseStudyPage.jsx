@@ -20,7 +20,7 @@ import PowerFlowDiagram from '../components/PowerFlowDiagram';
 export default function BesantNagarCaseStudyPage() {
   const gallery = [
     { src: '/images/solar_coastal_hq.jpg', caption: 'Full daylight bifacial solar canopy overlooking Besant Nagar coastline' },
-    { src: '/images/fish_stall_night.jpg', caption: 'Night commercial operation: Deep chillers and high-lumen retail lighting running 100% off-grid' },
+    { src: '/images/products/pillar_zero_diesel.jpg', caption: 'Night commercial operation: Deep chillers and high-lumen retail lighting running 100% off-grid' },
     { src: '/images/solar_harvest_hq.jpg', caption: '4x 720W bifacial high-irradiance solar array mounting hardware' },
     { src: '/images/products/ps1_studio_official.jpg', caption: 'Sealed LiFePO₄ PS1 inverter power station running silently underneath the counter' }
   ];

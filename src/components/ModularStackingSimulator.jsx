@@ -167,11 +167,11 @@ export default function ModularStackingSimulator({ onSelectPackage }) {
               </span>
             </div>
 
-            <div className="relative aspect-[16/10] w-full rounded-2xl bg-[#091310] border border-white/10 flex items-center justify-center p-3 mb-5 overflow-hidden">
+            <div className="relative aspect-[16/9] w-full rounded-2xl bg-[#091310] border border-white/10 overflow-hidden mb-5">
               <img
                 src={active.image}
                 alt={active.name}
-                className="max-h-full max-w-full object-contain rounded-xl"
+                className="w-full h-full object-cover object-center"
               />
             </div>
 
