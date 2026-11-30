@@ -134,6 +134,92 @@ export default function AboutPage() {
             </p>
           </div>
 
+          {/* Company Director & Mentor */}
+          <div className="mb-12 p-6 sm:p-8 lg:p-10 rounded-3xl bg-[#121215] border border-zinc-700/80 shadow-2xl">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8">
+              <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden bg-black border border-zinc-700 flex-shrink-0 shadow-xl">
+                <img
+                  src="/images/dr_kishore_sonti.jpg"
+                  alt="Dr. S. Kishore (Prof. V. J. K. Kishore Sonti)"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="flex-1 space-y-4 text-center lg:text-left">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                  <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-zinc-200 bg-white/[0.08] px-3 py-1 rounded-full border border-zinc-600 font-bold">
+                    Company Director &amp; Mentor
+                  </span>
+                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                    20+ Years Academic &amp; Research Leadership
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-black font-heading text-[#F5F7F2] tracking-tight">
+                    Dr. S. Kishore <span className="text-zinc-400 font-semibold text-lg sm:text-xl block sm:inline">(Prof. V. J. K. Kishore Sonti)</span>
+                  </h3>
+                  <p className="text-sm font-mono text-zinc-300 mt-1">
+                    Pro Vice Chancellor &amp; Professor, Jeppiaar University (Since January 2026)
+                  </p>
+                </div>
+
+                <p className="text-sm text-zinc-400 leading-relaxed max-w-4xl">
+                  Serving as Company Director and Mentor at ADB Labs, Dr. S. Kishore brings over 20 years of teaching, research, and administrative leadership in higher education, guiding deep-tech R&amp;D across VLSI, microelectronics, embedded systems, IoT, and AI/ML.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 text-left">
+                  <div className="p-3.5 rounded-2xl bg-black/50 border border-zinc-800">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-300 font-bold mb-1">
+                      Previous Role
+                    </div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Over 18 years at Sathyabama Institute of Science and Technology, most recently as Professor of Electronics and Communication Engineering and Director of CDOE.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 rounded-2xl bg-black/50 border border-zinc-800">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-300 font-bold mb-1">
+                      Education
+                    </div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Ph.D. in Microelectronics and M.Tech. in VLSI Design from Sathyabama University, alongside an M.Sc. in Psychology from the University of Madras.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 rounded-2xl bg-black/50 border border-zinc-800">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-300 font-bold mb-1">
+                      Research &amp; Honors
+                    </div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Authored ~60 peer-reviewed publications, holds multiple patents, and received the Research Visionary Award (2026) and Teaching Excellence Award (2024).
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 rounded-2xl bg-black/50 border border-zinc-800">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-300 font-bold mb-1">
+                      Advisory Roles
+                    </div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Serves as a Regional Mentor of Change for NITI Aayog&apos;s Atal Tinkering Labs (ATL) and approved Ph.D. research supervisor.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-2 flex justify-center lg:justify-start">
+                  <a
+                    href="https://www.linkedin.com/in/dr-kishore-sonti-347b23133"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-zinc-700 text-xs font-mono font-bold text-zinc-200 transition"
+                  >
+                    <span>LinkedIn Profile</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Founders Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {founders.map((lead) => (
